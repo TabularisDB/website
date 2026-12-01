@@ -381,4 +381,26 @@ export const SPONSORS: Sponsor[] = [
             {icon: '⚙️', text: 'Social feeds, scheduled posts and custom Lua automations'},
         ],
     },
+    {
+        id: 'nitrokey',
+        name: 'Nitrokey',
+        tagline: 'Open-source FIDO2 security keys, used to test hardware-backed SSH connections in Tabularis.',
+        url: 'https://www.nitrokey.com',
+        accentColor: '#CC1B3F',
+        highlightColor: '#E0435F',
+        ctaTextColor: '#ffffff',
+        logoImg: '/img/logos/sponsors/nitrokey.svg',
+        logoImgCompact: '/img/logos/sponsors/nitrokey_compact.png',
+        logoImgBg: '#ffffff',
+        kind: 'sponsor',
+        modalDescription:
+            'Nitrokey builds open-source hardware for security, made in Germany: USB keys for FIDO2, passkeys, OpenPGP and one-time passwords. Tabularis can open SSH tunnels with keys stored on a FIDO2 security key, asking for the PIN and the touch confirmation in the app. Nitrokey supports Tabularis with security keys used to test this flow end to end.',
+        features: [
+            {icon: '🔑', text: 'FIDO2 security keys for SSH, passkeys and two-factor authentication'},
+            {icon: '🧪', text: 'Used to test SSH tunnels with hardware-backed keys in Tabularis'},
+            {icon: '👆', text: 'PIN and touch confirmation handled directly in the Tabularis app'},
+            {icon: '🔍', text: 'Open-source hardware and firmware, open to independent review'},
+            {icon: '❤️', text: 'Supporting Tabularis as a sponsor'},
+        ],
+    },
 ];
