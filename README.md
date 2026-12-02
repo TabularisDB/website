@@ -73,6 +73,8 @@ The fetched files are committed, so local development works offline. If the regi
 | `TABULARIUM_REGISTRY_URL` | `https://registry.tabularis.dev`        |
 | `GITHUB_TOKEN`            | Optional, raises GitHub API rate limits |
 
+The leaderboard uses the committed contribution snapshot by default. To refresh it once, run `FETCH_LEADERBOARD=1 pnpm fetch-app-data`. Set `FETCH_LEADERBOARD=1` in the build environment to refresh it on every build during a giveaway.
+
 ### Rebuilds
 
 [`.github/workflows/vercel-rebuild.yml`](./.github/workflows/vercel-rebuild.yml) calls a Vercel deploy hook (secret `VERCEL_DEPLOY_HOOK_URL`):

@@ -89,8 +89,8 @@ export function Leaderboard({giveaway}: LeaderboardProps) {
             {open && <JoinGiveawayModal login={joinLogin} onClose={closeJoin} />}
 
             <p className={styles.note}>
-                Data from the GitHub API as of {formatLeaderboardDate(CONTRIBUTIONS_FETCHED_AT)}, refreshed every few
-                hours. Public repos of the TabularisDB organization only; bots are excluded.
+                Data from the GitHub API as of {formatLeaderboardDate(CONTRIBUTIONS_FETCHED_AT)}. Only human contributions to public
+                TabularisDB repositories are included.
             </p>
         </div>
     );
