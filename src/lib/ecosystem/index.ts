@@ -43,4 +43,10 @@ export const DOCS_LISTINGS: DocsListing[] = [
         href: 'https://cloudberry.apache.org/docs/ecosystem/sql-clients/tabularis',
         logoImg: '/img/logos/plugins/apache-cloudberry.svg',
     },
+    {
+        id: 'dragonfly',
+        name: 'Dragonfly',
+        href: 'https://www.dragonflydb.io/docs/integrations/tabularis',
+        logoImg: '/img/logos/plugins/dragonfly.png',
+    },
 ];
