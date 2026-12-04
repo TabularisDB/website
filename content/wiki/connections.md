@@ -467,13 +467,13 @@ The **Import → Import from App** menu next to *Add Connection* reads saved con
 
 Nothing is merged blindly: a preview lists every connection found, flags duplicates against your existing set (keep, replace, or skip), and lets each new connection pick a target group — or create one on the fly — with defaults seeded from the source app's own folder structure.
 
-The source list shows only the sources you can import from: apps whose connection files Tabularis found, and sources that read a file or a folder you choose. Tabularis is first, Project Configuration is last, and the other sources are sorted by name. The search field above the list filters the sources by name, and the JetBrains IDEs share one collapsible group.
+Since v0.35.0 the source list shows only the sources you can import from: apps whose connection files Tabularis found, and sources that read a file or a folder you choose. Tabularis is first, Project Configuration is last, and the other sources are sorted by name. The search field above the list filters the sources by name, and the JetBrains IDEs share one collapsible group.
 
 If TablePlus stores its data outside the default Application Support location, auto-discovery reports the source as unavailable; since v0.21.0 you can point the importer at the TablePlus `Data` directory (or a plist inside it) instead.
 
 ### JetBrains IDEs
 
-All JetBrains IDEs with the database plugin store their data sources in the same files as DataGrip. Each of these IDEs is a source in the **JetBrains IDEs** group: **CLion**, **DataGrip**, **GoLand**, **IntelliJ IDEA**, **PhpStorm**, **PyCharm**, **RubyMine**, **RustRover** and **WebStorm**.
+Since v0.35.0 the importer covers all JetBrains IDEs with the database plugin, which store their data sources in the same files as DataGrip. Each of these IDEs is a source in the **JetBrains IDEs** group: **CLion**, **DataGrip**, **GoLand**, **IntelliJ IDEA**, **PhpStorm**, **PyCharm**, **RubyMine**, **RustRover** and **WebStorm**.
 
 - Tabularis reads `dataSources.xml` and `dataSources.local.xml` from the IDE's `options` folder, from `projects/*/.idea`, and from the `.idea` folder of each project in the IDE's recent projects list. It reads `sshConfigs.xml` only from the IDE's `options` folder.
 - An IDE shows in the list only when one of these folders holds a `dataSources.xml`.
@@ -486,7 +486,7 @@ All JetBrains IDEs with the database plugin store their data sources in the same
 - **Navicat:** choose a `.ncx` connection export. Supported types and enabled SSH settings are mapped; unsupported connection types are skipped and encrypted passwords are left out.
 - **MySQL Workbench:** use automatic discovery of `connections.xml`, or choose the file or its data folder manually. TCP/IP and TCP/IP over SSH connections retain the default schema, TLS mode, certificate paths and SSH settings. Local socket connections and other drivers are skipped. Passwords in Workbench's vault or the OS keychain are not imported.
 
-![Import from App source picker including HeidiSQL, MySQL Workbench and Navicat](/img/tabularis-import-sources-v0310.png)
+![Import from App source picker with a search field, HeidiSQL, the JetBrains IDEs group expanded and MySQL Workbench](/img/tabularis-import-sources-jetbrains.png)
 
 ### Project Configuration (.env / Compose)
 

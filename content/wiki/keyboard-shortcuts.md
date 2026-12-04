@@ -26,6 +26,7 @@ Tabularis ships with a set of keyboard shortcuts for common actions across navig
 | New connection (opens modal) | `⌘+Shift+N` | `Ctrl+Shift+N` |
 | Switch to Nth open connection | `⌘+Shift+1–9` | `Ctrl+Shift+1–9` |
 | Import data (clipboard or file) | `⌘+Shift+V` | `Ctrl+Shift+V` |
+| Show the keyboard shortcut overlay (since v0.35.0) | `?` | `?` |
 
 ---
 
@@ -102,7 +103,7 @@ Since v0.22.0 the selection shortcuts (`Shift+Arrow`, `Ctrl/Cmd+Arrow`, `Shift+S
 
 ---
 
-Since v0.31.0 **Cmd/Ctrl+F** with the data grid focused opens [Find in loaded results](/wiki/data-grid#find-in-loaded-results). **Enter** / **Shift+Enter** move between matches and **Escape** closes the bar. The binding is listed under Data Grid as **Find in results** and can be customized. The SQL editor retains its own Find action.
+Since v0.31.0 **Cmd/Ctrl+F** with the data grid focused opens [Find in loaded results](/wiki/data-grid#find-in-loaded-results). **Enter** / **Shift+Enter** move between matches and **Escape** closes the bar. The binding is listed under Data Grid as **Find in results** and can be customized. The SQL editor retains its own Find action. Since v0.35.0 the same bar has a **Replace…** section; see [Replace](/wiki/data-grid#replace).
 
 ## Customizing Shortcuts
 
@@ -120,6 +121,14 @@ Since v0.26.0 the editor validates the combination before saving it. A combinati
 Shortcuts also record the physical key (`code`) next to the character (`key`), so they keep working on non-US layouts such as AZERTY or QWERTZ. An override matches either one, which means that on some layouts a shortcut has two triggers: on AZERTY, **Open settings** fires on both `Ctrl+,` and `Ctrl+;`. This is intended.
 
 To revert a customized shortcut to its default, click the **↺** (reset) button on its row.
+
+### Shortcut Overlay
+
+Since v0.35.0 pressing `?` anywhere outside a text field, or running **Show keyboard shortcuts** from the command palette, opens a read-only overlay with every shortcut grouped by category. It shows the key combinations of the current platform with your `keybindings.json` overrides applied, has the same search field as this tab, and a button that opens **Settings → Shortcuts** to edit them. `Escape` or a click outside closes it. The `?` key is ignored in inputs, the SQL editor and grid cell editors, and with `Ctrl`, `Cmd` or `Alt` held.
+
+![The keyboard shortcut overlay opened with the question mark key, with a search term typed in its search field](/img/tabularis-shortcuts-overlay.png)
+
+On macOS, since v0.35.0, the menu bar also lists Tabularis actions (**Check for Updates…** and **Settings…** under Tabularis, **New Connection…** and **Show Connections** under File, **Command Palette**, **Quick Navigator**, **Search Actions** and the sidebar toggles under View, and the website, issue tracker and Discord under Help), so they can be found with the system menu search or a launcher such as Raycast. The labels follow the app language.
 
 ### Searching Shortcuts
 

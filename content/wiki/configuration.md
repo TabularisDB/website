@@ -141,6 +141,7 @@ Any key omitted from the file falls back to its default value. You do not need a
 | `stickyColumnHeaders` | `boolean` | `true` | Keep data grid column headers pinned while scrolling (Settings → Appearance → Data Grid). Persisted across restarts since v0.27.0. |
 | `defaultSortDirection` | `string` | `"asc"` | Since v0.29.0. Direction of the first click on a column header's sort icon: `asc` or `desc` (**Settings → Appearance → Data Grid → Default sort direction**). See [Data Grid → Sorting](/wiki/data-grid#sorting). |
 | `groupSidebarConnectionsByFolder` | `boolean` | `false` | Since v0.29.0. Group open connections by their connection folder in the sidebar rail (**Settings → General → Sidebar**). |
+| `resultGridDensity` | `string` | `"comfortable"` | Since v0.35.0. `comfortable` or `compact` result rows (**Settings → Appearance → Data Grid → Row density**). Unknown values fall back to `comfortable`. See [Data Grid](/wiki/data-grid#row-density). |
 | `resultZebraStripes` | `boolean` | `false` | Since v0.27.0. Alternate the background of data grid rows (Settings → Appearance → Data Grid → Alternating row background). See [Data Grid](/wiki/data-grid#alternating-rows-and-sticky-headers). |
 | `rowEditorFollowSelection` | `boolean` | `true` | Keep the row editor sidebar on the selected grid row. Persisted across restarts since v0.28.0. |
 | `cellDoubleClickAction` | `string` | `"inline"` | What double-clicking a data cell does: `inline`, `sidebar` or `both` (**Settings → General → Cell double-click action**). Persisted across restarts since v0.28.0. |
@@ -204,6 +205,7 @@ Any key omitted from the file falls back to its default value. You do not need a
 | `editorAcceptSuggestionOnEnter` | `boolean` | `true` | Accept the highlighted autocomplete suggestion with Enter (**Settings → Appearance → SQL Editor → Accept Suggestion with Enter**). |
 | `notifyLongQueries` | `boolean` | `true` | Since v0.28.0. Desktop notification when a long query finishes while the window is unfocused (**Settings → General → Query Execution**). |
 | `notifyLongQueriesThresholdSec` | `number` | `20` | Since v0.28.0. Minimum run time, in seconds (1–3600), before a finished query triggers a notification. |
+| `editorStatementRunButtons` | `boolean` | `true` | Since v0.35.0. Show a run button in the SQL editor's gutter on the first line of each statement (**Settings → General → Query Execution → Run buttons beside statements**). See [SQL Editor](/wiki/editor#run-the-statement-at-the-cursor). |
 | `runStatementUnderCursor` | `boolean` | `true` | Run only the statement under the cursor when nothing is selected. See [SQL Editor](/wiki/editor). |
 | `formatterKeywordCase` | `string` | `"upper"` | SQL formatter keyword case: `upper`, `lower` or `preserve`. |
 | `formatterFunctionCase` | `string` | `"preserve"` | SQL formatter function-name case: `upper`, `lower` or `preserve`. |

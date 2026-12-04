@@ -169,6 +169,12 @@ Since v0.33.0 the Explorer has a **SQL Files** tab. **Link folder** picks a loca
 
 A script opens in a regular editor tab, and opening a script that is already open focuses its tab with its draft. Unsaved changes are marked in the tree. When the file was changed or deleted outside Tabularis since you opened or last saved it, saving writes nothing and asks you to choose **Overwrite file** (or **Recreate file**), **Save as copy…**, **Reload from disk** or Cancel; the draft is never discarded without asking.
 
+#### Searching linked folders
+
+Since v0.35.0 a linked folder in the **SQL Files** tab has a search button. It does a literal full-text search of the SQL files under that folder (an **Aa** toggle makes it case-sensitive), lists matches with a highlighted snippet and the line and column, and shows a read-only preview around the match before **Open in Editor**, which keeps unsaved editor drafts. The search stays inside the linked root, skips hidden files and folders and non-SQL files, and stops at 200 matches in total and 50 per file, saying so when it hits a cap.
+
+![Linked SQL folder search with results, a highlighted snippet and a read-only preview of the matching file](/img/tabularis-linked-folder-search.png)
+
 Linking a folder needs the desktop app. In `tabularis web` the tab explains that it is not available and points to **Open SQL file**, so the server's file system is never exposed.
 
 ### Reviewing and Committing Git Changes
@@ -255,6 +261,10 @@ When the editor contains multiple semicolon-separated statements, execution is *
 Press **Execute** (`Ctrl/Cmd + Enter` or `Ctrl/Cmd + F5`) with nothing selected and Tabularis runs the single statement the cursor is inside — no whole-file execution, no picker dialog. A subtle highlight shows which statement is *armed* to run; it disappears as soon as you make a selection. **Explain** follows the same rule, explaining the statement under the cursor.
 
 <video src="/videos/posts/tabularis-run-at-cursor.mp4" poster="/videos/posts/tabularis-run-at-cursor.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+
+Since v0.35.0 each statement also has its own **run button in the gutter**, on the first code line of the statement (a comment above it does not count). Clicking it runs exactly that statement, with the same call as the command above: the cursor and selection stay where they are, and the [destructive query confirmation](#destructive-query-confirmation) and the production write guard apply as usual. A T-SQL `GO` batch runs as one unit, and when two statements start on the same line there is one button, which runs the first. Turn it off with **Settings → General → Query Execution → Run buttons beside statements** (on by default, stored as `editorStatementRunButtons`); the buttons and the gutter column disappear without a reload. The keyboard equivalent stays `Ctrl/Cmd + Enter`. Definition tabs, notebook cells and read-only tabs show no run buttons.
+
+<video src="/videos/posts/tabularis-editor-gutter-run.mp4" poster="/videos/posts/tabularis-editor-gutter-run.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 Prefer picking from a list? Turn off **Run statement under cursor** in **Settings → General → Query Execution** to restore the [Query Selection Modal](#the-query-selection-modal-optional) instead.
 
@@ -392,7 +402,7 @@ Since v0.29.0 the status bar of a result shows the column count after the row co
 
 ### Result Charts
 
-Since v0.30.0 the result status bar has a **Grid | Chart** switch, in query tabs, in the result tabs of the multi-result panel and in the detached results window. **Chart** draws the result as a **Bar** or **Line** chart, with one column on the **X axis** and one or more numeric columns on the **Y axis**.
+Since v0.30.0 the result status bar has a **Grid | Chart** switch, in query tabs, in the result tabs of the multi-result panel and in the detached results window. **Chart** draws the result as a **Bar** or **Line** chart, with one column on the **X axis** and one or more numeric columns on the **Y axis**. Since v0.35.0 it also offers **Area**, **Scatter** and **Pie** (see [More chart types](#more-chart-types)).
 
 <video src="/videos/posts/tabularis-result-chart.mp4" poster="/videos/posts/tabularis-result-chart.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
@@ -402,6 +412,18 @@ Since v0.30.0 the result status bar has a **Grid | Chart** switch, in query tabs
 - **Look.** Colors follow the theme, lines after the first are dashed, and the chart honors reduced motion. With the keyboard, the arrow keys move between points and the tooltip follows.
 
 Since v0.31.0 a single numeric column with multiple rows plots against **Row number** by default. Duplicate column names are distinguished (for example `id (2)`), and series refer to column positions. A single scalar asks for more rows or another column. Chart code is loaded when needed; a load failure offers **Try again** or **Show grid**.
+
+### More chart types
+
+Since v0.35.0 the type picker also has:
+
+- **Area:** a line with the area under it filled. With several value columns the areas stack, so the top edge is the total, and the tooltip still shows each column's own value. The Y axis starts at 0.
+- **Scatter:** a numeric X column against one or more numeric Y columns, on a number scale for both axes. Each series gets its own marker shape, and a point with a NULL on either axis is left out instead of drawn at 0.
+- **Pie:** the X column labels the slices and a single Y column sizes them, clockwise from 12 o'clock in row order. NULLs and zeros get no slice, and a legend lists each slice with its share. Clicking another Y column swaps the plotted column instead of adding a second one.
+
+A type that cannot draw the current result is disabled, and its button and the chart area say why, for example that a scatter needs a numeric X column or that a pie needs a single Y column. All types follow the theme's chart colors.
+
+<video src="/videos/posts/tabularis-result-chart-types.mp4" poster="/videos/posts/tabularis-result-chart-types.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 A result with no numeric column shows an empty state with **Show grid**. Table tabs and the stacked multi-result view have no chart view. The chart works the same with every driver, plugins included, because it only reads the loaded result. For charts saved with a document, see [Notebooks](notebooks#charts).
 

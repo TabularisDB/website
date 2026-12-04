@@ -80,6 +80,13 @@ Markdown cells support standard Markdown syntax. Toggle between **Edit** and **P
 - Documenting the purpose of a query or section.
 - Adding headings to organize the notebook visually.
 - Writing notes about findings or next steps.
+- Quoting a value from a query result (see below).
+
+### Values From Results
+
+Since v0.35.0 a Markdown cell can show one value from a SQL cell's result: `{{value:cell_2.total}}` (cell position and column) or, when the cell has a unique name, `{{value:revenue.total}}`. Quote names that contain spaces, as in `{{value:"Monthly revenue"."net total"}}`. The cell must return a single row. The value is rendered as plain text, never as Markdown or HTML, and references inside inline or fenced code are left as written. A reference that cannot be resolved shows why instead of an empty space: the cell was never run, is still running or failed, returned zero or several rows, or the cell or column is missing or ambiguous. A SQL `NULL` is shown as NULL, and a value from a run older than the cell's current SQL is labeled outdated. Typing `{{` in a Markdown cell offers autocomplete, and a toggle shows the syntax help.
+
+![A Markdown cell quoting totals from a SQL cell's result, with one reference that returned four rows shown as an inline message](/img/tabularis-notebook-value-references.png)
 
 ## Cross-Cell Variables
 
@@ -92,6 +99,14 @@ SQL cells can reference another cell's result using `{{cell_N}}` syntax, where `
 3. When you run that cell, Tabularis detects the dependency, runs cell 3 first (if needed), wraps its result in a `WITH cell_3 AS (...)` CTE, and runs your query against it.
 
 This enables building multi-step analytical workflows where each cell builds on the results of previous ones.
+
+### Dependency-Aware Runs
+
+Since v0.35.0 **Run Cell**, **Run All** and **Run affected cells** share one execution plan. Before anything reaches the database, Tabularis builds the graph of `{{cell_N}}` references, ignoring comments, string literals and typed text parameters, and reports self-references, cycles, missing, empty or non-SQL targets and disabled prerequisites. Each prerequisite then runs once, in dependency order, and a cached result is reused only when its SQL, connection, schema, dialect, page limit and prerequisites are unchanged.
+
+**Run affected cells** in a SQL cell's header refreshes that cell, every cell that depends on it and any missing prerequisite, and leaves unrelated cells untouched. The run summary lists preflight issues, blocked and skipped cells and the inputs that changed. Parallel start across different databases is explained under [Parallel cells](#parallel-cells).
+
+![Notebook with chained SQL cells after Run affected cells, showing the Notebook run complete summary](/img/tabularis-notebook-run-affected.png)
 
 ![Cross-cell variable references and query chaining](/img/posts/tabularis-notebook-cell-references-cte-query-chaining.png)
 
@@ -177,7 +192,7 @@ Click **Run All** in the notebook toolbar (or press `Cmd/Ctrl + Shift + Enter`) 
 
 ### Parallel cells
 
-Toggle **Parallel Execution (Run All)** in a SQL cell header to mark it as parallel. During Run All, all parallel cells start together first, then the per-database queues run.
+Toggle **Parallel Execution (Run All)** in a SQL cell header to mark it as parallel. During Run All, all parallel cells start together first, then the per-database queues run. Since v0.35.0 a cell starts early only when it is marked parallel **and** its query has no side effects; any other cell stays in its database's queue.
 
 ![Parallel execution of concurrent cells](/img/posts/tabularis-notebook-parallel-execution-concurrent-cells.png)
 
