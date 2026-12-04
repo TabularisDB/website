@@ -104,3 +104,12 @@ To save the diagram as an image instead, take a screenshot of the window — `Cm
 Since v0.32.0, export the loaded schema diagram as Markdown.
 
 ![The ER diagram export menu with the Markdown option](/img/tabularis-er-markdown-export.png)
+
+## Export HTML and Graphviz
+
+Since v0.35.0 the Export menu has two more entries:
+
+- **Export as HTML** saves one self-contained `schema_<date>.html`: inline CSS, no script and nothing loaded from elsewhere. It has a table of contents and, for each table, its comment, its columns (type, nullable, default, PK/FK, comment), its foreign keys and your local [Schema Notes](/wiki/schema-management#schema-notes) for the table, its columns and the connection. It is built from the full schema, so nullability, defaults, comments and foreign keys to tables outside the loaded scope are included.
+- **Export as Graphviz (DOT)** writes each table as a record node listing its columns with types and `(PK)` / `(FK)` markers, plus one edge per relationship, ready to render with `dot`. Identifiers that need it are quoted and record labels are escaped, so schema-qualified names, spaces and DOT keywords survive.
+
+![The ER diagram Export menu with the HTML and Graphviz (DOT) entries](/img/tabularis-er-export-html-dot.png)

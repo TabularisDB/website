@@ -41,15 +41,17 @@ Since v0.30.0 every column header has a resize handle on its right edge. Drag it
 
 Resized widths follow the same rules as measured ones: they are kept while scrolling, paging and refreshing, and reset when the column set changes. They are not saved across sessions.
 
-#### Freezing the First Column
+#### Freezing Columns
 
-Since v0.30.0 the column header menu has **Freeze first column**. The first data column then stays in place next to the row numbers while you scroll horizontally, so an `id` or an email stays in view on a wide result. Row tints, selections and pending edits are drawn correctly under it, a frozen cell can be edited in place, and keyboard navigation stops the active cell to the right of the frozen column. **Unfreeze first column** turns it off. Only the first column can be frozen, and the choice lasts until the tab is closed.
+Since v0.30.0 the column header menu could freeze the first data column. Since v0.35.0 the command is **Freeze up to this column**: that column and every column before it stay in place next to the row numbers while you scroll horizontally, so an `id` and an email stay in view on a wide result. **Unfreeze columns** turns it off. Row tints, selections and pending edits are drawn correctly under the frozen columns, a frozen cell can be edited in place, and keyboard navigation stops the active cell to the right of the frozen ones. Selection, hidden columns, [Find](#find-in-loaded-results) and inline editing work across the frozen boundary.
 
-<video src="/videos/posts/tabularis-grid-resize-freeze.mp4" poster="/videos/posts/tabularis-grid-resize-freeze.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+The frozen divider follows a column while you drag its width, and `Escape` cancels the resize. On a narrow window the grid keeps room for the scrolling columns and restores the frozen set when space returns. In the [transposed layout](#transposed-layout) the same command reads **Freeze up to this row** / **Unfreeze rows** and pins the leading field rows during vertical scrolling. The choice lasts until the tab is closed.
+
+<video src="/videos/posts/tabularis-grid-freeze-columns.mp4" poster="/videos/posts/tabularis-grid-freeze-columns.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 ### Transposed Layout
 
-Since v0.31.0 the results header has a **Transpose** toggle. Fields become rows, records become columns, and field labels stay sticky on the left. This works on table tabs and query results, and the choice is saved per tab. Arrow keys follow the visible layout; editing, selections and copy still refer to the underlying records. Click a record header to select it, or double-click it to open the row editor. **Freeze first column** becomes **Freeze first row** in this layout. Record widths are fixed, so column-width reset is unavailable while transposed.
+Since v0.31.0 the results header has a **Transpose** toggle. Fields become rows, records become columns, and field labels stay sticky on the left. This works on table tabs and query results, and the choice is saved per tab. Arrow keys follow the visible layout; editing, selections and copy still refer to the underlying records. Click a record header to select it, or double-click it to open the row editor. **Freeze up to this column** becomes **Freeze up to this row** in this layout. Record widths are fixed, so column-width reset is unavailable while transposed.
 
 ![CRM customer fields shown as rows in the transposed result grid](/img/tabularis-grid-transposed.png)
 
@@ -64,6 +66,17 @@ Visibility lasts for the current result's column set, per tab or result entry, a
 ### Find in Loaded Results
 
 Since v0.31.0 press **Cmd/Ctrl+F** with the grid focused to open Find. It searches the loaded cells without running SQL, highlights matches and shows the current position. **Enter** / **Shift+Enter** move forward/backward with wraparound, **Aa** enables case-sensitive matching, and **Escape** closes Find and returns focus to the matched cell. Pending edits are searchable; hidden columns, unrevealed masked values and NULL cells are skipped. **Loaded rows only** indicates when the result contains more rows than the grid currently holds. The shortcut can be rebound in Settings. Find inside the SQL editor remains Monaco's own search.
+
+#### Replace
+
+Since v0.35.0 the Find bar has a **Replace…** section that edits the matches. It offers **Aa** (match case), **whole cell**, **regular expression** (replacement text may use `$1`, `$&` and `$$`; a malformed pattern is reported instead of applied) and a scope of **All columns** or **Selected columns**, in the normal and the transposed layout.
+
+- **Replace** changes the current match and **Replace all** changes every match. Neither writes to the database: they stage ordinary [pending edits](#committing-changes), which you review and **Save**, and **Replace all** is a single [Undo](#undo-and-redo) step, including cells that already had a pending edit.
+- Only the **loaded rows** are changed, and the bar says so when the result holds more rows than the grid.
+- Cells that cannot be edited are skipped and counted: read-only connections and results, generated and non-physical columns, rows without a usable edit identity, rows pending deletion or insertion, and non-text or formatted values. The result shows how many cells were replaced and how many were skipped.
+- The replacement is literal text, so `null` writes the string `null`, not SQL `NULL`.
+
+<video src="/videos/posts/tabularis-grid-find-replace.mp4" poster="/videos/posts/tabularis-grid-find-replace.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 <video src="/videos/posts/tabularis-grid-transpose-find.mp4" poster="/videos/posts/tabularis-grid-transpose-find.jpg" controls muted playsinline loop></video>
 
@@ -347,6 +360,12 @@ Since v0.18.0 you can also select whole columns DBeaver-style: `Cmd/Ctrl + click
 
 `Shift + click` a second cell to select the rectangle between it and the currently focused cell, or since v0.22.0 grow it from the keyboard with `Shift + Arrow` (one step) and `Cmd/Ctrl + Shift + Arrow` (to the grid edge). The range is highlighted, and the context menu offers **Copy Range (R×C)** to copy exactly those cells. A plain click moves the anchor and clears the range.
 
+### Selection Summary
+
+Since v0.35.0, selecting two or more cells shows a **Selection summary** with their **Count, Sum, Average, Minimum and Maximum**, and it updates as the selection changes. NULL, empty and non-numeric values are handled without errors, large integers and decimals keep their precision, and hidden columns are left out. Click a figure to copy it to the clipboard on its own.
+
+![Selection summary bar under the grid showing Count, Sum, Average, Min and Max for a selection of numeric cells](/img/tabularis-grid-selection-summary.png)
+
 ## Pasting Data
 
 Since v0.20.0 the grid also supports spreadsheet-style paste with `Cmd/Ctrl + V` (or **Paste** in the cell context menu). Pasted values are staged as **pending changes** through the same flow as inline editing — they never go straight to the database, and you can review, apply, or roll them back before anything is written.
@@ -387,6 +406,15 @@ Since v0.24.0, **Settings → Appearance → Data Grid → Result font** control
 
 Both are saved in `config.json` (`stickyColumnHeaders`, `resultZebraStripes`) and survive a restart; before v0.27.0 sticky headers reset when the app restarted.
 
+### Row Density
+
+Since v0.35.0 **Settings → Appearance → Data Grid → Row density** chooses **Comfortable** (the default, rows of 35 px) or **Compact**, which uses shorter rows with less vertical padding so more rows fit on screen. Compact rows follow the font size: 18, 25 and 35 px at font sizes 10, 14 and 20. The column header row and the transposed record header stay 35 px. The choice is stored as `resultGridDensity`.
+
+<div class="post-gallery">
+  <img src="/img/tabularis-settings-row-density.png" alt="Settings, Appearance, Data Grid with Row density set to Compact" loading="lazy">
+  <img src="/img/tabularis-grid-compact-density.png" alt="Customers table in the data grid with compact rows" loading="lazy">
+</div>
+
 <div class="post-gallery">
   <img src="/img/tabularis-settings-data-grid.png" alt="Settings, Appearance, Data Grid with Sticky column headers and Alternating row background both turned on" loading="lazy">
   <img src="/img/tabularis-grid-zebra-stripes.png" alt="Customers table in the data grid with every other row tinted" loading="lazy">
@@ -417,7 +445,7 @@ Masking is **on by default** and configured under **Settings → Privacy**: an o
 
 Any query result — whether from a table browse or an SQL editor query — can be exported.
 
-Click the **Export** button in the toolbar and choose a format: **CSV**, **JSON** (an array of objects with column names as keys), **NDJSON** (one JSON object per line), **Markdown** (a Markdown table) or **HTML** (a standalone document with a `<table>`). A progress indicator tracks the export; you can cancel it at any time.
+Click the **Export** button in the toolbar and choose a format: **CSV**, **JSON** (an array of objects with column names as keys), **NDJSON** (one JSON object per line), **Markdown** (a Markdown table), **HTML** (a standalone document with a `<table>`) or, since v0.35.0, **Excel** (`.xlsx`). A progress indicator tracks the export; you can cancel it at any time.
 
 ### All rows or Current results
 
@@ -427,6 +455,14 @@ Since v0.33.0 every format streams through the backend, including NDJSON and HTM
 - **Current results** writes only the rows already loaded in the grid and warns how many of the total rows were exported.
 
 When the grid already holds the complete result, the choice is not shown and the loaded rows are written without re-running the query. The choice is remembered per tab and result. Plugin drivers use the same streaming path.
+
+### Excel (.xlsx)
+
+Since v0.35.0 **Excel** (`.xlsx`) is available for table tabs and query results, with both **All rows** (streamed through the backend like the other formats) and **Current results**. Both write cells by the same rules: NULL is an empty cell, booleans are boolean cells, integers up to 2^53 − 1 and floats are numbers, and arrays and objects are written as JSON text, like CSV. The header row is bold and frozen.
+
+![The result Export menu listing CSV, JSON, NDJSON, Markdown, HTML and Excel .xlsx](/img/tabularis-export-excel.png)
+
+Values that the built-in drivers deliver as strings to keep their precision, which means `DECIMAL` and `NUMERIC` columns and integers beyond 2^53, are written as text cells, so no digit and no leading zero is lost.
 
 ### File names
 
@@ -543,7 +579,7 @@ Right-click any column header to open the header context menu. Available actions
 | **Copy as `column`**               | Copies the column name quoted as an identifier.                                                                                 |
 | **Copy as table.column**           | Copies the column name qualified with the table name.                                                                           |
 | **Copy column names**              | Since v0.29.0. Submenu that copies all column names of the result, in grid order: **One per line**, **As JSON array**, or **As SQL list** (comma-separated, quoted for the driver). |
-| **Freeze first column** / **Unfreeze first column** | Since v0.30.0. Keeps the first data column in view while scrolling horizontally (see [Freezing the First Column](#freezing-the-first-column)). |
+| **Freeze up to this column** / **Unfreeze columns** | Since v0.35.0, replacing **Freeze first column**. Keeps this column and every column before it in view while scrolling horizontally (see [Freezing Columns](#freezing-columns)). |
 | **Column statistics**              | Since v0.29.0, table tabs only. Opens the [column statistics](#column-statistics) popover.                                      |
 | **Copy column values**             | Copies the column's values, newline-separated (see [Column-level copy](#column-level-copy)).                                    |
 | **Copy column values as SQL IN**   | Copies the column's values as a ready-to-paste SQL `IN` list.                                                                   |

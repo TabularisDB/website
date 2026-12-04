@@ -44,6 +44,18 @@ The classifier is the same conservative one used for [read-only mode](/wiki/mcp-
 
 Since v0.28.0 the classifier treats side-effecting reads (`SELECT … INTO`, locking clauses, side-effecting PostgreSQL functions, SQLite `PRAGMA` assignments) as writes, and a query that skips approval because it was classified as a read runs in a read-only transaction on the built-in drivers (PostgreSQL, MySQL/MariaDB, SQLite), so the database refuses any write the classifier missed. See [Read-only Mode → Enforced by the database](/wiki/mcp-readonly-mode#enforced-by-the-database).
 
+## Per-connection override
+
+Since v0.35.0 the connection editor has an **MCP query approval** choice: **Inherit global** (the default, showing the current global mode), **All queries**, **Writes only** or **Off**. It overrides the table above for that connection only; **Inherit global** switches back at any time.
+
+- **Read-only comes first.** A saved read-only connection, a read-only driver or an [MCP read-only rule](/wiki/mcp-readonly-mode) rejects a write before approval, EXPLAIN or execution, even when the mode is **Off**. A query edited during approval is classified again.
+- **Provider and plugin isolation.** Connections imported from a provider always inherit the host's mode, and the setting is not sent to plugins. Exported `connections.json` files omit it for connections that inherit.
+- **Tabularis Web.** Only local administrators see the selector, and creating or duplicating a connection with an explicit override needs the same authorization.
+
+The choice is on the **Advanced** tab of the connection editor.
+
+![Connection editor, Advanced tab, with the MCP query approval list open on Inherit global, All queries, Writes only and Off](/img/tabularis-mcp-approval-per-connection.png)
+
 ## Pre-flight EXPLAIN
 
 The plan preview is the most useful thing in the modal — it's why approval gates are different from the "yes/no" prompts other tools offer.

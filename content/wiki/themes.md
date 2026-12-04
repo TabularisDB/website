@@ -20,6 +20,12 @@ Since v0.26.0 every built-in theme meets **WCAG 2.2 AA** contrast on the color p
 
 <video src="/videos/posts/tabularis-theme-tokens.mp4" poster="/videos/posts/tabularis-theme-tokens.jpg" controls autoplay loop muted playsinline></video>
 
+### Dropdowns follow the theme (since v0.35.0)
+
+Every dropdown in the app (connection settings, export and import dialogs, the grid find bar, notebook cells, charts) uses one themed menu instead of the operating system's native select popup. The panel takes its colors from the active theme: the selected option shows a check mark and accent text, the hovered row gets a tinted background with an accent bar on the left. Menus with more than eight options get a search field, and they are fully keyboard-driven (arrow keys, Enter, Escape).
+
+![The same open dropdown in each of the twelve built-in themes](/img/tabularis-themed-select-themes.png)
+
 ## Theme Mode: Static or Follow System
 
 Since v0.22.0 the **Theme Mode** switch in **Settings → Appearance** decides whether the theme is fixed or tracks the operating system:

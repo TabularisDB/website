@@ -169,6 +169,11 @@ Every hook is a typed wrapper over the runtime `window.__TABULARIS_API__`:
 | `usePluginTheme()` | `themeId`, `themeName`, `isDark` (true unless the theme id contains `-light`), the full `ThemeColors` token set |
 | `usePluginTranslation(pluginId)` | translator backed by the plugin's `locales/<lang>.json` files |
 | `openUrl(url)` | opens the URL in the **system** browser, not the app webview |
+| `saveFile({ data, suggestedName, mimeType? })` | since v0.35.0, asks the host to open the native save dialog and write the file. Resolves to `true` when saved and `false` when the user cancelled. `data` is a `Blob`, an `ArrayBuffer` or a typed array. The call has a one-hour timeout because the dialog can stay open |
+
+### Saving Files
+
+A slot runs in an iframe sandboxed with `allow-scripts` only, so it cannot start a download itself. To hand an export (CSV, a report, an image) to the user, build the bytes and call `saveFile` from `@tabularis/plugin-api`, or the `saveFile()` hook; the host shows the save dialog and writes the file, and the sandbox stays unchanged.
 
 ## Translations
 
