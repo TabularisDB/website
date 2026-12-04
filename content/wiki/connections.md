@@ -461,13 +461,24 @@ Backups run only while Tabularis is open. Plugin drivers are supported when they
 
 ## Import From Other SQL Clients (Beta)
 
-The **Import → Import from App** menu next to *Add Connection* reads saved connections from **DBeaver**, **Beekeeper Studio**, **TablePlus**, **DataGrip**, **Sequel Ace**, and, since v0.31.0, **HeidiSQL**, **Navicat** and **MySQL Workbench**. Credential import depends on the source; the three new importers do not import passwords.
+The **Import → Import from App** menu next to *Add Connection* reads saved connections from **DBeaver**, **Beekeeper Studio**, **TablePlus**, **DataGrip** and the other [JetBrains IDEs](#jetbrains-ides), **Sequel Ace**, and, since v0.31.0, **HeidiSQL**, **Navicat** and **MySQL Workbench**. Credential import depends on the source; the three new importers do not import passwords.
 
 ![Import from App modal reviewing connections found in DBeaver, with per-connection action and target-group selectors](/img/tabularis-import-from-app.png)
 
 Nothing is merged blindly: a preview lists every connection found, flags duplicates against your existing set (keep, replace, or skip), and lets each new connection pick a target group — or create one on the fly — with defaults seeded from the source app's own folder structure.
 
+The source list shows only the sources you can import from: apps whose connection files Tabularis found, and sources that read a file or a folder you choose. Tabularis is first, Project Configuration is last, and the other sources are sorted by name. The search field above the list filters the sources by name, and the JetBrains IDEs share one collapsible group.
+
 If TablePlus stores its data outside the default Application Support location, auto-discovery reports the source as unavailable; since v0.21.0 you can point the importer at the TablePlus `Data` directory (or a plist inside it) instead.
+
+### JetBrains IDEs
+
+All JetBrains IDEs with the database plugin store their data sources in the same files as DataGrip. Each of these IDEs is a source in the **JetBrains IDEs** group: **CLion**, **DataGrip**, **GoLand**, **IntelliJ IDEA**, **PhpStorm**, **PyCharm**, **RubyMine**, **RustRover** and **WebStorm**.
+
+- Tabularis reads `dataSources.xml` and `dataSources.local.xml` from the IDE's `options` folder, from `projects/*/.idea`, and from the `.idea` folder of each project in the IDE's recent projects list. It reads `sshConfigs.xml` only from the IDE's `options` folder.
+- An IDE shows in the list only when one of these folders holds a `dataSources.xml`.
+- SSH tunnels and SSL settings are imported. Passwords are not: the IDEs keep them in the JetBrains credential store.
+- Rider is not supported, because it lists its solutions in a different file.
 
 ### HeidiSQL, Navicat and MySQL Workbench
 
@@ -488,7 +499,7 @@ Since v0.33.0 the source list includes **Project Configuration (.env / Compose)*
 - For Compose services, only published ports are reachable from your machine; a container port that is not published gets a warning.
 - Passwords found in the files are imported as credentials, never shown in the preview or in warnings.
 
-Review the imported profiles and enter their passwords before connecting. The feature is marked **beta**: parser coverage across eight apps and three platforms will keep improving, and the modal links directly to the [issue tracker](https://github.com/TabularisDB/tabularis/issues) for files that do not parse cleanly.
+Review the imported profiles and enter their passwords before connecting. The feature is marked **beta**: parser coverage across all sources and three platforms will keep improving, and the modal links directly to the [issue tracker](https://github.com/TabularisDB/tabularis/issues) for files that do not parse cleanly.
 
 ## Multi-Database Support (MySQL / MariaDB)
 
