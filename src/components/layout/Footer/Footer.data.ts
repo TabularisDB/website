@@ -149,6 +149,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
             {label: 'Documentation', href: '/wiki'},
             {label: 'Blog', href: '/blog'},
             {label: 'Changelog', href: '/changelog'},
+            {label: 'Code signing policy', href: '/privacy-policy#code-signing-policy'},
             {label: 'Newsletter', href: '/subscribe'},
             {label: 'Product Demos', href: '/demos'},
             {label: 'Compare', href: '/compare'},

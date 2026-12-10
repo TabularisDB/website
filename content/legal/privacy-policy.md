@@ -1,9 +1,30 @@
 ---
 title: Privacy Policy
-updated: October 2026
+updated: December 2026
 ---
 
-This policy explains how personal data is collected and used on tabularis.dev, in particular when you subscribe to the newsletter, answer the user survey or contact us about sponsorship. It is provided under Articles 13 and 14 of the EU General Data Protection Regulation (GDPR, Regulation (EU) 2016/679). The Tabularis desktop app itself collects no personal data and needs no account. Cookies and local storage are covered in the [Cookie Policy](/cookie-policy).
+This policy explains how personal data is collected and used on tabularis.dev, in particular when you subscribe to the newsletter, answer the user survey or contact us about sponsorship. It is provided under Articles 13 and 14 of the EU General Data Protection Regulation (GDPR, Regulation (EU) 2016/679). The [desktop app section](#desktop-app-privacy) explains what happens when you connect to a database or use online features. Cookies and local storage are covered in the [Cookie Policy](/cookie-policy).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+This policy covers stable Windows releases of Tabularis. For a signed installer, the **Digital Signatures** tab in the file’s Windows properties identifies the publisher as **SIGNPATH FOUNDATION**. Earlier releases, including 0.35.0 as originally published, have unsigned installers.
+
+| Role | Project members and responsibilities |
+| --- | --- |
+| Committers and reviewers | [debba](https://github.com/debba), [NewtTheWolf](https://github.com/NewtTheWolf), [wajrock](https://github.com/wajrock) and [itsmunzir](https://github.com/itsmunzir) maintain the [source repository](https://github.com/TabularisDB/tabularis) and review contributions. |
+| Release signing approver | [Andrea Debernardi (debba)](https://github.com/debba) reviews and approves production signing requests in SignPath. |
+
+Signing takes place during the release build. SignPath receives the build artifacts and the information identifying their source. Your database credentials, queries and results are not part of a signing request. See [desktop app privacy](#desktop-app-privacy), the [SignPath privacy policy](https://signpath.io/privacy-policy) and the [Foundation’s signing terms](https://signpath.org/terms).
+
+## Desktop app privacy
+
+Tabularis can be used without a Tabularis account. The desktop app does not send usage telemetry or automatic crash reports.
+
+- **Database connections and backups.** Queries go to the database you connect to. If you configure a WebDAV backup, the app sends the backup to the server you choose.
+- **Updates and extensions.** When update checks are enabled, the app contacts GitHub for release information. GitHub also serves release notes and downloads. Browsing or installing extensions contacts the configured registry and its download hosts. Those services receive ordinary network request information such as your IP address. Plugin download requests can also include the plugin version and target platform. See the [GitHub privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+- **Optional AI features.** When you use an AI feature, the configured model endpoint receives the prompt and relevant context, which may include SQL or schema information. For a hosted model, the provider’s privacy policy applies, for example [OpenAI’s](https://openai.com/policies/privacy-policy/) or [Anthropic’s](https://www.anthropic.com/legal/privacy). You can also configure a local model. See the [AI settings and providers](/wiki/ai-assistant).
 
 ## Data controller
 

@@ -6,7 +6,7 @@ import type {Metadata} from 'next';
 const path = '/privacy-policy';
 const title = 'Privacy Policy | Tabularis';
 const description =
-    'How tabularis.dev collects and uses personal data from the newsletter, survey and sponsor contact forms.';
+    'Privacy information for the Tabularis website and desktop app, including the code signing policy for Windows releases.';
 
 export const metadata: Metadata = {
     title,
