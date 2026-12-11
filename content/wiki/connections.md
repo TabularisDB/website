@@ -17,11 +17,10 @@ The following drivers are registered at startup and available natively, with no 
 
 | Driver ID | Database | Default Port | Multi-database |
 | :--- | :--- | :--- | :--- |
-| `postgres` | PostgreSQL | 5432 | Opt-in, database → schema (see [below](#multi-database-support-postgresql)) |
 | `mysql` | MySQL / MariaDB | 3306 | Yes |
 | `sqlite` | SQLite | *(file path)* | — (file-based) |
 
-Each built-in driver renders with its own branded icon in the Connections page — the PostgreSQL elephant, MySQL dolphin, and SQLite cylinder — displayed in the driver's official color. Plugin drivers use any icon declared in their manifest, or a generic fallback.
+The Connections page uses the MySQL and SQLite icons for these drivers. Plugin drivers can supply their own icon.
 
 Additional drivers can be installed as [plugins](/wiki/installing-plugins).
 
@@ -35,24 +34,13 @@ These databases document Tabularis in their official docs, with their own connec
 - [ClickHouse](https://clickhouse.com/docs/integrations/connectors/tools/gui#tabularis): ClickHouse plugin
 - [Trino](https://trino.io/ecosystem/client-application#tabularis): Trino plugin (read-only)
 
-### Deprecated Built-in PostgreSQL Driver and Plugin Migration
+<a id="deprecated-built-in-postgresql-driver-and-plugin-migration"></a>
 
-Since v0.23.0 the built-in `postgres` driver is **deprecated** in favour of the [PostgreSQL plugin](https://github.com/TabularisDB/tabularis-postgresql-plugin) (`postgresql`), with a tentative removal date of 2026-10-05. The migration is opt-in in this release: nothing changes unless you click.
+### PostgreSQL driver migration
 
-- **Automatic plugin install.** At launch, if at least one saved connection uses the built-in `postgres` driver and a compatible plugin release is available, Tabularis installs and activates the `postgresql` plugin in the background. This re-triggers on every launch while such a connection exists, so uninstalling the plugin reinstalls it next time.
-- **Deprecated badge.** The built-in entry carries a **Deprecated** badge (tooltip: replacement and removal date) in the connection catalogue, on its card in **Settings → Plugins**, and on every connection row still using it. The plugin's catalogue entry sorts ahead of the built-in one.
-- **Banner.** The Connections page shows a dismissible *Try the new PostgreSQL plugin* banner once the plugin is ready (or a *couldn't be downloaded, we'll retry on the next launch* variant when the registry was unreachable). Dismissing hides it for the connections that existed at that moment; a new built-in connection brings it back.
-- **Switch to plugin.** Each built-in PostgreSQL connection has a migrate button on its card and a **Switch to plugin** entry in its context menu. After confirmation the driver flips to `postgresql`, the connection is reconnected if it was open, and a connection test runs. The resulting toast always offers **Undo** (which flips back and reconnects) and, on failure, **Report an issue**, which opens a pre-filled GitHub Issue Form in the plugin repository. A connection whose connection string is stored in the keychain gets a different confirmation: the secret does not carry over to the plugin and must be re-entered afterwards. Already migrated connections offer **Switch back to built-in**.
-- **Review connections.** The banner link opens a bulk checklist of every connection still on the built-in driver. Connections that use a capability the installed plugin does not declare (SSL or connection strings) are listed unchecked with the gap named inline and a **Report this gap** action; keychain-stored connection strings are unchecked with the re-entry warning; everything else is checked. **Migrate N selected** works through the rows sequentially with per-row status, one failure does not stop the rest, and migration continues if you close the modal.
-- Migrations are recorded in a persisted history. MySQL and SQLite are not deprecated yet and show no badge or migration action.
+PostgreSQL uses the [PostgreSQL plugin](https://github.com/TabularisDB/tabularis-postgresql-plugin) (`postgresql`, default port 5432). Since v0.36.0, Tabularis moves an existing `postgres` profile to the plugin once version **1.0.0-rc.16 or later** is installed and registered. It updates the driver ID on the existing connection. The connection ID and other saved settings carry over.
 
-<div class="post-gallery">
-
-![Connections page with the dismissible Try the new PostgreSQL plugin banner announcing the built-in driver retirement (tentatively 2026-10-05) and its Review connections link, above the connection cards, one of which carries the Deprecated badge next to its driver chip](/img/tabularis-postgres-deprecation-banner.png)
-
-![The Review connections modal opened from the banner: it lists the one connection still on the built-in driver as a checked row, with Close and Migrate 1 selected buttons](/img/tabularis-migration-checklist.png)
-
-</div>
+By default, Tabularis installs or updates the replacement in the background. An offline machine can use an already installed, active plugin. If the registry is unreachable and there is no compatible active plugin, the connection must wait. Install and enable a compatible version under **Settings → Plugins**. This also applies to managed installations that disable automatic plugin installation.
 
 ## Managed PostgreSQL with Neon
 
@@ -213,7 +201,7 @@ Since v0.31.0 PostgreSQL and MySQL profiles have **Connect timeout** in the **Ad
 
 ### Query Timeout
 
-**Query timeout (seconds)** in the **Advanced** tab stops a query on the server once it has run that long; leave it empty for no limit. The built-in PostgreSQL driver has it since v0.32.0, and since v0.33.0 the built-in MySQL/MariaDB driver does too. On MySQL the timeout sends `KILL QUERY` over a separate connection and reports *Query stopped after N s by the connection's query timeout*; the connection stays open, so the remaining statements of a batch still run. If the server does not confirm the stop within 5 seconds, the batch fails and that connection is closed instead of returned to the pool.
+**Query timeout (seconds)** in the **Advanced** tab stops a query on the server once it has run that long; leave it empty for no limit. The built-in MySQL/MariaDB driver supports it since v0.33.0. On MySQL the timeout sends `KILL QUERY` over a separate connection and reports *Query stopped after N s by the connection's query timeout*; the connection stays open, so the remaining statements of a batch still run. If the server does not confirm the stop within 5 seconds, the batch fails and that connection is closed instead of returned to the pool.
 
 **Stop** in the editor also ends a MySQL query on the server since v0.33.0, instead of leaving it running and holding its locks. Plugin drivers show the field when they declare the `query_timeout` capability.
 
@@ -237,7 +225,7 @@ Plugin drivers offer the local socket when they declare the `unix_socket` capabi
 
 Since v0.29.0, PostgreSQL connections have a **Pooler mode** field in the **Advanced** tab, with three options: **None (direct connection)**, **PgBouncer transaction** and **PgBouncer session**. Tabularis does not detect a pooler at runtime; the field is a declaration, stored as `pooler_mode` in the connection profile (omitted for direct connections) and passed to the driver.
 
-The [PostgreSQL plugin](https://github.com/TabularisDB/tabularis-postgresql-plugin) reads it: in transaction mode it skips its own named prepared statements, which a transaction-mode pooler can lose between two messages, and explains the errors that custom types can still trigger. With **PgBouncer transaction** selected, the form recommends setting `max_prepared_statements > 0` in `pgbouncer.ini` when the database uses custom types (enums, composites, extension types), so named statements survive connection reassignment. The deprecated built-in `postgres` driver ignores the field.
+The [PostgreSQL plugin](https://github.com/TabularisDB/tabularis-postgresql-plugin) reads it: in transaction mode it skips its own named prepared statements, which a transaction-mode pooler can lose between two messages, and explains the errors that custom types can still trigger. With **PgBouncer transaction** selected, the form recommends setting `max_prepared_statements > 0` in `pgbouncer.ini` when the database uses custom types (enums, composites, extension types), so named statements survive connection reassignment.
 
 ### SQLite
 
@@ -343,6 +331,12 @@ Full reference: [AWS SSM Tunneling](/wiki/aws-ssm-tunneling).
 
 ![Connection editor with the AWS SSM port forwarding settings](/img/tabularis-aws-ssm-tab.png)
 
+## Server sessions
+
+Open **Sessions** in the Explorer on a MySQL/MariaDB connection or a driver that declares `server_sessions`. Search by user, host, database or query, filter to active sessions and open **Full SQL** to inspect a statement. Use refresh or select a refresh interval. **Current** marks the connection Tabularis is using.
+
+**Cancel query** stops a statement. **Terminate** closes the client session. Both ask for confirmation, require permission on the database server, and are disabled on read-only connections.
+
 ## Connection Actions
 
 Right-click any connection — in the sidebar or on the Connections page — for:
@@ -352,7 +346,7 @@ Right-click any connection — in the sidebar or on the Connections page — for
 - **Delete** — removes the profile from `connections.json` and the associated keychain entry
 - **Disconnect** — closes the active connection pool without deleting the profile. SSH tunnels are shared between connections that use the same bastion and target, and stay open until Tabularis quits or the proxy settings change
 - **Open in New Window** — opens the connection in its own standalone window (see below)
-- **Switch to plugin** / **Switch back to built-in** — on built-in PostgreSQL connections only, since v0.23.0 (see [Deprecated Built-in PostgreSQL Driver and Plugin Migration](#deprecated-built-in-postgresql-driver-and-plugin-migration))
+- **Copy as Connection URL** — use the context menu on the Connections page to copy a URL for import into another client. The password and any SSH, Kubernetes or SSM tunnel configuration are omitted.
 
 ### Open in New Window
 
@@ -546,7 +540,7 @@ Since v0.29.0 a PostgreSQL connection can browse several databases on the same s
 1. In the connection form, check **Browse multiple databases on this connection**. The single **Database** field is cleared and the **Databases** tab opens.
 2. Pick a mode, as for MySQL: **All databases** loads every database on the server at connect time; **Choose databases** lets you load the list, check the databases you want and choose the **Default database**.
 
-Each database becomes a top-level node in the Explorer sidebar, with its own schema picker, and expands into its schemas and then their tables, views, routines and triggers. Everything available on a single-database connection works inside each node: create and drop tables, columns, indexes, foreign keys, views and triggers; run, edit and drop routines; open a console; open the [ER diagram](/wiki/er-diagram), whose window has a schema switcher; [dump and import](/wiki/dump-import). Every command is sent to the database you clicked, on the built-in driver and on the PostgreSQL plugin's RPC path. The command palette's object search covers the nested databases as well.
+Each database becomes a top-level node in the Explorer sidebar, with its own schema picker, and expands into its schemas and then their tables, views, routines and triggers. Everything available on a single-database connection works inside each node: create and drop tables, columns, indexes, foreign keys, views and triggers; run, edit and drop routines; open a console; open the [ER diagram](/wiki/er-diagram), whose window has a schema switcher; [dump and import](/wiki/dump-import). Every command is sent to the database you clicked, through the PostgreSQL plugin. The command palette's object search covers the nested databases as well.
 
 Persisted schema selections and preferences are kept per database. The [MCP server](/wiki/mcp-server) tools `list_tables`, `describe_table` and `run_query` take an optional `database` argument to target one of these databases.
 
@@ -567,7 +561,7 @@ Tabularis continuously monitors every active connection with a lightweight ping 
 ### How it works
 
 1. Every **N seconds** (default: 30), Tabularis sends a ping to each open connection.
-2. Built-in drivers (PostgreSQL, MySQL, SQLite) use a pool-level `ping` — no extra query is executed.
+2. Built-in drivers (MySQL/MariaDB and SQLite) use a pool-level `ping` — no extra query is executed.
 3. Plugin drivers receive a `ping` JSON-RPC call. If the plugin has not implemented `ping`, Tabularis falls back to `test_connection` automatically.
 4. After **2 consecutive failures**, the connection pool is closed, the connection is removed from the active set, and a `connection-health-failed` event is emitted to the UI.
 
@@ -604,13 +598,19 @@ Since v0.33.0 a connection can be locked with **Read-only mode** in the **Advanc
 
 - The connection shows a **Read-only mode** badge, and the editor a banner with the connection name followed by *"— read-only mode"*. Editing and schema actions are disabled, split panes included.
 - The policy is enforced in the shared backend, so it applies to the desktop app, [Tabularis Web](/wiki/web-mode) and the [MCP server](/wiki/mcp-server), and covers queries, batches, row edits, schema changes and imports. A blocked write reports *"This connection is read-only. Disable read-only mode in its settings to allow writes."*
-- On the built-in PostgreSQL, MySQL/MariaDB and SQLite drivers it is also enforced by the database, through a separate protected connection pool.
+- On the built-in MySQL/MariaDB and SQLite drivers it is also enforced by the database, through a separate protected connection pool.
 - Exports keep working.
 - It takes effect before the [Production Write Guard](#production-write-guard), whatever its "don't ask again" state.
 
 Current limits: the saved startup script is skipped while the mode is on, explicit transaction commands are rejected and batch statements run independently, and Visual EXPLAIN is unavailable (a raw `EXPLAIN` runs on the protected path).
 
 Plugin drivers support the mode when they declare `read_only_queries` (a protected read path) or are read-only by design (`readonly`, which also shows the badge); for other plugins the checkbox is disabled with *"This driver does not support protected read-only queries."* A plugin that also declares `query_classification` decides whether its own (non-SQL) queries are reads, so a MongoDB `find` is no longer rejected as a write. The saved policy also applies to [stored routine](/wiki/stored-routines) debugging sessions. See the [Plugin Protocol](/wiki/plugin-protocol).
+
+### Temporary write access
+
+Choose **Allow writes** in the editor banner and select **1**, **5** or **15 minutes**. Only this window receives the grant. Other windows and MCP clients continue to use the saved read-only policy. Production confirmations still apply. The countdown ends when the time expires and the connection has no running query or open transaction. Choose **Lock now** to end a grant early, or **Roll back and lock** to close an open transaction after a query finishes. This control is available on drivers that support writes.
+
+![The Dispatch reporting profile is read-only. Its temporary write access dialog offers one, five or fifteen minutes, with five selected.](/img/tabularis-temporary-write-access.png)
 
 ### Other Safeguards
 

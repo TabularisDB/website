@@ -36,6 +36,7 @@ Tabularis ships with a set of keyboard shortcuts for common actions across navig
 | :--- | :--- | :--- |
 | Run query | `⌘+F5` | `Ctrl+F5` |
 | Run query (from Monaco editor) | `⌘+Enter` | `Ctrl+Enter` |
+| Run statement and move to next | `⇧+⌥+Return` | `Shift+Alt+Enter` |
 | Run all statements | `⌘+Shift+F5` | `Ctrl+Shift+F5` |
 | Run all statements (from Monaco editor) | `⌘+Shift+Enter` | `Ctrl+Shift+Enter` |
 | Trigger autocomplete suggestions | `⌘+I` | `Ctrl+Space` |

@@ -420,6 +420,14 @@ or, since v0.23.0, the **raw** shape, which hands the database's own plan output
 
 The host treats a result as raw only when `engine`, `format` and `payload` are all strings. `original_query` may be omitted or `null`; the host fills it from the request. Plugins returning the parsed shape stay supported.
 
+### Server sessions
+
+A driver can set `server_sessions: true` and implement `list_server_sessions`, `cancel_server_session` and `terminate_server_session`. The host exposes the [Sessions view](/wiki/connections#server-sessions) only for drivers with this capability. Cancel and terminate are subject to database permissions and the connection’s read-only policy.
+
+### Result column origins
+
+A query result can include an optional `column_sources` array in the same order as `columns`. Supply the underlying table and column for a known source and `null` for expressions or unknown origins. Multiple result columns can come from different tables. See the [driver guide](https://github.com/TabularisDB/tabularis/blob/main/plugins/PLUGIN_GUIDE.md) for the wire format.
+
 ## EXPLAIN Parser Bundles *(optional, since v0.23.0)*
 
 A plugin that returns raw `explain_query` output ships the parser for it as an IIFE bundle and declares it in the `explain_parsers` array of its `.tabularium` manifest:

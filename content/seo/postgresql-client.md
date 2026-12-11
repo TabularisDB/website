@@ -19,6 +19,8 @@ It is built for people who regularly inspect schemas, run multi-step SQL, compar
 
 ## Why consider it
 
+Choose **PostgreSQL** in the connection catalog to install the driver. Existing profiles move to the plugin when it is ready. [PostgreSQL connection setup and migration](/wiki/connections#postgresql-driver-migration).
+
 ![Tabularis connection manager with PostgreSQL and other databases](/img/tabularis-connection-manager.png)
 
 If you work in PostgreSQL every day, the bottleneck is usually not connection support. It is the workflow around the query.

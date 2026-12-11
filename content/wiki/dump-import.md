@@ -29,7 +29,7 @@ To dump a database every day without opening this modal, use [Scheduled Database
 
 ## Import a Database
 
-Right-click a database in the sidebar and choose **Run SQL File...**, then select a `.sql` file — or a `.zip` archive, in which case the first `.sql` file inside it is used. After you confirm the warning that the import may overwrite existing data, the import starts and shows:
+Right-click a database in the sidebar and choose **Run SQL File...**, then select a `.sql` file, a gzip-compressed SQL dump (`.sql.gz`), or a `.zip` archive containing a `.sql` file. Gzip input is decompressed as statements are read. A driver that requires a whole SQL file receives a temporary extracted file, with a 512 MiB extracted-size limit. After you confirm the warning that the import may overwrite existing data, the import starts and shows:
 
 - An indeterminate progress bar with the number of statements executed so far.
 - The elapsed time.

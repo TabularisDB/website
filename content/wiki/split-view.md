@@ -65,5 +65,5 @@ Open the same data in a native MySQL connection on the left and a DuckDB plugin 
 
 ## Notes
 
-- Split View works with any combination of connection types: native drivers (PostgreSQL, MySQL, SQLite) and plugin drivers can coexist in the same split workspace.
+- Split View works with any combination of connection types: native drivers (MySQL/MariaDB and SQLite) and plugin drivers such as PostgreSQL can coexist in the same split workspace.
 - Each pane maintains its own connection state independently — active schema selection, open transactions, and query history are not shared between panes.

@@ -282,6 +282,10 @@ Behaviour is unchanged — this only makes it visible *before* you commit to it.
 
 <video src="/videos/posts/tabularis-run-target-label.mp4" poster="/videos/posts/tabularis-run-target-label.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
+### Run statement and move to next
+
+Press **Shift+Alt+Enter** (**⇧⌥Return** on macOS) to execute the statement under the cursor and advance to the first token of the next one. At the end of the script, the cursor stays on the last statement. You can remap the shortcut in **Settings → Shortcuts**. Schema changes run from the SQL console also refresh the Explorer for that connection.
+
 ### Run All
 
 Press `Ctrl/Cmd + Shift + Enter` in the editor (`Ctrl/Cmd + Shift + F5` globally), or pick **Run All** at the top of the Run dropdown, to execute every statement in the editor. Results from each query appear in separate tabs in the results panel.
@@ -539,7 +543,7 @@ By default, queries are executed in auto-commit mode. However, you can manually 
 
 #### A tab keeps its transaction between runs (PostgreSQL)
 
-Since v0.26.0, on PostgreSQL (the built-in driver, and the [PostgreSQL plugin](https://github.com/TabularisDB/tabularis-postgresql-plugin) from 1.0.0-rc.5), an editor tab behaves like a session. `BEGIN`, the changes, a verifying `SELECT` and the final `COMMIT` can each be a separate run: when a run leaves an explicit transaction open, the tab keeps that connection instead of returning it to the pool, and the next run from the same tab continues the same transaction.
+Since v0.26.0, on PostgreSQL with the [PostgreSQL plugin](https://github.com/TabularisDB/tabularis-postgresql-plugin) from 1.0.0-rc.5, an editor tab behaves like a session. `BEGIN`, the changes, a verifying `SELECT` and the final `COMMIT` can each be a separate run: when a run leaves an explicit transaction open, the tab keeps that connection instead of returning it to the pool, and the next run from the same tab continues the same transaction.
 
 <video src="/videos/posts/tabularis-tab-transaction.mp4" poster="/videos/posts/tabularis-tab-transaction.jpg" controls autoplay loop muted playsinline></video>
 

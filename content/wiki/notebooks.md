@@ -214,6 +214,12 @@ Since v0.33.0, the **Filter outline...** field at the top narrows the entries to
 
 ![Outline panel with cell navigation](/img/posts/tabularis-notebook-outline-panel-cell-navigation.png)
 
+### Inspect a cell’s dependencies
+
+Select a SQL cell, then expand **Dependencies** below the outline. **Uses** shows referenced cells such as `{{cell_1}}`, **Parameters** lists referenced notebook parameters, and **Used by** lists SQL cells that consume this result. Click a cell to scroll to it and expand it. The panel updates as you edit, flags missing or invalid references and shows the path through a cycle. Inspecting a cell does not execute SQL.
+
+![The Dependencies panel for Carrier workload lists Outbound shipments as its input, min_parcels as its parameter and Priority carriers as its consumer.](/img/tabularis-notebook-dependencies.png)
+
 ## AI Integration
 
 If you have an AI provider configured in Settings, notebooks offer additional capabilities:

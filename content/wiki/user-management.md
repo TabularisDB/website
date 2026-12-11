@@ -11,6 +11,8 @@ Since v0.18.0 Tabularis can administer server accounts, not just read the schema
 
 The tab is available on any connection whose driver declares the `user_management` capability — today **MySQL** and **MariaDB** among the built-in drivers. PostgreSQL support is planned as a follow-up. Plugin drivers can opt in through `capabilities.userManagement`: all eight user-management methods, including the privilege catalog, are forwarded over JSON-RPC, so the catalog comes from the driver rather than being hard-coded for MySQL.
 
+Drivers with schema-scoped privileges can supply schema grant cards and a **Database / Schema** scope selector. For drivers with roles instead of host-qualified accounts, the view shows **NOLOGIN** and **SUPERUSER** badges where applicable and a **Can log in** toggle when creating a role. The available scopes and role attributes come from the driver.
+
 ## Opening the Tab
 
 Open it with the people icon (tooltip **Users & Privileges**) in the Explorer sidebar header of the active connection (on a narrow sidebar it moves into the header's actions menu). It opens as a regular editor tab, so it sits alongside your console, table and notebook tabs and can be reordered and closed like any of them. Opening it a second time focuses the existing tab instead of adding another.

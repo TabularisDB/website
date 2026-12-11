@@ -41,18 +41,16 @@ pub async fn execute_query<R: Runtime>(
 
 ### 1. Unified Driver Trait
 To support diverse database engines, Tabularis implements a strict trait (`DatabaseDriver`) in Rust. This ensures that the frontend React code does not need to know the specifics of PostgreSQL vs MySQL dialects when requesting schemas.
-- **Native Drivers**: Asynchronous, connection-pooled access to MySQL and SQLite through the `sqlx` crate, and to PostgreSQL through `tokio-postgres` with a `deadpool-postgres` pool.
+- **Native Drivers**: Asynchronous, connection-pooled access to MySQL and SQLite through the `sqlx` crate. PostgreSQL connections use the PostgreSQL plugin.
 - **JSON-RPC Drivers**: For plugins, the Rust backend spawns child processes and implements the `DatabaseDriver` trait by proxying method calls to the plugin via stdin/stdout.
 
 ### 2. Connection State & Concurrency
-Connection pools are managed using `tokio` and thread-safe static globals. Each driver (PostgreSQL, MySQL, SQLite) has its own pool map:
+Connection pools are managed using `tokio` and thread-safe static globals. Each built-in driver (MySQL, SQLite) has its own pool map:
 ```rust
-// Three separate static globals, one per driver (RwLock is tokio::sync::RwLock)
+// Two separate static globals, one per driver (RwLock is tokio::sync::RwLock)
 type PoolMap<T> = Arc<RwLock<HashMap<String, Pool<T>>>>;          // sqlx pools
-type PgPoolMap  = Arc<RwLock<HashMap<String, deadpool_postgres::Pool>>>;
 
 static MYSQL_POOLS:    Lazy<PoolMap<MySql>>  = ...;
-static POSTGRES_POOLS: Lazy<PgPoolMap>       = ...;
 static SQLITE_POOLS:   Lazy<PoolMap<Sqlite>> = ...;
 ```
 Using `RwLock` allows multiple concurrent readers while ensuring exclusive access for writes, so the UI remains responsive while connections are being established or closed.

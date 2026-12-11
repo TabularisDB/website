@@ -57,7 +57,7 @@ When **Allow SSH password/PIN prompt** is enabled on a connection and the tunnel
 
 - Enable it with the **Allow SSH password/PIN prompt** toggle in the connection modal.
 - Leave it off for fully non-interactive setups (agent or stored credentials) so a connection can never block waiting for input.
-- Prompt text is localized across all thirteen supported languages.
+- Prompt text is localized across all fifteen supported languages.
 
 Since v0.28.0 stored secrets (the key passphrase and the account password) also go through Tabularis's own askpass helper, so SSH no longer falls back to a system `ssh-askpass` program, which on macOS failed looking for the missing `/usr/X11R6/bin/ssh-askpass`. The helper requires a per-launch token on every platform, returns the stored passphrase only for OpenSSH's prompt for the selected key, and the stored password only for password prompts. If the helper cannot start, the tunnel fails with an error instead of falling through.
 
@@ -122,7 +122,7 @@ A single port forward cannot serve a driver that discovers and connects to sever
 - Lookups the driver makes before connecting, such as the SRV and TXT records of `mongodb+srv://`, still use the local resolver. If those records exist only in the private network, use a seedlist URI.
 - One SOCKS5 tunnel is shared by every connection through the same SSH user, host and port.
 
-The MongoDB plugin is the first driver to use it, from its next release.
+The [MongoDB plugin 0.2.2](https://github.com/TabularisDB/tabularis-mongodb-plugin/releases/tag/v0.2.2) supports this mode for replica sets and SRV connections. When using MCP, tunnels opened by its server close when the process exits.
 
 ## HTTP / SOCKS5 Proxies
 

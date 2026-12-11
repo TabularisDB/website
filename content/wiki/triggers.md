@@ -5,7 +5,9 @@ excerpt: "Browse, create, edit, and drop triggers on PostgreSQL, MySQL/MariaDB, 
 category: "Database Objects"
 ---
 
-Tabularis manages **triggers** as a first-class database object across all three built-in drivers — listing, viewing definitions, creating, editing, and dropping — with sidebar integration and a guided editor modal.
+Tabularis manages **triggers** as a first-class database object on MySQL/MariaDB, SQLite and plugin drivers that declare trigger support — listing, viewing definitions, creating, editing, and dropping — with sidebar integration and a guided editor modal.
+
+The [CockroachDB plugin 1.2.0](https://github.com/TabularisDB/tabularis-cockroachdb-plugin/releases/tag/v1.2.0) supports listing, creating and dropping triggers on CockroachDB 24.3 and later.
 
 ## Browsing Triggers
 
