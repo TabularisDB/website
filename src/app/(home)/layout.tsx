@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     alternates: {canonical: '/', types: FEED_ALTERNATES},
 };
 
-export default function HomePage() {
+export default function HomeLayout({children}: {children: React.ReactNode}) {
     return (
         <div className="container">
             <JsonLd
@@ -43,6 +43,7 @@ export default function HomePage() {
             <PluginEcosystem />
             <ContributorsWall />
             <BlogOverview />
+            {children}
         </div>
     );
 }
