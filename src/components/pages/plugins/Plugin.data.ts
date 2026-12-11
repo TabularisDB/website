@@ -33,6 +33,7 @@ export const PLUGIN_ICONS: Record<string, string | null> = {
     scylladb: 'scylladb',
     firebird: 'firebird',
     'sql-anywhere': 'sql-anywhere',
+    trino: 'trino-presto',
     'trino-presto': 'trino-presto',
     surrealdb: 'surrealdb',
     snowflake: 'snowflake',

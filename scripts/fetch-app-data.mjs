@@ -84,6 +84,7 @@ function toLegacyPlugin(detail, kind) {
         author: detail.author,
         homepage: detail.homepage || detail.repoUrl,
         registry_url: `${TABULARIUM}/plugins/${detail.id}`,
+        icon_url: detail.iconUrl || null,
         latest_version: detail.latestVersion,
         // legacy registry.json lists releases oldest-first; the API is newest-first
         releases: [...(detail.releases ?? [])].reverse().map((release) => ({

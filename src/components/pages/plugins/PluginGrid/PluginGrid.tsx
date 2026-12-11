@@ -63,19 +63,14 @@ export function PluginGrid({activeKind}: {activeKind?: string}) {
 function PluginCard({plugin}: {plugin: Plugin}) {
     const kind = kindOf(plugin);
     const iconSlug = getPluginIcon(plugin.id);
+    const iconSrc = iconSlug ? `/img/logos/plugins/${iconSlug}.svg` : plugin.icon_url;
     const minVersion = getLatestRelease(plugin)?.min_tabularis_version;
     const KindIcon = getKindIcon(kind);
 
     return (
         <Card>
             <Card.Header
-                icon={
-                    iconSlug ? (
-                        <img src={`/img/logos/plugins/${iconSlug}.svg`} alt="" className={styles.logo} />
-                    ) : (
-                        <KindIcon />
-                    )
-                }
+                icon={iconSrc ? <img src={iconSrc} alt="" className={styles.logo} /> : <KindIcon />}
                 aside={<PluginKindLabel kind={kind} />}
             />
             <Card.Content>
