@@ -140,6 +140,20 @@ export const SPONSORS: Sponsor[] = [
         ],
     },
     {
+        id: 'coderabbit',
+        name: 'CodeRabbit',
+        tagline: 'Automated code reviews for Tabularis pull requests.',
+        url: 'https://www.coderabbit.ai/',
+        accentColor: '#FF570A',
+        ctaTextColor: '#000000',
+        logoImg: '/img/logos/sponsors/coderabbit.svg',
+        logoImgCompact: '/img/logos/sponsors/coderabbit_compact.svg',
+        logoImgBg: '#ffffff',
+        kind: 'sponsor',
+        modalDescription:
+            'CodeRabbit reviews pull requests in the Tabularis repository. Its inline comments help contributors and maintainers discuss changes and catch bugs before they merge.',
+    },
+    {
         id: 'blacksmith',
         name: 'Blacksmith',
         tagline: 'Faster, cheaper GitHub Actions runners, powering the CI behind Tabularis.',
