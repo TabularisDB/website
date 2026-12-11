@@ -16,6 +16,8 @@ export interface Plugin {
     author: string;
     homepage: string;
     registry_url?: string;
+    // Icon uploaded to the Tabularium registry, used when the site has no curated logo.
+    icon_url?: string | null;
     latest_version: string;
     releases: PluginRelease[];
 }
