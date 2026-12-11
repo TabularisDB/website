@@ -124,6 +124,8 @@ Set up a structured filter, click the bookmark beside **Filters**, then choose *
 
 Each table in a given connection, database and schema can have up to 20 presets. They survive restarts on desktop and in Tabularis Web. A preset keeps its disabled conditions and **Match all / Match any** setting. When a saved column has disappeared, Tabularis disables that condition and shows a warning.
 
+<video src="/videos/posts/tabularis-table-filter-presets.mp4" poster="/videos/posts/tabularis-table-filter-presets.jpg" controls autoplay loop muted playsinline aria-label="Saving and reapplying a filter for ready express shipments"></video>
+
 #### Match All / Match Any
 
 Since v0.28.0 the panel header has a two-button toggle. **Match all** joins the filter rows with `AND`; **Match any** joins them with `OR` and wraps the result in parentheses so it combines safely with the rest of the `WHERE`.

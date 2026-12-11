@@ -33,9 +33,11 @@ When you reopen a table, Tabularis restores its hidden columns, manual widths, s
 
 ## Save a table filter and use it again
 
-Build a filter in the table toolbar, open the bookmark next to **Filters** and choose **Save current filters…**. Give the preset a name, such as *Ready to ship*. The next time you open that table, choose the name to restore the conditions and rerun the query. A preset remembers disabled conditions and your **Match all** or **Match any** choice. If a column was removed in the meantime, its condition comes back disabled and the grid tells you why.
+Build a filter in the table toolbar, open the bookmark next to **Filters** and choose **Save current filters…**. In the video, *Ready express shipments* saves two conditions, `service = Express` and `status = Ready`. Clearing them shows all eight shipments. Reapplying the preset brings back Turin, Bristol and Porto. The next time you open that table, choose the name to restore the conditions and rerun the query. A preset remembers disabled conditions and your **Match all** or **Match any** choice. If a column was removed in the meantime, its condition comes back disabled and the grid tells you why.
 
 Each table can keep up to 20 named presets. They belong to that connection, database, schema and table, so saving one on a staging database leaves the production table’s presets alone. [@sahil-dev28](https://github.com/sahil-dev28) added presets in [#1816](https://github.com/TabularisDB/tabularis/pull/1816).
+
+<video src="/videos/posts/tabularis-table-filter-presets.mp4" poster="/videos/posts/tabularis-table-filter-presets.jpg" controls autoplay loop muted playsinline aria-label="Saving and reapplying a filter for ready express shipments"></video>
 
 ## See what a notebook cell depends on
 
