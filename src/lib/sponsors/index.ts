@@ -143,7 +143,7 @@ export const SPONSORS: Sponsor[] = [
         id: 'coderabbit',
         name: 'CodeRabbit',
         tagline: 'Automated code reviews for Tabularis pull requests.',
-        url: 'https://www.coderabbit.ai/',
+        url: 'https://www.coderabbit.ai/oss',
         accentColor: '#FF570A',
         ctaTextColor: '#000000',
         logoImg: '/img/logos/sponsors/coderabbit.svg',
@@ -151,7 +151,18 @@ export const SPONSORS: Sponsor[] = [
         logoImgBg: '#ffffff',
         kind: 'sponsor',
         modalDescription:
-            'CodeRabbit reviews pull requests in the Tabularis repository. Its inline comments help contributors and maintainers discuss changes and catch bugs before they merge.',
+            'CodeRabbit helps review changes to Tabularis on GitHub. While reviewing saved table filters, it spotted a bug that left presets visible but impossible to edit after a temporary read error. The team fixed it and added a regression test before merging.',
+        features: [
+            {icon: '📋', text: 'Read a summary of the changes before opening the diff'},
+            {icon: '🔍', text: 'See review comments next to the lines they concern'},
+            {icon: '💬', text: 'Ask follow-up questions in the pull request'},
+            {icon: '🔄', text: 'Get fresh feedback when a contributor pushes a fix'},
+        ],
+        offer: {
+            title: 'Free code reviews for open source',
+            description:
+                'Maintainers can install CodeRabbit on a public GitHub or GitLab repository to get pull request reviews for free.',
+        },
     },
     {
         id: 'blacksmith',
