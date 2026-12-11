@@ -20,7 +20,7 @@ Fill in the required fields:
 | Field        | Notes                                                                    |
 | :----------- | :----------------------------------------------------------------------- |
 | **Name**     | A display label for the sidebar                                          |
-| **Driver**   | Select `postgres`, `mysql`, or `sqlite`                                  |
+| **Driver**   | Select MySQL/MariaDB, SQLite or an installed driver such as PostgreSQL                                  |
 | **Host**     | Hostname or IP address                                                   |
 | **Port**     | Pre-filled from the driver default (5432 for PostgreSQL, 3306 for MySQL) |
 | **Database** | The database name                                                        |

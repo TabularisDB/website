@@ -5,7 +5,7 @@ order: 1
 excerpt: 'Welcome to the Tabularis Wiki. Learn how to get started with the most modern database management tool.'
 ---
 
-**Tabularis** is a database management tool built with **Tauri** (Rust backend) and **React** (frontend). It runs as a desktop app on macOS, Windows and Linux, or, since v0.30.0, in a browser with [Tabularis Web](/wiki/web-mode), self-hosted on your own machine or server. It natively supports PostgreSQL, MySQL, MariaDB, and SQLite, and can be extended to any other database engine via its JSON-RPC plugin system.
+**Tabularis** is a database management tool built with **Tauri** (Rust backend) and **React** (frontend). It runs as a desktop app on macOS, Windows and Linux, or, since v0.30.0, in a browser with [Tabularis Web](/wiki/web-mode), self-hosted on your own machine or server. It includes MySQL/MariaDB and SQLite drivers. PostgreSQL and other engines connect through [driver plugins](/wiki/installing-plugins).
 
 ## What Tabularis Actually Does
 

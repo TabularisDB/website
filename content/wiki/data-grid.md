@@ -55,6 +55,12 @@ Since v0.31.0 the results header has a **Transpose** toggle. Fields become rows,
 
 ![CRM customer fields shown as rows in the transposed result grid](/img/tabularis-grid-transposed.png)
 
+### Reordering columns and remembering a table layout
+
+Drag a header or choose **Move left** or **Move right** in its menu. In the transposed view, use **Move up** or **Move down**. **Reset column order** restores the original order. Column order belongs to the open result. Exports follow the original result order.
+
+Table tabs remember hidden columns, manual widths, sort order and structured filters across restarts. A saved filter on a removed column comes back disabled. Use **Reset layout** in the header menu or toolbar to clear these preferences for one table. Turn off **Settings → Appearance → Data Grid → Remember table layout** to disable restoration.
+
 ### Hiding Columns
 
 Since v0.31.0 the column header menu offers **Hide column**, **Hide N columns** for selected columns, **Show hidden columns** and **Choose columns…**. The status bar's hidden-column chip opens a searchable checkbox list with **Show all**. You cannot hide the last visible column.
@@ -82,7 +88,7 @@ Since v0.35.0 the Find bar has a **Replace…** section that edits the matches. 
 
 ### Column Comments
 
-Since v0.25.0, hovering a column header shows the column's database comment next to its type when the driver provides one (PostgreSQL and MySQL/MariaDB built in; plugins that return `comment` metadata). See [Schema Management → Table and Column Comments](/wiki/schema-management#table-and-column-comments).
+Since v0.25.0, hovering a column header shows the column's database comment next to its type when the driver provides one (MySQL/MariaDB or a plugin that returns `comment` metadata). See [Schema Management → Table and Column Comments](/wiki/schema-management#table-and-column-comments).
 
 ![Column header tooltip showing the type and comment for price](/img/tabularis-grid-header-comment-tooltip.png)
 
@@ -111,6 +117,14 @@ Since v0.28.0 the panel is part of the layout rather than an overlay: it sits ab
 Since v0.30.0, on PostgreSQL connections and on plugins with the PostgreSQL SQL dialect, the **contains**, **starts with** and **ends with** operators show a **Match case** checkbox. Ticked, the default, the filter uses `LIKE`; unticked, it uses `ILIKE` for a case-insensitive match. Other dialects keep `LIKE`.
 
 ![A PostgreSQL products table filtered with name contains laptop and Match case unticked: the WHERE preview uses ILIKE and two rows match](/img/tabularis-filter-match-case.png)
+
+#### Saved filter presets
+
+Set up a structured filter, click the bookmark beside **Filters**, then choose **Save current filters…** and enter a name. Save at least one complete condition. A typed WHERE clause cannot be saved as a preset. Choose a preset to replace the current filters and run the table query again. The menu also lets you rename or delete a preset.
+
+Each table in a given connection, database and schema can have up to 20 presets. They survive restarts on desktop and in Tabularis Web. A preset keeps its disabled conditions and **Match all / Match any** setting. When a saved column has disappeared, Tabularis disables that condition and shows a warning.
+
+<video src="/videos/posts/tabularis-table-filter-presets.mp4" poster="/videos/posts/tabularis-table-filter-presets.jpg" controls autoplay loop muted playsinline aria-label="Saving and reapplying a filter for ready express shipments"></video>
 
 #### Match All / Match Any
 
@@ -217,6 +231,10 @@ Click the **+** button (**New Row**) in the results toolbar. A new empty row app
 On an editable UUID column (PostgreSQL and MariaDB `uuid`, SQL Server `uniqueidentifier`), the cell context menu has **Set random UUID** since v0.29.0. It stages a random UUID v4 as a pending change.
 
 ### Editing a Selection in Bulk
+
+**Type into a selection.** Shift-click to select a cell range, or select a column with its header button. Type once and press **Enter** or **Tab** to stage the value for every target. Each column validates the input first. If one rejects it, the edit stays open for correction. The shortcut requires an editable result with row identities and excludes primary keys and generated columns. Inspect the pending changes before submitting. Filtering, sorting, paging or refreshing a table asks for confirmation if the reload would discard pending edits.
+
+![Four shipments have the pending status Ready in the table grid, with Submit and Rollback available.](/img/tabularis-grid-bulk-edit.png)
 
 Since v0.29.0, right-clicking inside a selection shows an **Edit selection** submenu that applies one change to every selected cell:
 

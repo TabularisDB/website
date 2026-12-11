@@ -85,6 +85,6 @@ The stats refresh automatically every 2 seconds while the window is open. Click 
 
 ## Notes
 
-- The Task Manager only shows **plugin** processes in the plugin table. Native drivers (PostgreSQL, MySQL, SQLite) run inside the Rust backend and do not appear as separate processes.
+- The Task Manager only shows **plugin** processes in the plugin table. Native drivers (MySQL/MariaDB and SQLite) run inside the Rust backend and do not appear as separate processes.
 - Killing a plugin does not uninstall it. It will be available again next time you open a connection that uses that driver.
 - On Linux, disk I/O stats require the process to have sufficient permissions to read `/proc`.

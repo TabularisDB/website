@@ -66,7 +66,7 @@ Claude Desktop, Claude Code, Cursor, Windsurf, Antigravity, Codex — one-click 
 
 ### Plugin drivers included
 
-Connections backed by plugin drivers from the [plugin registry](/plugins) work over MCP exactly like the built-in PostgreSQL, MySQL, and SQLite drivers — the agent reaches whatever Tabularis reaches.
+Connections backed by plugin drivers from the [plugin registry](/plugins) work over MCP exactly like the built-in MySQL/MariaDB and SQLite drivers — the agent reaches whatever Tabularis reaches.
 
 ### Safety gates that fail closed
 

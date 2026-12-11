@@ -156,7 +156,7 @@ Since v0.29.0 **Save raw plan…** writes the original output to a file, unchang
 
 The AI tab sends the query and the raw EXPLAIN output to the configured AI provider and returns a structured analysis: what the query is doing, where the bottlenecks are, which indexes might help, and which rewrites are worth testing.
 
-The analysis uses the selected UI language, one of thirteen supported languages. With **Auto** (the default), it follows the resolved system language and falls back to English when no supported language matches.
+The analysis uses the selected UI language, one of fifteen supported languages. With **Auto** (the default), it follows the resolved system language and falls back to English when no supported language matches.
 
 This tab only appears when AI is enabled in **Settings > AI**. If no AI provider is selected, the tab shows a warning above the analysis, which then fails. It works with all supported providers: OpenAI, Anthropic, Ollama, OpenRouter, MiniMax, and custom OpenAI-compatible endpoints.
 

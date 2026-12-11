@@ -61,6 +61,8 @@ winget install Debba.Tabularis
 
 Download `tabularis_x.x.x_x64-setup.exe` (or the `.msi` installer) from [GitHub Releases](https://github.com/TabularisDB/tabularis/releases) and run it. Follow the on-screen instructions.
 
+For stable installers from v0.36.0, open **Properties → Digital Signatures** on the downloaded file to verify the **SIGNPATH FOUNDATION** publisher. See the [code signing policy](/privacy-policy#code-signing-policy).
+
 WebView2 is required — it ships pre-installed with Microsoft Edge and is present on all up-to-date Windows 10/11 machines.
 
 ## Linux

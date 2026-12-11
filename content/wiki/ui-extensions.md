@@ -37,6 +37,7 @@ Each slot passes its component a `context` object (and a `pluginId` prop). The f
 | `settings.plugin.actions` | Per-plugin actions in Settings | `targetPluginId` | Diagnostics, re-auth buttons |
 | `settings.plugin.before_settings` | Above the plugin settings form | `targetPluginId` | OAuth panels, status banners |
 | `connection-modal.connection_content` | Replaces the connection form for `no_connection_required` drivers | `driver`, `database`, `onDatabaseChange`, `connectionName` | Custom connection forms |
+| `connection-modal.actions` | General tab when creating a connection | `driver`, `connectionName`, `onConnectionCreated` | Optional setup flow for the selected driver. Await the callback after a successful creation to refresh the list and close the wizard. |
 | `connection-modal.extra_fields` | Below host/port in the connection form | `driver`, `extra`, `setExtraField`, `credentialFieldsHidden`, `setCredentialFieldsHidden`, `secretFields`, `setSecretField` | Plugin-specific connection settings and secrets |
 
 Since v0.29.0 the row editor slots resolve `driver` from the row's own connection rather than the globally active one, so in [split view](/wiki/split-view) a plugin filtered to one driver no longer appears on another driver's rows; if that connection is missing, `driver` is `null`. The toolbar slot receives the table's own schema (an explicit `null` stays schema-less).
