@@ -1,7 +1,6 @@
 'use client';
 
 import {Button} from '@/components/ui/Button/Button';
-import {VideoModal} from '@/components/ui/VideoModal/VideoModal';
 import clsx from 'clsx';
 import {PlayIcon} from 'lucide-react';
 import {useCallback, useEffect, useRef, useState} from 'react';
@@ -25,7 +24,6 @@ export function HeroVideo({
 }: HeroVideoPreviewProps) {
     const [videoReady, setVideoReady] = useState(false);
     const [hovering, setHovering] = useState(false);
-    const [modalOpen, setModalOpen] = useState(false);
     const videoRef = useRef<HTMLVideoElement>(null);
 
     const preloadVideo = useCallback(() => {
@@ -63,14 +61,6 @@ export function HeroVideo({
         return () => window.clearTimeout(timer);
     }, [previewing]);
 
-    const handleOpenModal = useCallback((event: React.MouseEvent) => {
-        event.stopPropagation();
-        trackEvent('hero-video', 'open', 'click');
-        setModalOpen(true);
-    }, []);
-
-    const handleCloseModal = useCallback(() => setModalOpen(false), []);
-
     return (
         <div
             className={styles.heroDemo}
@@ -105,14 +95,13 @@ export function HeroVideo({
 
             <Button
                 className={styles.fullscreenButton}
-                onClick={handleOpenModal}
+                href="/overview"
+                onClick={() => trackEvent('hero-video', 'open', 'click')}
                 aria-label="Watch the Tabularis overview video"
             >
                 <PlayIcon size={20} />
                 Watch full demo
             </Button>
-
-            <VideoModal src={src} poster={poster} open={modalOpen} onClose={handleCloseModal} />
         </div>
     );
 }

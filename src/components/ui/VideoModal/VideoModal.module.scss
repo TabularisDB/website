@@ -1,53 +1,74 @@
-.overlay {
+.dialog {
     position: fixed;
     inset: 0;
-    z-index: var(--z-modal);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: var(--space-8);
-    background: rgba(0, 0, 0, 0.9);
-    animation: fadeIn 0.2s ease;
-}
+    margin: auto;
+    width: min(94vw, 62rem, max(35rem, calc(143dvh - 15.5rem)));
+    max-height: 94dvh;
+    padding: 0;
+    overflow: auto;
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border: var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 40%);
 
-.dialog {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: var(--space-3);
-    width: 100%;
-    max-width: var(--max-width-md);
-    outline: none;
-
-    &:focus-visible {
-        outline: 2px solid var(--color-accent-teal);
-        outline-offset: 4px;
+    &::backdrop {
+        background: rgb(2 6 16 / 85%);
     }
 }
 
-.frame {
-    width: 100%;
-    overflow: hidden;
-    border: var(--border);
-    border-radius: var(--radius-md);
+.header,
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-6);
+}
+
+.header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    line-height: 1.3;
 }
 
 .player {
-    width: 100%;
-    height: 100%;
+    aspect-ratio: 1656 / 1080;
+    background: #080c17;
+    border-radius: 0;
 }
 
-.playerVideo {
-    width: 100%;
-    height: 100%;
+.video {
     object-fit: contain;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
+.footer {
+    p {
+        max-width: 62ch;
+        margin: 0;
+        color: var(--color-text-secondary);
+        line-height: 1.5;
     }
-    to {
-        opacity: 1;
+
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        color: var(--color-accent-teal);
+        font-weight: 600;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 640px) {
+    .header,
+    .footer {
+        padding: var(--space-3) var(--space-4);
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--space-2);
     }
 }

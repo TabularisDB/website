@@ -1,116 +1,58 @@
 'use client';
 
-import {useEffect, useRef, type RefObject} from 'react';
-import {createPortal} from 'react-dom';
+import {ArrowRightIcon} from 'lucide-react';
+import Link from 'next/link';
+import {useRouter} from 'next/navigation';
+import {useEffect, useRef} from 'react';
+import {CloseButton} from '@/components/ui/CloseButton/CloseButton';
 import {VideoPlayer} from '@/components/ui/VideoPlayer/VideoPlayer';
 import {useScrollLock} from '@/hooks/useScrollLock';
 import styles from './VideoModal.module.scss';
-import {CloseButton} from '../CloseButton/CloseButton';
 
-const FOCUSABLE_SELECTOR = 'video, button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
-
-interface VideoModalProps {
-    src: string;
-    poster: string;
-    open: boolean;
-    onClose: () => void;
-    ariaLabel?: string;
-    /** Element to refocus on close; falls back to whatever was focused on open. */
-    restoreFocusTo?: RefObject<HTMLElement | null>;
-}
-
-/* Fullscreen video overlay (portal + focus trap + scroll lock) shared by
-   every "watch demo" trigger: the home/rail poster preview and the post
-   sticky bar chip. */
-export function VideoModal({
-    src,
-    poster,
-    open,
-    onClose,
-    ariaLabel = 'Tabularis overview video',
-    restoreFocusTo,
-}: VideoModalProps) {
-    const dialogRef = useRef<HTMLDivElement>(null);
-    const previousFocusRef = useRef<HTMLElement | null>(null);
-
-    useScrollLock(open);
+export function VideoModal({description}: {description: string}) {
+    const router = useRouter();
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    useScrollLock(true);
 
     useEffect(() => {
-        if (!open) return;
+        const dialog = dialogRef.current;
+        dialog?.showModal();
+        return () => dialog?.close();
+    }, []);
 
-        previousFocusRef.current = document.activeElement as HTMLElement | null;
-        dialogRef.current?.focus();
+    const close = () => router.replace('/' + window.location.search, {scroll: false});
 
-        function handleKey(event: KeyboardEvent) {
-            if (event.key === 'Escape') {
-                onClose();
-                return;
-            }
-            if (event.key !== 'Tab') return;
-
-            const dialog = dialogRef.current;
-            if (!dialog) return;
-            const focusables = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-                (el) => !el.hasAttribute('disabled'),
-            );
-            if (focusables.length === 0) {
+    return (
+        <dialog
+            ref={dialogRef}
+            className={styles.dialog}
+            aria-labelledby="overview-title"
+            aria-describedby="overview-description"
+            onCancel={(event) => {
                 event.preventDefault();
-                dialog.focus();
-                return;
-            }
-            const first = focusables[0];
-            const last = focusables[focusables.length - 1];
-            const active = document.activeElement;
-            if (event.shiftKey) {
-                if (active === first || active === dialog) {
-                    event.preventDefault();
-                    last.focus();
-                }
-            } else if (active === last) {
-                event.preventDefault();
-                first.focus();
-            } else if (active && !dialog.contains(active)) {
-                event.preventDefault();
-                first.focus();
-            }
-        }
-
-        window.addEventListener('keydown', handleKey);
-        return () => {
-            window.removeEventListener('keydown', handleKey);
-            (restoreFocusTo?.current ?? previousFocusRef.current)?.focus();
-        };
-    }, [onClose, open, restoreFocusTo]);
-
-    if (!open) return null;
-
-    return createPortal(
-        <div
-            className={styles.overlay}
+                close();
+            }}
             onClick={(event) => {
-                if (event.target === event.currentTarget) onClose();
+                if (event.target === event.currentTarget) close();
             }}
         >
-            <div
-                ref={dialogRef}
-                className={styles.dialog}
-                role="dialog"
-                aria-modal="true"
-                aria-label={ariaLabel}
-                tabIndex={-1}
-            >
-                <CloseButton onClick={onClose} label="Close video" tone="onDark" />
-                <div className={styles.frame}>
-                    <VideoPlayer
-                        src={src}
-                        poster={poster}
-                        wrapperClassName={styles.player}
-                        videoClassName={styles.playerVideo}
-                        ariaLabel="Tabularis product overview"
-                    />
-                </div>
+            <div>
+                <header className={styles.header}>
+                    <h2 id="overview-title">Tabularis product overview</h2>
+                    <CloseButton onClick={close} label="Close video" />
+                </header>
+                <VideoPlayer
+                    src="/videos/overview.mp4"
+                    poster="/videos/overview.jpg"
+                    wrapperClassName={styles.player}
+                    videoClassName={styles.video}
+                    ariaLabel="Tabularis product overview"
+                />
+                <footer className={styles.footer}>
+                    <p id="overview-description">{description}</p>
+                    <Link href="/demos">Browse all demos <ArrowRightIcon size={16} aria-hidden="true" /></Link>
+                </footer>
             </div>
-        </div>,
-        document.body,
+        </dialog>
     );
 }
