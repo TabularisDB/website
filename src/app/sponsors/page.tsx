@@ -49,7 +49,7 @@ export default function SponsorsPage() {
                             <HandshakeIcon />
                             Become a sponsor
                         </Button>
-                        <Button href="https://github.com/sponsors/debba" variant="secondary" size="sm">
+                        <Button href="https://github.com/sponsors/TabularisDB" variant="secondary" size="sm">
                             <GitHubIcon />
                             Sponsor on GitHub
                         </Button>
