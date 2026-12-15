@@ -18,9 +18,8 @@ export function ProductOverview() {
                     </span>
                     <h2 className="title">A SQL client built for a world where agents write queries too.</h2>
                     <p className="description">
-                        In 2026, a lot of real SQL gets drafted and run by AI agents inside Claude Code, Cursor and
-                        Devin, not just typed by a person. Tabularis is the open source desktop client built for that
-                        shift.
+                        Work on the same saved connection from the SQL editor or an MCP client. Tabularis includes setup
+                        for Claude Desktop, Claude Code, Codex, Cursor, Windsurf and Antigravity.
                     </p>
                 </header>
 

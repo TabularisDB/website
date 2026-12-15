@@ -11,11 +11,11 @@ export function ProductDescription() {
                     <div className={styles.iconWrap}>
                         <Lock size={20} />
                     </div>
-                    <h3 className={styles.title}>Local-first, secure.</h3>
+                    <h3 className={styles.title}>Local connections</h3>
                 </div>
                 <p className={styles.text}>
-                    SSH and Kubernetes tunneling, system keychain for secrets. Your data and credentials never leave
-                    your machine.
+                    Connect through SSH or Kubernetes tunnels and store credentials in the system keychain. MCP
+                    clients receive the schema and query results they request.
                 </p>
             </div>
             <div className={styles.description}>

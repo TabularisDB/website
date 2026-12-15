@@ -28,7 +28,7 @@ Built on Tauri, so the Windows bundle stays small and feels native.
 - a **Monaco-based SQL editor** (same editing model as VS Code)
 - **SQL notebooks** for reusable analysis
 - **SSH tunneling** with secrets stored in the Windows Credential Manager
-- **PostgreSQL, MySQL/MariaDB, and SQLite** support out of the box
+- Built-in **MySQL/MariaDB and SQLite** drivers and an official **PostgreSQL** plugin
 - **Plugins** to extend backends and UI
 - **MCP** integration for Claude, Cursor, and similar AI clients
 

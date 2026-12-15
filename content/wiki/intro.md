@@ -5,7 +5,7 @@ order: 1
 excerpt: 'Welcome to the Tabularis Wiki. Learn how to get started with the most modern database management tool.'
 ---
 
-**Tabularis** is a database management tool built with **Tauri** (Rust backend) and **React** (frontend). It runs as a desktop app on macOS, Windows and Linux, or, since v0.30.0, in a browser with [Tabularis Web](/wiki/web-mode), self-hosted on your own machine or server. It includes MySQL/MariaDB and SQLite drivers. PostgreSQL and other engines connect through [driver plugins](/wiki/installing-plugins).
+**Tabularis** is a database management tool built with **Tauri** (Rust backend) and **React** (frontend). It runs as a desktop app on macOS, Windows and Linux, or, since v0.30.0, in a browser with [Tabularis Web](/wiki/web-mode), self-hosted on your own machine or server. It includes MySQL/MariaDB and SQLite drivers. PostgreSQL connects through its official [driver plugin](/wiki/connections#postgresql-driver-migration). The [driver catalog](/plugins/drivers) lists the available plugins.
 
 ## What Tabularis Actually Does
 
@@ -21,7 +21,7 @@ excerpt: 'Welcome to the Tabularis Wiki. Learn how to get started with the most 
 - **Exports** query results to CSV, JSON, or Markdown (streamed, cancellable).
 - **Dumps and imports** databases to/from `.sql` files, with progress tracking and cancellation support, and backs them up on a daily schedule.
 - **Extends** via plugins: any executable that speaks JSON-RPC over stdin/stdout becomes a new database driver.
-- **Runs as an MCP server** so external AI agents (Claude Desktop, Cursor) can query your local databases.
+- **Runs as an MCP server** so [supported MCP clients](/wiki/mcp-server#supported-ai-clients) can query saved connections. Writes require approval by default.
 - **Runs in a browser** with [Tabularis Web](/wiki/web-mode), locally or self-hosted with Docker, Compose or Helm.
 
 ## System Requirements

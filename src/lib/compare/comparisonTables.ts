@@ -93,7 +93,7 @@ const TABULARIS_CORE_ROWS = {
     mcp: '✅ Built-in',
     editor: 'Monaco-based',
     ssh: '✅',
-    databases: 'PostgreSQL, MySQL/MariaDB, SQLite (+ plugins)',
+    databases: 'MySQL/MariaDB and SQLite built in, PostgreSQL via official plugin',
     platforms: 'macOS · Linux · Windows',
 };
 

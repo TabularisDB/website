@@ -11,7 +11,7 @@ export function PluginEcosystem() {
                 </span>
                 <h2 className="title">An ecosystem that never stops growing.</h2>
                 <p className="description">
-                    Every driver is a standalone plugin that talks JSON-RPC over stdin/stdout. Write one in any language
+                    Each driver plugin is a standalone process that talks JSON-RPC over stdin/stdout. Write one in any language
                     that speaks it, install it live, no restart needed.
                 </p>
             </header>
