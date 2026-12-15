@@ -5,7 +5,7 @@ metaTitle: "pgAdmin Alternative for Modern PostgreSQL Workflows | Tabularis"
 order: 8
 excerpt: "A desktop-first open-source alternative to pgAdmin for PostgreSQL developers who want a modern editor, notebooks, SSH tunneling, and AI workflows."
 description: "Compare Tabularis and pgAdmin for PostgreSQL: desktop-first workflow, Monaco-based SQL editor, notebooks, SSH tunneling, plugin extensibility, and MCP-ready AI use cases."
-image: "/img/tabularis-connection-manager.png"
+image: "/img/tabularis-connection-manager-v036.png"
 audience: "PostgreSQL developers"
 useCase: "Tool evaluation"
 format: "Comparison"
@@ -47,7 +47,7 @@ Choose **pgAdmin** if you want:
 
 Tabularis runs as a native desktop app built on Tauri, not a local web server and browser tab. That removes a layer of friction for daily developer use: window management, keyboard shortcuts, and OS-native feel.
 
-![Tabularis connection manager](/img/tabularis-connection-manager.png)
+![Tabularis connection manager](/img/tabularis-connection-manager-v036.png)
 
 ### 2. A real developer editor
 

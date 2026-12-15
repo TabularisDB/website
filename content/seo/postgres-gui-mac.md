@@ -5,7 +5,7 @@ metaTitle: "Postgres GUI for Mac: Native Desktop Client | Tabularis"
 order: 11
 excerpt: "A native Postgres GUI for macOS with a Monaco-based SQL editor, notebooks, SSH tunneling, keychain-backed secrets, and MCP-ready AI workflows."
 description: "Run Tabularis as a native Postgres GUI on macOS with a developer-grade SQL editor, schema browsing, SQL notebooks, SSH tunneling, and MCP integration for AI tools."
-image: "/img/tabularis-connection-manager.png"
+image: "/img/tabularis-connection-manager-v036.png"
 audience: "macOS developers"
 useCase: "PostgreSQL on macOS"
 format: "Guide"
@@ -23,7 +23,7 @@ Most PostgreSQL work on macOS happens next to other developer tools: the termina
 
 Tabularis is built on Tauri, so the desktop bundle stays small and feels native on macOS.
 
-![Tabularis connection manager](/img/tabularis-connection-manager.png)
+![Tabularis connection manager](/img/tabularis-connection-manager-v036.png)
 
 ## Best fit
 

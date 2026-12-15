@@ -52,7 +52,7 @@ Built on Tauri, so the Windows bundle stays small and feels native.
 
 Set up PostgreSQL, MySQL/MariaDB, or SQLite connections with SSH tunnels where needed. Credentials live in Windows Credential Manager.
 
-![Connection manager](/img/tabularis-connection-manager.png)
+![Connection manager](/img/tabularis-connection-manager-v036.png)
 
 ### SQL editor
 
