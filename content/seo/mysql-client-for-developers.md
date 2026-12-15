@@ -5,7 +5,7 @@ metaTitle: "MySQL Client for Developers | Tabularis"
 order: 7
 excerpt: "A developer-focused MySQL and MariaDB desktop client with SQL editing, schema tools, SSH, and reusable notebook workflows."
 description: "Explore Tabularis as a MySQL and MariaDB client for developers who want a local desktop workflow with SQL editing, schema inspection, SSH tunneling, and reusable notebooks."
-image: "/img/tabularis-connection-manager-v036.png"
+image: "/img/tabularis-connection-manager.png"
 audience: "Developers"
 useCase: "MySQL and MariaDB workflow"
 format: "Guide"
@@ -19,7 +19,7 @@ It works well for teams that regularly inspect schemas, iterate on SQL, compare 
 
 ## Why consider it
 
-![Tabularis connection manager with MySQL, PostgreSQL, and SQLite support](/img/tabularis-connection-manager-v036.png)
+![Tabularis connection manager with MySQL, PostgreSQL, and SQLite support](/img/tabularis-connection-manager.png)
 
 Most MySQL tools can connect and run a query. The real difference is everything around that query:
 

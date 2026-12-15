@@ -51,7 +51,7 @@ If the same notebook runs for different time windows, environments, or threshold
 
 Notebook work is valuable when one query leads to another. Tabularis supports multi-cell workflows and keeps the analysis chain visible instead of hiding it across separate tabs.
 
-![Notebook outline with named cells and headings](/img/posts/tabularis-notebook-outline-panel-cell-navigation-v036.png)
+![Notebook outline with named cells and headings](/img/posts/tabularis-notebook-outline-panel-cell-navigation.png)
 
 ## Not the best fit
 

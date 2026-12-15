@@ -7,7 +7,7 @@ category: "Database Objects"
 
 Tabularis stores connection profiles as JSON in `connections.json`. With **Save passwords in Keychain** enabled, secrets go to the OS keychain instead — Keychain Access on macOS, Windows Credential Manager on Windows, and the Secret Service (GNOME Keyring / KWallet) on Linux. Since v0.28.0 the option is on by default for a new connection; existing connections keep their setting. With the option off, the database and SSH passwords are written to `connections.json` in plain text, and the form warns: *"Passwords will be stored in plain text in the connection file."* On Unix, `connections.json` and the SSH and Kubernetes connection files are written with mode `0600`, and an existing file with looser permissions is tightened on the next save.
 
-![Connection Manager](/img/tabularis-connection-manager-v036.png)
+![Connection Manager](/img/tabularis-connection-manager.png)
 
 ![New MySQL connection form with Save passwords in Keychain unticked and the plain-text password warning](/img/tabularis-new-connection-keychain-warning.png)
 

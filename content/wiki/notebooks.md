@@ -212,7 +212,7 @@ The **Outline** side panel shows the notebook structure at a glance — every ce
 
 Since v0.33.0, the **Filter outline...** field at the top narrows the entries to those whose displayed text (cell name, Markdown heading or fallback label) contains the typed text, case-insensitively; `Escape` clears it. The filter is not saved with the notebook. SQL entries also show an execution status icon: **Running**, **Failed** or **Output available**. The status reflects the current session, so clearing outputs removes it.
 
-![Outline panel with cell navigation](/img/posts/tabularis-notebook-outline-panel-cell-navigation-v036.png)
+![Outline panel with cell navigation](/img/posts/tabularis-notebook-outline-panel-cell-navigation.png)
 
 ### Inspect a cell’s dependencies
 

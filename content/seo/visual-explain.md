@@ -19,7 +19,7 @@ If you have ever run `EXPLAIN` on a complex query, you know the frustration: a m
 
 > **Want to try it right now?** Paste an execution plan into [Visual Explain Online](https://explain.tabularis.dev) — the browser-based version of Visual EXPLAIN. No download, no signup.
 
-<video src="/videos/wiki/05-visual-explain-v036.mp4" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+<video src="/videos/wiki/05-visual-explain.mp4" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 ## Why traditional EXPLAIN is hard
 

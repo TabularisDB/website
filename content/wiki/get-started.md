@@ -13,7 +13,7 @@ This guide walks you through the first things to do after installing Tabularis.
 
 Click the **`+`** button in the left sidebar to open the New Connection form.
 
-![Connection manager with connection form fields](/img/tabularis-connection-manager-v036.png)
+![Connection manager with connection form fields](/img/tabularis-connection-manager.png)
 
 Fill in the required fields:
 

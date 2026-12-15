@@ -59,8 +59,8 @@ const VIDEO_DEMOS: VideoDemo[] = [
         title: 'Visual EXPLAIN Query Plan Analysis',
         description:
             'Turn database execution plans into graph views, table details, raw output, and AI-assisted recommendations.',
-        src: '/videos/wiki/05-visual-explain-v036.mp4',
-        poster: '/videos/wiki/05-visual-explain-v036.jpg',
+        src: '/videos/wiki/05-visual-explain.mp4',
+        poster: '/videos/wiki/05-visual-explain.jpg',
         uploadDate: '2026-12-15',
         relatedHref: '/wiki/visual-explain',
         relatedLabel: 'Read the Visual EXPLAIN guide',

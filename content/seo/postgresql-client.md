@@ -5,7 +5,7 @@ metaTitle: 'PostgreSQL Client for Developers | Tabularis'
 order: 1
 excerpt: 'A developer-focused PostgreSQL desktop client with SQL editing, notebooks, schema tools, SSH, and local AI workflows.'
 description: 'Explore Tabularis as a PostgreSQL client for developers who want a local desktop workflow with SQL editing, schema inspection, notebooks, SSH tunneling, and MCP support.'
-image: '/img/tabularis-connection-manager-v036.png'
+image: '/img/tabularis-connection-manager.png'
 audience: 'Developers'
 useCase: 'PostgreSQL workflow'
 format: 'Guide'
@@ -21,7 +21,7 @@ It is built for people who regularly inspect schemas, run multi-step SQL, compar
 
 Choose **PostgreSQL** in the connection catalog to install the driver. Existing profiles move to the plugin when it is ready. [PostgreSQL connection setup and migration](/wiki/connections#postgresql-driver-migration).
 
-![Tabularis connection manager with PostgreSQL and other databases](/img/tabularis-connection-manager-v036.png)
+![Tabularis connection manager with PostgreSQL and other databases](/img/tabularis-connection-manager.png)
 
 If you work in PostgreSQL every day, the bottleneck is usually not connection support. It is the workflow around the query.
 
