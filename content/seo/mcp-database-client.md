@@ -3,8 +3,8 @@ section: 'solutions'
 title: 'For AI Agents: The MCP-native Database Client'
 metaTitle: 'The MCP-native Database Client for AI Agents | Tabularis'
 order: 1
-excerpt: 'Connect your AI agent to Tabularis through its built-in MCP server. Inspect schemas and run queries with approval for writes by default.'
-description: 'Tabularis is an open-source desktop database client with a built-in MCP server. Your AI coding agent reads your real schema and runs queries through the same app you already use, with PostgreSQL, MySQL/MariaDB, and SQLite.'
+excerpt: 'Connect your AI agent to Tabularis through its MCP server. Inspect schemas and run queries with approval for writes by default.'
+description: 'Tabularis is an open-source SQL workspace for MySQL/MariaDB, SQLite and PostgreSQL, with 30+ additional drivers available through plugins. Its MCP server lets AI agents explore schemas and run queries, with approval required for writes by default.'
 image: '/img/tabularis-mcp-server.png'
 audience: 'Developers using AI coding agents'
 useCase: 'MCP-native database access'
@@ -15,7 +15,7 @@ format: 'Landing'
 
 If you use **Claude Code, Cursor, or Windsurf** for day-to-day development, you've already hit this wall: the agent is great at reasoning about SQL, but it has no reliable way to _see_ your real database. You end up pasting schemas into chat, handing it CSVs, or writing throwaway Python scripts that leak credentials and go stale the moment a table changes.
 
-**Tabularis** closes that gap. It's a full-featured open-source desktop SQL client with a built-in **Model Context Protocol** server, so your AI agent can inspect your real schema and run queries through the same connections you already manage — without duplicating config, without pasting secrets, without building your own bridge.
+**Tabularis** closes that gap. It's a full-featured open-source desktop SQL client with a **Model Context Protocol** server, so your AI agent can inspect your real schema and run queries through the same connections you already manage — without duplicating config, without pasting secrets, without building your own bridge.
 
 ![Tabularis MCP server integration modal](/img/tabularis-mcp-server.png)
 
@@ -33,7 +33,7 @@ All three work until they don't. Tabularis gives you a fourth option that feels 
 
 ## How it works
 
-1. You already use Tabularis to manage connections (the built-in MySQL/MariaDB and SQLite drivers, the official PostgreSQL plugin, or another driver plugin), write queries, and inspect schemas.
+1. You already use Tabularis to manage connections (MySQL/MariaDB, SQLite, PostgreSQL or another database from the [driver catalog](/plugins/drivers)), write queries, and inspect schemas.
 2. You run `tabularis --mcp` — or click **Install Config** in `MCP Server → Setup`.
 3. Your MCP client can call five tools:
     - `list_connections` — enumerate your saved connections.
@@ -67,7 +67,7 @@ Claude Desktop, Claude Code, Cursor, Windsurf, Antigravity, Codex — one-click 
 
 ### Plugin drivers included
 
-Connections backed by plugin drivers from the [plugin registry](/plugins) work over MCP exactly like the built-in MySQL/MariaDB and SQLite drivers — the agent reaches whatever Tabularis reaches.
+MCP uses the same saved connections and [driver plugins](/plugins/drivers) as the SQL workspace.
 
 ### Safety gates that fail closed
 

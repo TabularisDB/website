@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import clsx from 'clsx';
 import styles from './Diagram.module.scss';
-import {AI_AGENTS, NATIVE_DATABASES, PLUGIN_DATABASES} from './Diagram.data';
+import {AI_AGENTS, FEATURED_DATABASES, PLUGIN_DATABASES} from './Diagram.data';
 
 export function Diagram() {
     return (
@@ -78,7 +78,7 @@ export function Diagram() {
 
             <div className={styles.hub}>
                 <Image src="/img/brand/tabularis-icon-color.svg" alt="" width={128} height={128} />
-                <span>Built-in MCP Server</span>
+                <span>MCP Server</span>
             </div>
 
             <svg
@@ -136,9 +136,9 @@ export function Diagram() {
             <div>
                 <div className={styles.destinationsList}>
                     <div className={styles.destination}>
-                        <span className={styles.blockTitle}>Native</span>
+                        <span className={styles.blockTitle}>Databases</span>
                         <div className={styles.stackList}>
-                            {NATIVE_DATABASES.map((item) => (
+                            {FEATURED_DATABASES.map((item) => (
                                 <div key={item.label} className={styles.stackItem}>
                                     {item.icon}
                                     {item.label}
@@ -147,7 +147,7 @@ export function Diagram() {
                         </div>
                     </div>
                     <div className={styles.destination}>
-                        <span className={styles.blockTitle}>Via plugins</span>
+                        <span className={styles.blockTitle}>30+ additional drivers</span>
                         <div className={styles.stackList}>
                             {PLUGIN_DATABASES.map((item) => (
                                 <div key={item.label} className={clsx(styles.stackItem, styles.pluginItem)}>
