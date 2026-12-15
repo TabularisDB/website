@@ -1,7 +1,6 @@
 import {DownloadButton} from '@/components/ui/DownloadButton/DownloadButton';
 import {GitHubButton} from '@/components/ui/GithubButton/GithubButton';
 import {TrustRow} from '@/components/ui/TrustRow/TrustRow';
-import {getDriverPlugins} from '@/lib/plugins';
 import {HeroVideo} from './HeroVideo/HeroVideo';
 import styles from './HomeHero.module.scss';
 import {ReleasePill} from './ReleasePill/ReleasePill';
@@ -13,7 +12,7 @@ export function HomeHero() {
             <h1 className={styles.tagline}>The database client your AI agent can actually use.</h1>
             <p className={styles.description}>
                 Tabularis is an open-source SQL workspace with two built-in drivers, MySQL/MariaDB and SQLite. The
-                catalog lists {getDriverPlugins().length} driver plugins, including the official PostgreSQL plugin.
+                catalog lists 30+ driver plugins, including the official PostgreSQL plugin.
                 Its built-in MCP server lets AI agents inspect schemas and run queries, with approval for writes by
                 default.
             </p>
