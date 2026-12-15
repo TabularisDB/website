@@ -11,10 +11,9 @@ export function HomeHero() {
             <ReleasePill />
             <h1 className={styles.tagline}>The database client your AI agent can actually use.</h1>
             <p className={styles.description}>
-                Tabularis is an open-source SQL workspace with two built-in drivers, MySQL/MariaDB and SQLite. The
-                catalog lists 30+ driver plugins, including the official PostgreSQL plugin.
-                Its built-in MCP server lets AI agents inspect schemas and run queries, with approval for writes by
-                default.
+                Tabularis is an open-source SQL workspace for MySQL/MariaDB, SQLite and PostgreSQL, with 30+
+                additional drivers available through plugins. Its MCP server lets AI agents explore schemas and run
+                queries, with approval required for writes by default.
             </p>
             <div className={styles.actions}>
                 <DownloadButton />

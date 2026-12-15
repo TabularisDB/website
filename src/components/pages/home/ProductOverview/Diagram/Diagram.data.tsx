@@ -14,13 +14,13 @@ export const AI_AGENTS: DiagramItem[] = [
     {label: 'Other MCP clients', icon: <McpIcon />},
 ];
 
-export const NATIVE_DATABASES: DiagramItem[] = [
+export const FEATURED_DATABASES: DiagramItem[] = [
     {label: 'MySQL/MariaDB', icon: <MySQLIcon />},
     {label: 'SQLite', icon: <SQLiteIcon />},
+    {label: 'PostgreSQL', icon: <PostgreSQLIcon />},
 ];
 
 export const PLUGIN_DATABASES: DiagramItem[] = [
     {label: 'MongoDB', icon: <MongoDBIcon />, variant: 'plugin'},
     {label: 'Redis', icon: <RedisIcon />, variant: 'plugin'},
-    {label: 'PostgreSQL', icon: <PostgreSQLIcon />, variant: 'plugin'},
 ];
