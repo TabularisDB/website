@@ -51,7 +51,7 @@ export const DATA_CONTROLLER = {
 
 export const SITE_TITLE = 'Tabularis | Open-Source Desktop Client for Modern Databases';
 export const SITE_DESCRIPTION =
-    'Open-source desktop database client with support for PostgreSQL, MySQL/MariaDB, and SQLite. Hackable with plugins, with notebooks, AI, and MCP built in.';
+    'Open-source SQL workspace with built-in MySQL/MariaDB and SQLite drivers, an official PostgreSQL plugin, SQL notebooks, and a built-in MCP server.';
 export const SITE_URL = 'https://tabularis.dev';
 export const OG_IMAGE_URL = `${SITE_URL}/img/og.png`;
 export const FEED_ALTERNATES = {

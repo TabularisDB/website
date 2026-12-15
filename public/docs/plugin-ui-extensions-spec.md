@@ -648,7 +648,7 @@ All new types (`SlotContribution`, `SlotComponentProps`, `UIExtensionDeclaration
 
 | Plugin type | Action required |
 |-------------|-----------------|
-| Built-in drivers (postgres, mysql, sqlite) | None. No `ui_extensions` field needed. |
+| Built-in drivers (mysql, sqlite) | None. No `ui_extensions` field needed. |
 | Existing external plugins without UI | None. Continue to work as-is. |
 | New plugins wanting UI extensions | Add `ui_extensions` to manifest. Older Tabularis versions that don't support the field will ignore it (unknown JSON fields are skipped by `serde(deny_unknown_fields)` is not used). |
 

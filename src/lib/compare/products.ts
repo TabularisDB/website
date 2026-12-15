@@ -36,7 +36,7 @@ export const products: Product[] = [
             mcp: '✅ Built-in',
             editor: 'Monaco-based',
             ssh: '✅ Keychain-backed',
-            databases: 'PostgreSQL, MySQL/MariaDB, SQLite (+ plugins)',
+            databases: 'MySQL/MariaDB and SQLite built in, PostgreSQL via official plugin',
             platforms: 'macOS · Linux · Windows (Tauri)',
         },
     },

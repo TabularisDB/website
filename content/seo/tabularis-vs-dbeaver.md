@@ -72,7 +72,7 @@ Tabularis is MCP-native. Claude, Cursor, and other MCP-compatible clients can op
 
 ### Database coverage
 
-DBeaver supports dozens of databases out of the box, including many enterprise ones. Tabularis focuses on PostgreSQL, MySQL/MariaDB, and SQLite today, with additional backends available through plugins.
+DBeaver supports dozens of databases out of the box, including many enterprise ones. Tabularis includes MySQL/MariaDB and SQLite drivers. Its [driver catalog](/plugins/drivers) includes the official PostgreSQL plugin.
 
 ### Cross-platform
 

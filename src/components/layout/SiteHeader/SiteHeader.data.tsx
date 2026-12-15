@@ -151,7 +151,7 @@ export const navGroups: NavGroup[] = [
                     {
                         label: 'For AI Agents (MCP-native)',
                         href: '/solutions/mcp-database-client',
-                        description: 'Give Claude, Cursor, and Devin schema-aware access.',
+                        description: 'Inspect schemas and query from your MCP client.',
                         icon: <BotIcon />,
                     },
                     {

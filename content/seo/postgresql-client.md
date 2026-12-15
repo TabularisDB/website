@@ -19,7 +19,7 @@ It is built for people who regularly inspect schemas, run multi-step SQL, compar
 
 ## Why consider it
 
-Choose **PostgreSQL** in the connection catalog to install the driver. Existing profiles move to the plugin when it is ready. [PostgreSQL connection setup and migration](/wiki/connections#postgresql-driver-migration).
+Choose **PostgreSQL** in the connection catalog to install the official driver plugin. Existing profiles move to the plugin when it is ready. [PostgreSQL connection setup and migration](/wiki/connections#postgresql-driver-migration).
 
 ![Tabularis connection manager with PostgreSQL and other databases](/img/tabularis-connection-manager.png)
 
@@ -31,7 +31,7 @@ Tabularis is built for that exact workflow: a local, open-source desktop client 
 
 ## Best fit
 
-- **PostgreSQL-native daily workflow** with schema browsing, SQL editing, results, and saved queries in one app
+- **PostgreSQL workflow** with schema browsing, SQL editing, results, and saved queries in one app
 - **Multi-schema support** so you can work with larger PostgreSQL setups without flattening everything into one view
 - **pgvector support** — `vector`, `halfvec`, and `sparsevec` columns display, edit, and round-trip correctly, so embedding tables are first-class
 - **SSH tunneling** for remote environments

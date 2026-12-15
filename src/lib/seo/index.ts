@@ -1,6 +1,6 @@
 import {SOCIAL_URLS} from '@/lib/social';
 import {APP_VERSION} from '@/lib/download/version';
-import {SITE_URL} from '../siteConfig';
+import {SITE_DESCRIPTION, SITE_URL} from '../siteConfig';
 
 export interface BreadcrumbItem {
     name: string;
@@ -53,8 +53,7 @@ export function buildSoftwareApplicationJsonLd() {
             price: '0',
             priceCurrency: 'USD',
         },
-        description:
-            'Open-source desktop database client with support for PostgreSQL, MySQL/MariaDB, and SQLite. Hackable with plugins, with notebooks, AI, and MCP built in.',
+        description: SITE_DESCRIPTION,
     };
 }
 

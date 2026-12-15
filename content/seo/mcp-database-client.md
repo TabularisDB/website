@@ -3,7 +3,7 @@ section: 'solutions'
 title: 'For AI Agents: The MCP-native Database Client'
 metaTitle: 'The MCP-native Database Client for AI Agents | Tabularis'
 order: 1
-excerpt: 'Give Claude, Cursor, and Windsurf safe, schema-aware access to your databases through Tabularis, the first open-source desktop SQL client with a built-in Model Context Protocol server.'
+excerpt: 'Connect your AI agent to Tabularis through its built-in MCP server. Inspect schemas and run queries with approval for writes by default.'
 description: 'Tabularis is an open-source desktop database client with a built-in MCP server. Your AI coding agent reads your real schema and runs queries through the same app you already use, with PostgreSQL, MySQL/MariaDB, and SQLite.'
 image: '/img/tabularis-mcp-server.png'
 audience: 'Developers using AI coding agents'
@@ -33,13 +33,14 @@ All three work until they don't. Tabularis gives you a fourth option that feels 
 
 ## How it works
 
-1. You already use Tabularis to manage connections (PostgreSQL, MySQL/MariaDB, SQLite, or any driver via plugins), write queries, and inspect schemas.
-2. You run `tabularis --mcp` — or click **Install Config** in `Settings → MCP Server Integration`.
-3. Claude Desktop, Cursor, or Windsurf now has access to four tools through MCP:
+1. You already use Tabularis to manage connections (the built-in MySQL/MariaDB and SQLite drivers, the official PostgreSQL plugin, or another driver plugin), write queries, and inspect schemas.
+2. You run `tabularis --mcp` — or click **Install Config** in `MCP Server → Setup`.
+3. Your MCP client can call five tools:
     - `list_connections` — enumerate your saved connections.
+    - `list_databases` — list databases available for a connection.
     - `list_tables` — tables in a connection, optionally filtered by schema.
     - `describe_table` — columns, indexes, foreign keys, full schema context.
-    - `run_query` — execute any SQL against a known connection and return results.
+    - `run_query` — execute a query under the connection’s permissions and MCP safety settings.
 4. Your credentials never leave your machine. Your agent uses the _same_ connection profile you use manually — no duplication, no drift.
 
 ## Why this is different from bolt-on AI
@@ -60,7 +61,7 @@ The agent inspects the real schema before writing SQL. Fewer hallucinated column
 
 Save a connection once in Tabularis. Use it manually. Use it from the AI. No `.env` file to keep in sync, no credentials in chat logs.
 
-### Works with every major agent
+### Supported MCP clients
 
 Claude Desktop, Claude Code, Cursor, Windsurf, Antigravity, Codex — one-click install for all of them from Settings, or drop a config block into the relevant file by hand.
 
@@ -70,11 +71,11 @@ Connections backed by plugin drivers from the [plugin registry](/plugins) work o
 
 ### Safety gates that fail closed
 
-Per-connection [read-only mode](/wiki/mcp-readonly-mode) and [approval gates](/wiki/mcp-approval-gates) with pre-flight EXPLAIN sit between the agent and your data. The classifier fails closed on anything ambiguous — including stacked multi-statement payloads — and approver-edited queries are re-validated before execution.
+By default, reads run without a prompt. Writes, schema changes and unrecognized statements require [approval in Tabularis](/wiki/mcp-approval-gates). To block them outright, enable [MCP read-only mode](/wiki/mcp-readonly-mode) globally or for individual connections. The classifier fails closed on anything ambiguous — including stacked multi-statement payloads — and approver-edited queries are re-validated before execution.
 
 ### Local-first by design
 
-The MCP server runs on your machine. Queries execute against your databases directly. Nothing is proxied through a third-party cloud.
+The MCP server runs locally and connects directly to your databases. The MCP client receives tool results and may send them to its configured AI provider.
 
 ### Every major provider for in-app AI too
 
@@ -84,7 +85,7 @@ If you also want Text-to-SQL and query explanation inside Tabularis itself, pick
 
 1. [Download Tabularis](/download) for Windows, macOS, or Linux.
 2. Connect to a database.
-3. Open **Settings → MCP Server Integration** and click **Install Config** for your AI client.
+3. Open **MCP Server → Setup** and click **Install Config** for your AI client.
 4. Restart the client. Ask your agent to `list_tables` — you'll see your real schema come back.
 
 ## Best fit

@@ -5,7 +5,7 @@ excerpt: "The bluntest MCP safety knob: block any non-SELECT statement reaching 
 category: "AI & MCP"
 ---
 
-By default the [Tabularis MCP server](/wiki/mcp-server) lets your AI agent run any statement you'd run yourself — including `UPDATE`, `DELETE`, `DROP`. That's the right default when you're scripting the agent against a local sandbox. It's the wrong default when "production" is one wrong tool call away.
+MCP read-only mode is off by default. Under the default [approval policy](/wiki/mcp-approval-gates), reads run without a prompt. Writes, schema changes and unrecognized statements need approval in Tabularis.
 
 Read-only mode is the bluntest of Tabularis' three safety knobs: it stops anything that isn't a clear `SELECT` from reaching the database.
 
@@ -41,11 +41,10 @@ Since v0.13.0 the classifier also **fails closed on multi-statement payloads**: 
 
 ### Enforced by the database
 
-Since v0.28.0 the classifier is no longer the only check. Every query on a read-only connection, and every query that skips [approval](/wiki/mcp-approval-gates) because it was classified as a read, runs on a read-only database session on the built-in drivers:
+Since v0.28.0 the classifier is no longer the only check. Every query on a read-only connection, and every query that skips [approval](/wiki/mcp-approval-gates) because it was classified as a read, runs on a read-only database session on drivers that support protected reads:
 
 | Driver | How |
 |--------|-----|
-| PostgreSQL | `BEGIN READ ONLY` |
 | MySQL / MariaDB | `START TRANSACTION READ ONLY` |
 | SQLite | `PRAGMA query_only` turned on inside a transaction |
 
