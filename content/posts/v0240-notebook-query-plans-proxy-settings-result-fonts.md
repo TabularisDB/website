@@ -23,7 +23,7 @@ og:
 
 [@harshavardhankonisa](https://github.com/harshavardhankonisa) brings Visual EXPLAIN into the cell itself in PR [#718](https://github.com/TabularisDB/tabularis/pull/718). SQL cells on a connection that supports EXPLAIN gain a **Query Plan** toggle in their header. Turn it on and a resizable plan section appears alongside Query, Results and Chart, using the same Visual EXPLAIN views as the standalone viewer. Visibility is saved with the cell and survives notebook export and import.
 
-<video src="/videos/posts/tabularis-notebook-query-plan.mp4" poster="/videos/posts/tabularis-notebook-query-plan.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-notebook-query-plan.mp4" poster="/videos/posts/archive/tabularis-notebook-query-plan.jpg" autoplay loop muted playsinline ></video>
 
 The first opening requests a plain **EXPLAIN**, not ANALYZE. The panel has an **EXPLAIN ANALYZE** checkbox, a **Re-run** button and a popout that opens the already-fetched plan in the full modal without another database request. Selecting ANALYZE does not execute anything until you press Re-run. That distinction matters: ANALYZE runs the statement, including writes for data-modifying queries.
 
@@ -62,7 +62,7 @@ Until now, the grid was hardwired to a monospace stack. Changing the interface f
 
 Choose **Same as interface**, a bundled font or a custom family. The default remains **JetBrains Mono**, so existing installations look the same. The choice covers result cells, inline edit inputs and multiline textareas; multiline width measurement uses the actual selected font, so proportional text is not measured as if it were monospace. SQL editors, logs, hex and JSON views keep their own typography. The setting is persisted as `resultFontFamily`; **Same as interface** is stored as `inherit` and follows later interface-font changes.
 
-![Appearance → Data Grid with Result font set to Same as interface, beside bundled and custom font choices](/img/tabularis-result-font.png)
+![Appearance → Data Grid with Result font set to Same as interface, beside bundled and custom font choices](/img/archive/tabularis-result-font.png)
 
 ---
 

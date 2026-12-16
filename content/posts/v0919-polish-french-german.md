@@ -8,7 +8,7 @@ og:
   title: "v0.9.19:"
   accent: "Polish, Fixes, Two New Languages."
   claim: "A follow-up release for v0.9.18 with sidebar polish, bug fixes, and French and German translations."
-  image: "/img/tabularis-query-history-sidebar.png"
+  image: "/img/archive/tabularis-query-history-sidebar.png"
 ---
 
 # v0.9.19: Polish, Bug Fixes, French and German
@@ -45,7 +45,7 @@ The Explorer sidebar gained a few small but noticeable touches on top of the str
 - **Single-click selection** — sidebar items now highlight on a single click, which makes keyboard and mouse navigation feel consistent with the rest of the app.
 - **SQL preview truncation** — long queries in the sidebar now truncate cleanly instead of pushing the layout around.
 
-![Explorer sidebar showing Favorites and History with highlighted SQL previews](/img/tabularis-favorites-sidebar.png)
+![Explorer sidebar showing Favorites and History with highlighted SQL previews](/img/archive/tabularis-favorites-sidebar.png)
 
 ---
 

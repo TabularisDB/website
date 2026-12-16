@@ -8,7 +8,7 @@ og:
   title: "v0.10.3:"
   accent: "Portable, Resilient, Firestore."
   claim: "Connection export/import with keychain-safe passwords, an editor error boundary, a portal-rendered notebook database selector, and a new community Firestore driver."
-  image: "/img/tabularis-connection-manager.png"
+  image: "/img/archive/tabularis-connection-manager.png"
 ---
 
 # v0.10.3: Portable Connections, an Editor Error Boundary, and Firestore

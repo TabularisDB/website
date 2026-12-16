@@ -9,7 +9,7 @@ og:
   title: "Database drivers"
   accent: "as external processes."
   claim: "Every plugin driver is an ordinary process. Tabularis sends JSON-RPC requests on stdin and reads responses on stdout."
-  image: "/img/tabularis-plugin-manager.png"
+  image: "/img/archive/tabularis-plugin-manager.png"
   codeTitle: "tabularis · csv-driver"
   codeLines:
     - '# one process per driver, over a pipe'

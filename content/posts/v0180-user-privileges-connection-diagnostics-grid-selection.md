@@ -28,7 +28,7 @@ Tabularis could read your schema in detail and tell you nothing about who was al
 - **The privilege editor** renders one card per scope — global, database, table — with checkboxes reflecting the parsed output of `SHOW GRANTS`. Checking grants, unchecking revokes, and the editor revokes before granting so narrowing `ALL PRIVILEGES` down to a subset actually works.
 - **Nothing is hidden.** Grants the editor can't model — roles, column-level privileges, proxy grants — are kept and shown as the raw `SHOW GRANTS` output, so the UI never implies a privilege set it isn't representing.
 
-<video src="/videos/posts/tabularis-user-management-grant.mp4" poster="/videos/posts/tabularis-user-management-grant.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-user-management-grant.mp4" poster="/videos/posts/archive/tabularis-user-management-grant.jpg" autoplay loop muted playsinline ></video>
 
 The SQL builders validate every privilege against a per-scope allow-list and escape literals according to the server's `sql_mode`; builders and the grant parser are unit-tested. Just as importantly, the design is extensible rather than MySQL-shaped: the privilege catalog comes from the driver, and all seven trait methods are forwarded over JSON-RPC, so an external plugin can opt in via `capabilities.userManagement`. PostgreSQL support is the planned follow-up.
 
@@ -43,7 +43,7 @@ Connecting through a tunnel used to fail in the least useful way possible: one t
 - **The steps stream live.** `test_connection` now emits progress events — `sshTunnel` → `k8sForward` → `dbConnect`, with start/ok/error per step and a per-run id so a superseded run's late events are discarded. The footer shows the current step, so a hanging test tells you _where_ it hangs instead of just spinning.
 - **A diagnostics modal** opens on failure or on Stop: classified summary, recovery hint, timestamped step log, sanitized raw error, and a copy-to-clipboard report worth pasting into an issue. A "Show log" link reopens it.
 
-<video src="/videos/posts/tabularis-connection-diagnostics.mp4" poster="/videos/posts/tabularis-connection-diagnostics.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-connection-diagnostics.mp4" poster="/videos/posts/archive/tabularis-connection-diagnostics.jpg" autoplay loop muted playsinline ></video>
 
 All new strings are translated across the eleven supported locales.
 
@@ -53,7 +53,7 @@ All new strings are translated across the eleven supported locales.
 
 Until now a multi-database connection had to name its databases up front, and every new database on the server meant editing the connection. PR [#572](https://github.com/TabularisDB/tabularis/pull/572) makes an empty selection meaningful: the Databases tab gains a mode switch between **All databases** — the default for new connections — and **Choose databases**, and the "select at least one database" save block only applies to the explicit mode.
 
-![The Databases tab with the All databases / Choose databases mode switch set to All databases, and the hint explaining that every database on the server is loaded at connect time](/img/tabularis-all-databases-mode.png)
+![The Databases tab with the All databases / Choose databases mode switch set to All databases, and the hint explaining that every database on the server is loaded at connect time](/img/archive/tabularis-all-databases-mode.png)
 
 An all-databases connection persists an empty `database` param and resolves the real list at connect time through `get_available_databases`. New databases appear on their own, dropped ones disappear, and the sidebar refresh button re-syncs without persisting anything, toasting what was added and removed. Narrowing to a subset from the sidebar's manage popover persists that choice and exits the mode. Pasting a connection URI with no database in it switches to all-databases mode automatically.
 
@@ -71,7 +71,7 @@ Three pieces landed here, and together they change how the grid feels under the 
 
 **Selection extends past whole rows.** The same PR adds [DBeaver-style](/compare/dbeaver-alternative) **multi-column selection** — Cmd/Ctrl+click a header to toggle, Shift+click to range-select, plain click still sorts — and **cell range selection** via Shift+click, which highlights a rectangle and offers a **Copy Range (R×C)** entry. Row, column and cell-range selections are mutually exclusive, so what Cmd/Ctrl+C copies is never ambiguous.
 
-<video src="/videos/posts/tabularis-grid-selection.mp4" poster="/videos/posts/tabularis-grid-selection.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-grid-selection.mp4" poster="/videos/posts/archive/tabularis-grid-selection.jpg" autoplay loop muted playsinline ></video>
 
 **Arrow keys move the focused cell** ([@ymadd](https://github.com/ymadd), PR [#552](https://github.com/TabularisDB/tabularis/pull/552), closes [#551](https://github.com/TabularisDB/tabularis/issues/551)). The grid has tracked a focused cell for a while, but only a click could ever move it. Now the arrow keys move one cell clamped at the edges, `Home`/`End` jump to the first and last column of the row, `PageUp`/`PageDown` move a viewport of rows, and `Enter`/`F2` open the focused cell for editing through the same path as a double-click. The first keypress in a grid with no focused cell enters at the top-left. The handler is bound to the scroll container rather than to `document` — otherwise every mounted grid in a notebook would move at once — and keys are left alone for anything that handles them itself: text inputs, the FK and BLOB buttons inside cells, and the sortable column headers.
 
@@ -93,7 +93,7 @@ PR [#517](https://github.com/TabularisDB/tabularis/pull/517), from [@maximumbrea
 
 A follow-up fix renders editor panes in a stable order, so a reorder can't shuffle which pane is which.
 
-<video src="/videos/posts/tabularis-reorder-tabs.mp4" poster="/videos/posts/tabularis-reorder-tabs.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-reorder-tabs.mp4" poster="/videos/posts/archive/tabularis-reorder-tabs.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -101,7 +101,7 @@ A follow-up fix renders editor panes in a stable order, so a reorder can't shuff
 
 **Export to Mermaid or DBML** ([@gcapellib](https://github.com/gcapellib), PR [#521](https://github.com/TabularisDB/tabularis/pull/521)) — the ER diagram had no export at all. An **Export** button now generates two text formats from the schema data already in memory, no new dependency. Mermaid (`erDiagram`) renders natively on GitHub, GitLab and most docs tools, so the output pastes straight into a README, at the cost of entity-level relationships where the FK column is only a label. DBML keeps relationships at column level (`Ref: orders.client_id > clients.id`) and round-trips through dbdiagram.io and `dbml-to-sql`, with composite primary keys expressed via an `Indexes` block. The same PR fixes a permissions bug that made _every_ permission-gated call fail in the ER diagram window: the capability allow-list named the literal window `er-diagram`, while the window is actually created as `er-diagram:{connectionId}:{database}:{schema}`.
 
-![The ER diagram with the Export menu open on Mermaid and DBML, over a laid-out schema where the orders table's wide enum column no longer overlaps its neighbours](/img/tabularis-er-export-menu.png)
+![The ER diagram with the Export menu open on Mermaid and DBML, over a laid-out schema where the orders table's wide enum column no longer overlaps its neighbours](/img/archive/tabularis-er-export-menu.png)
 
 **Nodes stop landing on top of each other** (PR [#558](https://github.com/TabularisDB/tabularis/pull/558)) — the dagre layout was fed a fixed 240px width for every node, but the table node only has a _minimum_ width and grows with its content, so a table with a wide `enum(...)` column overlapped its neighbours. Node width and height are now estimated from the actual content, the real width is used when centering, and node separation gets a little more room. The same PR adds a lock toggle for pinning a node where you dragged it.
 

@@ -7,7 +7,7 @@ og:
   title: "Plugin System Phase 2:"
   accent: "Plugins Touch the UI."
   claim: "A slot-based extension model — buttons, fields, and menus from plugins, without breaking what already works."
-  image: "/img/tabularis-plugin-manager.png"
+  image: "/img/archive/tabularis-plugin-manager.png"
 ---
 
 # Phase 2 of the Plugin System: Plugins That Touch the UI

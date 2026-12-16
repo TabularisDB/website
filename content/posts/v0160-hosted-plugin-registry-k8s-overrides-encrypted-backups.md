@@ -50,7 +50,7 @@ Plugin drivers also got more capable underneath: batch query RPCs are now forwar
 
 Tabularis's Kubernetes port-forwarding always used whatever `kubectl` was first on the PATH and the default kubeconfig. If you juggle multiple clusters, wrap kubectl in a corporate shim, or keep per-project kubeconfig files, that assumption was the feature's ceiling. PR [#365](https://github.com/TabularisDB/tabularis/pull/365), from [@metalgrid](https://github.com/metalgrid), adds **advanced settings** to Kubernetes connections — both inline and saved — that override the `kubectl` binary and the kubeconfig file per connection.
 
-![The Advanced kubectl settings section of a saved Kubernetes tunnel, with kubectl and kubeconfig path overrides validated inline](/img/tabularis-k8s-advanced-settings.png)
+![The Advanced kubectl settings section of a saved Kubernetes tunnel, with kubectl and kubeconfig path overrides validated inline](/img/archive/tabularis-k8s-advanced-settings.png)
 
 The override paths are validated _before_ they're used: an on-blur preflight checks that the pair actually works, incomplete pairs are refused before apply, and cancelling the modal cancels the validation instead of letting it land on a closed form. Tunnel cache keys now include the overrides, so two connections pointing at the same host through different kubeconfigs no longer collide on the same cached tunnel. The new settings are translated across all supported locales.
 
@@ -64,7 +64,7 @@ v0.15.0 gave connection exports proper encryption. v0.16.0 makes them automatic.
 - **Destinations**: a local folder, or a **WebDAV** collection (Nextcloud and friends). Rotation honors your retention count and only ever touches `tabularis-backup-*.json` files, so it can't eat anything else living in the same directory.
 - **Secrets stay in the keychain.** The encryption password and the WebDAV credentials live in the OS keychain, never in `config.json`, and the scheduler re-reads its config every minute so settings changes apply without a restart.
 
-<video src="/videos/posts/tabularis-backup-settings.mp4" poster="/videos/posts/tabularis-backup-settings.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-backup-settings.mp4" poster="/videos/posts/archive/tabularis-backup-settings.jpg" autoplay loop muted playsinline ></video>
 
 :::newsletter:::
 

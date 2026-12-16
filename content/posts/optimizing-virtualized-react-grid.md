@@ -9,7 +9,7 @@ og:
   title: "Optimizing a virtualized React grid"
   accent: "3,420 calls down to 90."
   claim: "The grid mounted only 28 rows, then re-rendered every visible cell and called the formatter three times per cell on every scroll tick."
-  image: "/img/tabularis-sql-editor-data-grid.png"
+  image: "/img/archive/tabularis-sql-editor-data-grid.png"
   codeTitle: "tabularis · DataGridRow.tsx"
   codeLines:
     - '// one memo boundary per row'

@@ -35,7 +35,7 @@ The **Result Page Size** setting has always been global. Issue [#672](https://gi
 
 The selector offers presets from 50 to 5000 (the global value is marked as _default_ and slotted in if it isn't already a preset), a custom value input, and an **All** option that turns pagination off for the tab. All works because `execute_query` already accepted an optional limit and simply runs the statement unpaginated when none is sent. The override lives on the tab and is persisted with it, so it survives a restart. Changing the page size recomputes the page number so the first visible row stays in view instead of jumping. Editor runs, multi-statement batches and result-panel paging all resolve the effective size through one helper: tab value first, then the global setting, then the historical fallback of 100.
 
-![The rows-per-page selector open in the results pagination bar, with presets from 50 to 5000, the global value marked as default, an All option and a Custom input](/img/tabularis-page-size-selector.png)
+![The rows-per-page selector open in the results pagination bar, with presets from 50 to 5000, the global value marked as default, an All option and a Custom input](/img/archive/tabularis-page-size-selector.png)
 
 :::newsletter:::
 
@@ -45,7 +45,7 @@ The selector offers presets from 50 to 5000 (the global value is marked as _defa
 
 The connection form has had **Client Certificate** and **Client Key** fields for a while. The TLS connector never used them: `build_postgres_tls_connector` called `.with_no_client_auth()` in every SSL mode, so a server that requires client authentication, Google Cloud SQL with mTLS enabled being the canonical case, rejected every connection with `connection requires a valid client certificate`. PR [#666](https://github.com/TabularisDB/tabularis/pull/666), from [@adisusilayasa](https://github.com/adisusilayasa), loads the certificate and private key from PEM via `rustls_pemfile` and attaches them with `.with_client_auth_cert(...)` whenever both `ssl_cert` and `ssl_key` are supplied. Client auth is skipped when `ssl_mode` is `disabled`, and the pool key now includes both paths, so editing the certificate on a connection can never reuse a pool built without it. Unit tests cover PEM loading, connector configuration and the pool-key change.
 
-![PostgreSQL connection editor, SSL tab: SSL mode Verify Full with CA Certificate, Client Certificate and Client Key path fields](/img/tabularis-postgres-client-cert.png)
+![PostgreSQL connection editor, SSL tab: SSL mode Verify Full with CA Certificate, Client Certificate and Client Key path fields](/img/archive/tabularis-postgres-client-cert.png)
 
 ---
 

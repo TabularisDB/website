@@ -7,7 +7,7 @@ og:
   title: "The Database Has to"
   accent: "Defend Itself Again."
   claim: "Once an LLM with tool access holds a live connection to your production database, the application-as-perimeter model stops being true."
-  image: "/img/tabularis-ai-audit-log-sessions.png"
+  image: "/img/archive/tabularis-ai-audit-log-sessions.png"
 ---
 
 # The Database Has to Defend Itself Again
@@ -35,20 +35,20 @@ A few of the pieces we shipped:
 
 **[Approval gates](/wiki/mcp-approval-gates) with pre-flight `EXPLAIN`.** Before a write (or a heavy read) actually runs, we surface the statement together with the planner's view of it for human approval. `EXPLAIN` turns out to be the right unit here: it shows the model's intent translated into what the database will really do, and that's often where the divergence between "what the agent said" and "what would have happened" shows up. You can fix the WHERE clause inside the modal, then approve. Both the original and the edited query are kept, linked by the same approval id.
 
-<video src="/videos/wiki/12-ai-approval-gate.mp4" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+<video src="/videos/wiki/archive/12-ai-approval-gate.mp4" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 :::newsletter:::
 
 **[Query audit logs](/wiki/ai-audit-log).** Every statement an agent issues is stored locally — one line of JSON per call — with its prompt context, the connection it used, the rows it touched, and the outcome. When something goes wrong (and with agents, something goes wrong) the audit log is how you reconstruct what actually happened, not what the model claims it did.
 
-![Tabularis MCP Activity panel grouped into sessions, with an Export as Notebook button on each session](/img/tabularis-ai-audit-log-sessions.png)
+![Tabularis MCP Activity panel grouped into sessions, with an Export as Notebook button on each session](/img/archive/tabularis-ai-audit-log-sessions.png)
 
 
 :::star:::
 
 **Full MCP activity tracing.** Tool calls, results, errors, timing: the whole exchange between the agent and Tabularis is observable. Events can be flat-filtered or auto-grouped into sessions by inactivity gaps, and any session can be exported as a SQL notebook you can replay, diff against another run, or attach to a PR. When a model starts improvising, you can usually pinpoint the exact tool call where it happened.
 
-![Detail view of a single MCP audit event, showing the query, classifier kind, connection, status and the row of context surrounding it](/img/tabularis-ai-audit-log-event-details.png)
+![Detail view of a single MCP audit event, showing the query, classifier kind, connection, status and the row of context surrounding it](/img/archive/tabularis-ai-audit-log-event-details.png)
 
 None of these ideas are new. DBAs have wanted half of them for years. We could get away without them because the application layer was a decent proxy for "someone reasoned about this before it ran."
 

@@ -9,7 +9,7 @@ og:
   title: "Visual EXPLAIN beyond the app"
   accent: "One engine, multiple hosts."
   claim: "Drivers stop at raw EXPLAIN output. Everything after that, including parsers, exclusive metrics, diagnostics and views, is @tabularis/explain, running identically in the desktop app and at explain.tabularis.dev."
-  image: "/img/posts/tabularis-visual-explain-graph-view-execution-plan.png"
+  image: "/img/posts/archive/tabularis-visual-explain-graph-view-execution-plan.png"
   codeTitle: "tabularis · extraction plan"
   codeLines:
     - "01 make dependencies flow one way"

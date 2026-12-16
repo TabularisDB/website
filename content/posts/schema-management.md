@@ -8,7 +8,7 @@ og:
   title: "Schema Management"
   accent: "Gets Serious."
   claim: "Create tables, modify columns, manage indexes — without writing DDL by hand."
-  image: "/img/tabularis-secure-connection-keychain.png"
+  image: "/img/archive/tabularis-secure-connection-keychain.png"
 ---
 
 # Schema Management Gets Serious

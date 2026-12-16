@@ -7,7 +7,7 @@ og:
   title: "Your Database GUI"
   accent: "Shouldn't Need an Account."
   claim: "The tool that holds your production credentials should not require an email address to show you a query editor."
-  image: "/img/tabularis-secure-connection-keychain.png"
+  image: "/img/archive/tabularis-secure-connection-keychain.png"
 ---
 
 # Your Database GUI Shouldn't Need an Account

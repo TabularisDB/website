@@ -23,7 +23,7 @@ og:
 
 [@M4Y4NK-V3RM4](https://github.com/M4Y4NK-V3RM4) adds quick filters to the cell context menu in PR [#908](https://github.com/TabularisDB/tabularis/pull/908), closing [#853](https://github.com/TabularisDB/tabularis/issues/853). Right-click a cell in a table tab and the menu offers **Filter: `col` = this value** and **Filter: `col` <> this value**, or **IS NULL** / **IS NOT NULL** when the cell is `NULL`. The condition is added to the tab's current filter with `AND`, the existing filter is wrapped in parentheses so an `a OR b` keeps its meaning, and the grid reloads from page 1 with the new clause visible in the **WHERE** input, where you can edit it.
 
-<video src="/videos/posts/tabularis-filter-by-value.mp4" poster="/videos/posts/tabularis-filter-by-value.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-filter-by-value.mp4" poster="/videos/posts/archive/tabularis-filter-by-value.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 The value is formatted per column type, not per appearance: `42` in an `integer` column is unquoted, `'42'` in a `varchar` column stays a string, booleans become `TRUE`/`FALSE`, and `O'Brien` is escaped. Identifiers are quoted for the active driver, so MySQL gets backticks and PostgreSQL and SQLite double quotes. The items are not offered on BLOB and JSON cells, unsaved insertion rows or ad-hoc query results, which have no table to filter. A follow-up commit keeps masked cells out of it: a cell hidden by [column masking](/wiki/data-grid#column-masking) only offers `IS NULL` / `IS NOT NULL`, so the real value never ends up in the filter text.
 
@@ -45,7 +45,7 @@ Manual column resizing is not part of this release. Locked widths make it a natu
 
 Also from [@M4Y4NK-V3RM4](https://github.com/M4Y4NK-V3RM4), PR [#882](https://github.com/TabularisDB/tabularis/pull/882) closes [#854](https://github.com/TabularisDB/tabularis/issues/854) with **Settings → Appearance → Data Grid → Alternating row background**: every other row gets a light tint so a row is easier to follow across a wide table. It is off by default, uses theme tokens only, so it follows light, dark and installed themes, and applies to table tabs and query results alike. Selected, inserted and pending-delete rows keep their own colors, and edited cells keep their state styling on top of the stripe.
 
-![Data grid with alternating row background enabled](/img/tabularis-grid-zebra-stripes.png)
+![Data grid with alternating row background enabled](/img/archive/tabularis-grid-zebra-stripes.png)
 
 While wiring it in, the same contributor found that the stripes setting and the existing **Sticky column headers** toggle were not part of the persisted app config, so both were reset by a restart. Both are now saved to `config.json` (`resultZebraStripes`, `stickyColumnHeaders`).
 
@@ -87,7 +87,7 @@ Two fixes for actions that executed SQL the user had reason to think was only be
 
 - **Convert Selection to SQL List** ([@Xnadir](https://github.com/Xnadir), PR [#880](https://github.com/TabularisDB/tabularis/pull/880), closes [#870](https://github.com/TabularisDB/tabularis/issues/870)): select values in the editor, for example a column pasted from a spreadsheet, and the context-menu action turns them into `'alice@example.com', 'bob@example.com'`, ready for `IN (...)`. It splits on newlines, tabs and commas, skips blanks and doubles embedded quotes. Purely numeric input stays unquoted, but values with a leading zero or `+` are treated as text, so IDs and phone numbers are not silently turned into numbers. Multi-cursor selections are converted in one undo step.
 
-  <video src="/videos/posts/tabularis-convert-selection-sql-list.mp4" poster="/videos/posts/tabularis-convert-selection-sql-list.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+  <video src="/videos/posts/archive/tabularis-convert-selection-sql-list.mp4" poster="/videos/posts/archive/tabularis-convert-selection-sql-list.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 - **Schema names on same-name table tabs** ([@benedettoraviotta](https://github.com/benedettoraviotta), PR [#877](https://github.com/TabularisDB/tabularis/pull/877)): with `mira.clubs` and `mira_dev.clubs` open on one connection, both tabs used to read `clubs`. While the names collide, each tab reads `schema.table` in the tab bar and the tab switcher; close one and the other goes back to the plain name. Only the label changes, and custom tab titles are left alone.
 

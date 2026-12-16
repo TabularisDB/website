@@ -8,7 +8,7 @@ og:
   title: "v0.9.13:"
   accent: "Plugins Meet the Interface."
   claim: "UI Extensions ship, PostgreSQL type coverage expands, and Settings gets a modular redesign."
-  image: "/img/tabularis-plugin-manager.png"
+  image: "/img/archive/tabularis-plugin-manager.png"
 ---
 
 # v0.9.13: Plugins Meet the Interface

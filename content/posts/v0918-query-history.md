@@ -8,7 +8,7 @@ og:
     title: 'v0.9.18:'
     accent: 'Query History Becomes a Workflow.'
     claim: 'Search, reopen, rerun, and organize past SQL per connection, with community improvements across PostgreSQL, MySQL, AI, and UI polish.'
-    image: '/img/tabularis-query-history-sidebar.png'
+    image: '/img/archive/tabularis-query-history-sidebar.png'
 ---
 
 # v0.9.18: Query History Becomes a Workflow
@@ -27,7 +27,7 @@ That sounds straightforward, but the important part is the scope: history is **p
 
 This matters because query history is only useful when it stays close to context. If you are debugging a production issue in one connection and testing a schema idea in another, you do not want those timelines mixed together.
 
-![Explorer sidebar showing Structure, Favorites, and History tabs](/img/tabularis-explorer-overview.png)
+![Explorer sidebar showing Structure, Favorites, and History tabs](/img/archive/tabularis-explorer-overview.png)
 
 :::newsletter:::
 
@@ -73,7 +73,7 @@ From there, Tabularis gives you the actions you actually need while iterating:
 
 This turns history into a fast loop: run a query, tweak it, compare with an older version, reopen it, and keep going without hunting through tabs or clipboard fragments.
 
-![Query History tab in the Explorer sidebar with grouped entries and search](/img/tabularis-query-history-sidebar.png)
+![Query History tab in the Explorer sidebar with grouped entries and search](/img/archive/tabularis-query-history-sidebar.png)
 
 ---
 

@@ -42,8 +42,8 @@ One caveat, stated plainly: v0.25.0 is the first release that can install theme 
 [@Davydhh](https://github.com/Davydhh) adds a third tunnel method in PR [#766](https://github.com/TabularisDB/tabularis/pull/766), closing [#765](https://github.com/TabularisDB/tabularis/issues/765). The connection modal gains an **AWS SSM** tab with **Use AWS SSM Port Forwarding**, a **Managed Node** id, and optional **AWS Profile** and **AWS Region**. On connect, Tabularis runs `aws ssm start-session` as a port-forwarding session and points the driver at the resulting local port, exactly as the SSH and Kubernetes methods do. The forward target is the host and port from the General tab, so a connection to an RDS instance behind a bastion node needs no extra fields.
 
 <div class="post-gallery">
-  <img src="/img/tabularis-aws-ssm-tab.png" alt="AWS SSM connection settings with managed node, profile, region and resolved forwarding document" loading="lazy">
-  <img src="/img/tabularis-ssm-chip.png" alt="Connection cards showing SSM, SSH and Kubernetes tunnel indicators" loading="lazy">
+  <img src="/img/archive/tabularis-aws-ssm-tab.png" alt="AWS SSM connection settings with managed node, profile, region and resolved forwarding document" loading="lazy">
+  <img src="/img/archive/tabularis-ssm-chip.png" alt="Connection cards showing SSM, SSH and Kubernetes tunnel indicators" loading="lazy">
 </div>
 
 The SSM document is derived from that target instead of asked for:
@@ -95,7 +95,7 @@ The timing figures in the PR (Connections ready in 85 ms instead of 190 ms, firs
 
 Two changes for the MCP server. PR [#762](https://github.com/TabularisDB/tabularis/pull/762), fixing [#758](https://github.com/TabularisDB/tabularis/issues/758), adds an optional `output_format` argument to all five tools. It accepts `json`, the documented default, and `toon`, the [Token-Oriented Object Notation](https://github.com/toon-format/toon) encoding that represents repeated records compactly. The transport stays JSON-RPC; only the `content[0].text` payload changes. Calls that omit the argument get the same pretty-printed JSON as before, and an invalid value returns `-32602` before any connection is resolved or query executed. A new **MCP Server → Safety → Tool output → Default output format** picks the encoding used when a call does not specify one; it is stored as `mcpOutputFormat` in `config.json`.
 
-![MCP Safety settings with TOON selected as the default tool output format](/img/tabularis-mcp-tool-output.png)
+![MCP Safety settings with TOON selected as the default tool output format](/img/archive/tabularis-mcp-tool-output.png)
 
 The second change comes from [@aesslinger](https://github.com/aesslinger), in three PRs. The standalone `tabularis --mcp` process built its driver registry once at startup, so a plugin installed or enabled in the GUI, or a connection migrated to a plugin, produced `Unsupported driver` until you restarted your MCP client. PR [#784](https://github.com/TabularisDB/tabularis/pull/784), fixing [#783](https://github.com/TabularisDB/tabularis/issues/783), rescans installed plugins against the on-disk config on a registry miss and retries, rate-limited to once every two seconds so a connection with a genuinely wrong driver id cannot force a filesystem scan per call. The rescan is idempotent and keeps the collision refusal for plugins claiming a built-in id. PR [#789](https://github.com/TabularisDB/tabularis/pull/789), fixing [#787](https://github.com/TabularisDB/tabularis/issues/787), covers the other direction: a driver disabled or uninstalled in the GUI is now unregistered from the running MCP process, checked on every resolution under its own cooldown. PR [#800](https://github.com/TabularisDB/tabularis/pull/800) folds the two hand-rolled cooldown gates into one tested `Cooldown` type with no behaviour change. Both fixes were verified against a live process without restarting it.
 
@@ -106,8 +106,8 @@ The second change comes from [@aesslinger](https://github.com/aesslinger), in th
 [#722](https://github.com/TabularisDB/tabularis/issues/722) asked for the descriptions that live in the database to be visible in the client. PR [#764](https://github.com/TabularisDB/tabularis/pull/764) adds an optional `comment` to table and column metadata, reads it from PostgreSQL and MySQL/MariaDB including the batch metadata path, and shows it in three places: the **View Schema** modal gets a table description and a comment column, the sidebar shows table and column comments as tooltips, and the data grid header tooltip shows the column comment next to its type. Generated DDL preserves them, as inline `COMMENT` clauses for MySQL and `COMMENT ON` statements for PostgreSQL and Oracle, with apostrophes escaped and Unicode and newlines intact.
 
 <div class="post-gallery">
-  <img src="/img/tabularis-schema-comments.png" alt="PostgreSQL products schema with a table description and column comments" loading="lazy">
-  <img src="/img/tabularis-grid-header-comment-tooltip.png" alt="The price column tooltip showing its numeric type and database comment" loading="lazy">
+  <img src="/img/archive/tabularis-schema-comments.png" alt="PostgreSQL products schema with a table description and column comments" loading="lazy">
+  <img src="/img/archive/tabularis-grid-header-comment-tooltip.png" alt="The price column tooltip showing its numeric type and database comment" loading="lazy">
 </div>
 
 The plugin contract is additive: `get_tables` and `get_columns` may return `comment: string | null`, legacy payloads without it still deserialize, and no capability flag, RPC method or runtime floor is involved. The ClickHouse plugin already emitted comments from `system.tables` and `system.columns`; this release makes them visible. Follow-ups for the PostgreSQL, DuckDB, Db2, Oracle and SQL Server plugins are tracked in their repositories. SQLite has no comment syntax and returns none.

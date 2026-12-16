@@ -9,7 +9,7 @@ og:
   title: "The Rust stack"
   accent: "inside a ~15 MB installer."
   claim: "Two database stacks, custom TLS verification, two SSH paths, a hand-rolled float16 decoder — and a vendored OpenSSL whose only remaining job is reading other clients' credential stores."
-  image: "/img/tabularis-sql-editor-data-grid.png"
+  image: "/img/archive/tabularis-sql-editor-data-grid.png"
   codeTitle: "tabularis · src-tauri/Cargo.toml"
   codeLines:
     - 'sqlx           = "0.8"   # MySQL, SQLite at runtime'

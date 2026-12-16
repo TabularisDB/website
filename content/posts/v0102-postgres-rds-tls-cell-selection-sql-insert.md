@@ -8,7 +8,7 @@ og:
   title: "v0.10.2:"
   accent: "RDS, Cells, INSERT."
   claim: "rustls + ssl_ca for AWS RDS over Postgres, single-cell copy and SQL INSERT export in the data grid, and a handful of community-reported regressions closed."
-  image: "/img/tabularis-sql-editor-data-grid.png"
+  image: "/img/archive/tabularis-sql-editor-data-grid.png"
 ---
 
 # v0.10.2: Postgres on AWS RDS, Cell-Level Copy, and SQL INSERT Export

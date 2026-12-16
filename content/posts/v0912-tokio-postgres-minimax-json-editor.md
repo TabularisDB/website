@@ -8,7 +8,7 @@ og:
   title: "v0.9.12:"
   accent: "Under the Hood."
   claim: "PostgreSQL rewired with tokio-postgres, MiniMax AI provider, JSON sidebar editor, and better error messages."
-  image: "/img/tabularis-ai-assistant.png"
+  image: "/img/archive/tabularis-ai-assistant.png"
 ---
 
 # v0.9.12: Under the Hood

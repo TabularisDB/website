@@ -9,7 +9,7 @@ og:
     title: 'Stored routines. Their own windows.'
     accent: 'A guard against disaster.'
     claim: 'Run, create, edit and drop stored routines; open a connection in its own window; browse PostgreSQL materialized views; and confirm before a DELETE without a WHERE — plus fuzzy search everywhere.'
-    image: '/img/tabularis-explorer-overview.png'
+    image: '/img/archive/tabularis-explorer-overview.png'
     appLabel: 'tabularis'
 ---
 
@@ -78,7 +78,7 @@ The table and trigger filters swapped their substring match for Fuse.js fuzzy ma
 
 The pager used to tell you which page you were on but not how big the result was. PR [#410](https://github.com/TabularisDB/tabularis/pull/410), also from [@Davydhh](https://github.com/Davydhh), displays the exact `{total} rows` next to the page indicator — and counts the _right_ query. The old count ran against the base table and ignored the filter box's `WHERE`, so a filtered grid reported the unfiltered total; it now counts the reconstructed filtered query. The count resets when the query or filter changes so a stale number from a previous run never lingers, but it's preserved across pagination.
 
-![A filtered employees grid showing 16 rows next to the page indicator, matching the WHERE id greater-than 2 filter](/img/posts/tabularis-total-row-count.png)
+![A filtered employees grid showing 16 rows next to the page indicator, matching the WHERE id greater-than 2 filter](/img/posts/archive/tabularis-total-row-count.png)
 
 ---
 
