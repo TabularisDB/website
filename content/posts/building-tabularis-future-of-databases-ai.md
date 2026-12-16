@@ -8,7 +8,7 @@ og:
   title: "Databases Are Not"
   accent: "Chatbots."
   claim: "AI changes the layer around the database: context, interpretation, explainability, and action."
-  image: "/img/posts/tabularis-visual-explain-ai-analysis-recommendations.png"
+  image: "/img/posts/archive/tabularis-visual-explain-ai-analysis-recommendations.png"
 ---
 
 # Databases Are Not Becoming Chatbots
@@ -39,7 +39,7 @@ A database client used to be a place where you connected to a server, browsed ta
 
 The moment AI enters the workflow, the client becomes something else: a coordination layer between a human trying to understand a system, a database holding structured truth, and a model trying to compress, interpret, and act on context.
 
-![Tabularis visual explain with AI analysis and recommendations](/img/posts/tabularis-visual-explain-ai-analysis-recommendations.png)
+![Tabularis visual explain with AI analysis and recommendations](/img/posts/archive/tabularis-visual-explain-ai-analysis-recommendations.png)
 
 *One of the signals for me: the useful part is not just generating SQL, but helping make reasoning around queries and plans more legible.*
 
@@ -101,7 +101,7 @@ A notebook is not just a better place to put SQL and Markdown. It is a form of w
 
 The more I work on the product, the more I think memory and explanation are more durable primitives than raw generation.
 
-![Tabularis SQL notebook with results and charts](/img/posts/tabularis-notebook-sql-cell-pie-chart-data-grid.png)
+![Tabularis SQL notebook with results and charts](/img/posts/archive/tabularis-notebook-sql-cell-pie-chart-data-grid.png)
 
 *The more I work on notebooks, the more I think preserved context is a deeper primitive than one-shot AI output.*
 

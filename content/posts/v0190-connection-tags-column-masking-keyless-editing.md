@@ -9,7 +9,7 @@ og:
     title: 'v0.19.0:'
     accent: 'Tag. Mask. Edit.'
     claim: 'Colored connection tags and environment classification with a production write guard, masked sensitive columns with per-cell reveal, editing for tables without a primary key, plugin driver parity for BLOBs and materialized views, and an AppImage that finally behaves on modern Mesa.'
-    image: '/img/tabularis-connection-tags-environments.png'
+    image: '/img/archive/tabularis-connection-tags-environments.png'
     appLabel: 'tabularis'
 ---
 
@@ -27,7 +27,7 @@ Every connection list eventually turns into a minefield: the local scratch datab
 
 **Environment classification.** Each connection can optionally declare itself `development`, `staging` or `production`, picked in the modal title bar and preserved across duplicate and import. Production identity is loud on purpose: a **PROD** badge on cards and rows, a red ring on open sidebar entries, and a permanent red banner while the active connection is production.
 
-![The Connections page with colored tag chips and environment badges on the cards: a red "work" tag next to STAGING and DEV badges, two connections marked PROD in red, and connections with no environment set](/img/tabularis-connection-tags-environments.png)
+![The Connections page with colored tag chips and environment badges on the cards: a red "work" tag next to STAGING and DEV badges, two connections marked PROD in red, and connections with no environment set](/img/archive/tabularis-connection-tags-environments.png)
 
 **The write guard.** Any statement that isn't provably read-only prompts for confirmation on a production connection, with a SQL preview and a per-connection "don't ask again" that lasts for the session. Detection is deliberately conservative — only `SELECT`, `SHOW`, `DESCRIBE`, `PRAGMA` and `EXPLAIN` of a `SELECT` count as read-only. Data-modifying CTEs, `EXPLAIN ANALYZE <write>` (which executes the write on PostgreSQL) and unknown statement types like `CALL` or `SET` all prompt. The guard covers editor runs, staged grid-edit commits, immediate cell edits, row insertion and notebook cells, and it stacks with the [destructive-query guard from v0.14.0](/blog/v0140-stored-routines-connection-windows-destructive-query-guard) rather than replacing it.
 
@@ -47,7 +47,7 @@ Screen-sharing a results grid used to mean hoping nobody could read fast. PR [#5
 
 Configuration lives in a new **Settings → Privacy** tab: an on/off toggle (default on), the column-name patterns as an editable list of case-insensitive substring matches, and per-connection overrides as `table.column` entries — **Always mask** and **Never mask** lists per connection, where never-mask wins over always-mask, which wins over the name patterns. A review round moved the per-connection overrides into the connection modal as well, so a saved connection can manage its own exceptions from a Privacy tab in edit mode. Strings are translated across all eleven locales.
 
-![The Settings Privacy tab: the Mask sensitive columns toggle, the sensitive column name patterns list, and per-connection Always mask / Never mask overrides with a connection picker](/img/tabularis-privacy-settings.png)
+![The Settings Privacy tab: the Mask sensitive columns toggle, the sensitive column name patterns list, and per-connection Always mask / Never mask overrides with a connection picker](/img/archive/tabularis-privacy-settings.png)
 
 ---
 
@@ -77,7 +77,7 @@ Five threads landed this cycle that together move plugin drivers from "supported
 
 **Plugin READMEs open in the app** (PR [#615](https://github.com/TabularisDB/tabularis/pull/615)). Deciding whether to install a plugin used to mean a detour to GitHub. A WordPress-style details modal now shows the plugin's README — from the connection install gate and from every Plugin Center card the registry knows. The registry serves the README locale-aware, relative image and link paths are resolved against the plugin's repository, the HTML is sanitized with DOMPurify, and links open in the OS browser. The install gate also declutters: while the driver isn't installed yet, the connection-name input and environment selector stay out of the way.
 
-![The plugin README modal open over the install gate, showing the ClickHouse plugin's README with release, downloads and CI badges, description and table of contents](/img/tabularis-plugin-readme-modal.png)
+![The plugin README modal open over the install gate, showing the ClickHouse plugin's README with release, downloads and CI badges, description and table of contents](/img/archive/tabularis-plugin-readme-modal.png)
 
 **A bad archive can no longer eat a good install** (PR [#609](https://github.com/TabularisDB/tabularis/pull/609)). The manifest id and version are now verified against what the registry advertised _while the bundle is still in the temp directory_ — previously the check ran after the archive had already replaced the plugin folder, so a corrupt download could wipe out a working installation. Uninstall resolves plugins by manifest id even when the folder name differs, and the install-error modal gains "Open plugins folder" and "Reload plugins" buttons, so a broken half-install is recoverable from the UI instead of requiring a restart and a file manager safari.
 

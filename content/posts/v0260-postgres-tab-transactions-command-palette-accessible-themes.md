@@ -39,7 +39,7 @@ Between runs the connection went back to the pool, so run 2 could land on a diff
 
 An editor tab is now a session. When a run leaves an explicit transaction open, the tab's connection is pinned to it instead of returning to the pool, and the next run from the same tab continues the same transaction. The tab shows a **TX** badge while that is the case, with the hint _"Transaction open — this tab keeps its connection until you COMMIT or ROLLBACK"_, because its uncommitted changes are invisible to every other tab. `COMMIT`, `ROLLBACK`, closing the tab or 30 minutes of inactivity release it. A pinned connection is never handed back to the pool without a `ROLLBACK` first.
 
-<video src="/videos/posts/tabularis-tab-transaction.mp4" poster="/videos/posts/tabularis-tab-transaction.jpg" autoplay loop muted playsinline></video>
+<video src="/videos/posts/archive/tabularis-tab-transaction.mp4" poster="/videos/posts/archive/tabularis-tab-transaction.jpg" autoplay loop muted playsinline></video>
 
 Pinning is lazy: a tab that never opens a transaction holds nothing, so ten idle tabs still cost no connections. Transaction control is recognized from a statement's leading keywords only (`BEGIN`, `START TRANSACTION`, `COMMIT`, `END`, `ROLLBACK`, `ABORT`, `PREPARE TRANSACTION`, and `... AND CHAIN`, which ends one transaction and opens the next), so a `BEGIN` inside a string literal or a PL/pgSQL body is not mistaken for one, and `ROLLBACK TO SAVEPOINT` leaves the transaction open. A failed ordinary statement leaves the session pinned, since PostgreSQL keeps the aborted transaction open until you roll it back from the same tab; a failed `COMMIT` releases it, since PostgreSQL has already rolled back. Paging through a result, counting rows, exporting and **Copy all rows** go through the tab's session too, so they see the tab's own uncommitted changes. Closing a tab releases its connection only after the unsaved-file prompt, so cancelling that prompt cannot discard a live transaction, and every close path, a disconnect and the app exit release pinned sessions.
 
@@ -56,7 +56,7 @@ This works on the built-in PostgreSQL driver and on the [PostgreSQL plugin](http
 - **Connections**: saved connections are listed and connect, or switch to the already open one, directly.
 - **Tables**: inspect, generate SQL, count rows or open in a SQL console.
 
-<video src="/videos/posts/tabularis-command-palette-actions.mp4" poster="/videos/posts/tabularis-command-palette-actions.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-command-palette-actions.mp4" poster="/videos/posts/archive/tabularis-command-palette-actions.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 Root commands such as Open settings and Open connection manager stay available while the editor is loading or showing its error boundary, so the palette is a way out of a broken state rather than part of it.
 
@@ -70,7 +70,7 @@ v0.25.0 made themes installable packages. It also exposed how little of the UI h
 
 PR [#809](https://github.com/TabularisDB/tabularis/pull/809) routes everything through the tokens. Status banners take their colors from the theme's accents instead of a fixed `:root`. Rounded corners follow `layout.borderRadius`, so square-corner themes, the built-in High Contrast included, are square everywhere. The grid paints modified, new and deleted rows and primary-key, foreign-key and index icons with the `semantic.*` tokens every theme already defined and nothing used. The ER diagram, the visual query builder, notebook charts, the drag ghost and the editor tab accent read the theme instead of hex literals. Native `select` popups are no longer forced dark, and the startup flash uses the saved theme's background. A codemod replaced 1,305 palette classes in 153 files by meaning, and labels on success, warning and error fills now pick black or white from the fill's lightness. The **System** font setting, which used to override every theme's font, follows the theme and is now labelled **Theme default**.
 
-<video src="/videos/posts/tabularis-theme-tokens.mp4" poster="/videos/posts/tabularis-theme-tokens.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-theme-tokens.mp4" poster="/videos/posts/archive/tabularis-theme-tokens.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 PR [#812](https://github.com/TabularisDB/tabularis/pull/812) adds a **Design & Accessibility** workflow with three blocking checks, and fixes everything they found on the way in:
 
@@ -94,7 +94,7 @@ For theme authors, PR [#807](https://github.com/TabularisDB/tabularis/pull/807) 
 
 The first plugin to use it is [SQL Server](https://github.com/TabularisDB/tabularis-sqlserver-plugin) 1.0.0-beta.3, which emits `SELECT TOP (100)`, schema-qualified bracket-escaped identifiers, unique `:value_N` placeholders, and `WHERE 1 = 0` guards on UPDATE and DELETE previews, and stops rewriting queries that carry their own `TOP` or `OFFSET/FETCH`. The capability defaults to false, so no plugin needs a newer runtime just because this exists.
 
-<video src="/videos/posts/tabularis-generate-sql-sqlserver.mp4" poster="/videos/posts/tabularis-generate-sql-sqlserver.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-generate-sql-sqlserver.mp4" poster="/videos/posts/archive/tabularis-generate-sql-sqlserver.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 ---
 
@@ -112,7 +112,7 @@ PR [#842](https://github.com/TabularisDB/tabularis/pull/842) closes the other ha
 
 It has no top-level `id`, so the plugin must not answer it, and it is only sent if the request was still pending, so a response that raced the timeout does not trigger a cancel. The [PostgreSQL plugin](https://github.com/TabularisDB/tabularis-postgresql-plugin) handles it from 1.0.0-rc.6 by calling `pg_cancel_backend` on the statement's backend: in the PR's end-to-end test, `SELECT pg_sleep(60)` with a 3-second timeout failed on the host at 3.0 seconds and left no backend running half a second later. Plugins that do not implement `cancel` behave as before; at worst their reply is dropped with one log line. The contract is documented in the plugin guide as an optional **Cancel Notification**.
 
-<video src="/videos/posts/tabularis-plugin-call-timeout.mp4" poster="/videos/posts/tabularis-plugin-call-timeout.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-plugin-call-timeout.mp4" poster="/videos/posts/archive/tabularis-plugin-call-timeout.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 ---
 
@@ -120,7 +120,7 @@ It has no top-level `id`, so the plugin must not answer it, and it is only sent 
 
 Two fixes for things you notice every day. [@drakeo338](https://github.com/drakeo338) makes result grids keep their scroll position when you switch editor tabs and come back, fixing [#823](https://github.com/TabularisDB/tabularis/issues/823) in PR [#831](https://github.com/TabularisDB/tabularis/pull/831), and extends it to every grid in the multi-result panel, tabbed or stacked, in PR [#838](https://github.com/TabularisDB/tabularis/pull/838). The offset is forgotten on a fresh run, a page change or when the tab or result closes. The same work fixes a race that scrolled a tab with pending inserted rows back to the bottom over the restored position.
 
-<video src="/videos/posts/tabularis-grid-scroll-restore.mp4" poster="/videos/posts/tabularis-grid-scroll-restore.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-grid-scroll-restore.mp4" poster="/videos/posts/archive/tabularis-grid-scroll-restore.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 PR [#828](https://github.com/TabularisDB/tabularis/pull/828) fixes [#826](https://github.com/TabularisDB/tabularis/issues/826): a value typed into a new row was drawn as green text on a green tint, and modified cells had the same problem in their own color, with contrast as low as 2.9:1. Edited values now use the primary text color; the row tint, the italic style and the `NEW` marker still show the state. The same PR fixes date cells on new rows: the date picker showed today's date as a starting point but never passed it on, so the cell stayed empty unless you changed a field. A **Use this value** button, or Enter in the grid, now accepts the date on screen.
 

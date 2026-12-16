@@ -17,7 +17,7 @@ og:
   title: "Visual EXPLAIN:"
   accent: "Execution Plans You Can Actually Read."
   claim: "Interactive plan graphs, cost heatmaps, AI analysis — query performance debugging built into Tabularis."
-  image: "/img/posts/tabularis-visual-explain-graph-view-execution-plan.png"
+  image: "/img/posts/archive/tabularis-visual-explain-graph-view-execution-plan.png"
 ---
 
 # Visual EXPLAIN: Execution Plans You Can Actually Read
@@ -59,7 +59,7 @@ Select a query and click the EXPLAIN button. Tabularis opens a full-screen modal
 
 The top bar shows the main summary metrics: planning time, execution time, and total cost. You can switch views without re-running the query.
 
-![Visual EXPLAIN modal with graph view showing execution plan nodes, cost heatmap, and summary bar](/img/posts/tabularis-visual-explain-graph-view-execution-plan.png)
+![Visual EXPLAIN modal with graph view showing execution plan nodes, cost heatmap, and summary bar](/img/posts/archive/tabularis-visual-explain-graph-view-execution-plan.png)
 
 ---
 
@@ -80,7 +80,7 @@ Nodes are **color-coded by relative cost**: green for cheap operations, yellow f
 
 The view supports zoom, pan, and fit-to-view. For larger plans, a minimap appears in the corner.
 
-![Execution plan graph with color-coded nodes showing Seq Scan, Hash Join, and Sort operations](/img/posts/tabularis-visual-explain-graph-nodes-cost-heatmap.png)
+![Execution plan graph with color-coded nodes showing Seq Scan, Hash Join, and Sort operations](/img/posts/archive/tabularis-visual-explain-graph-nodes-cost-heatmap.png)
 
 ---
 
@@ -102,7 +102,7 @@ Sometimes you just want the original payload.
 
 The raw view shows the database response in a read-only Monaco editor, with syntax highlighting, wrapping, and search. No transformation, no interpretation.
 
-![Raw EXPLAIN JSON output in Monaco editor with syntax highlighting](/img/posts/tabularis-visual-explain-raw-json-output-monaco.png)
+![Raw EXPLAIN JSON output in Monaco editor with syntax highlighting](/img/posts/archive/tabularis-visual-explain-raw-json-output-monaco.png)
 
 ---
 
@@ -116,7 +116,7 @@ It is not a replacement for knowing how to read execution plans. It is closer to
 
 :::newsletter:::
 
-![AI analysis view with structured performance recommendations and optimization suggestions](/img/posts/tabularis-visual-explain-ai-analysis-recommendations.png)
+![AI analysis view with structured performance recommendations and optimization suggestions](/img/posts/archive/tabularis-visual-explain-ai-analysis-recommendations.png)
 
 ---
 

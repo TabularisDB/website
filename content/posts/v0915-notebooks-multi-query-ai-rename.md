@@ -8,7 +8,7 @@ og:
   title: "v0.9.15:"
   accent: "The Notebook Release."
   claim: "SQL Notebooks, multi-query execution, stacked results, AI tab renaming, and smarter query splitting."
-  image: "/img/posts/tabularis-notebook-sql-cell-pie-chart-data-grid.png"
+  image: "/img/posts/archive/tabularis-notebook-sql-cell-pie-chart-data-grid.png"
 ---
 
 # v0.9.15: The Notebook Release
@@ -39,7 +39,7 @@ But the real power is in what connects the cells:
 
 For the full walkthrough — cell management, execution history, multi-database queries, keyboard shortcuts — see the [SQL Notebooks wiki page](/wiki/notebooks).
 
-![SQL Notebook with cells, results, and pie chart](/img/posts/tabularis-notebook-sql-cell-pie-chart-data-grid.png)
+![SQL Notebook with cells, results, and pie chart](/img/posts/archive/tabularis-notebook-sql-cell-pie-chart-data-grid.png)
 
 ---
 

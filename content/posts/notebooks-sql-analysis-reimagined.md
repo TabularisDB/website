@@ -7,7 +7,7 @@ og:
   title: "Notebooks:"
   accent: "SQL Analysis, Reimagined."
   claim: "SQL cells, inline charts, cell references, AI assistance — a preview of what's taking shape inside Tabularis."
-  image: "/img/posts/tabularis-notebook-sql-cell-pie-chart-data-grid.png"
+  image: "/img/posts/archive/tabularis-notebook-sql-cell-pie-chart-data-grid.png"
 ---
 
 # Notebooks: SQL Analysis, Reimagined
@@ -32,7 +32,7 @@ SQL cells run against your database and show results inline — the same data gr
 
 But cells are just the foundation. The interesting part is what connects them.
 
-![Tabularis notebook with SQL cell, data grid results, and inline pie chart](/img/posts/tabularis-notebook-sql-cell-pie-chart-data-grid.png)
+![Tabularis notebook with SQL cell, data grid results, and inline pie chart](/img/posts/archive/tabularis-notebook-sql-cell-pie-chart-data-grid.png)
 
 ---
 
@@ -65,7 +65,7 @@ SELECT * FROM cell_1 WHERE total > 1000
 
 No temp tables, no copy-paste, no drift. Change the base query, re-run the downstream cells, everything stays consistent. You can chain references across multiple cells to build complex analyses step by step, and each intermediate result remains visible and inspectable.
 
-![Two SQL cells with cell reference — Cell 11 filters results from Cell 10 using CTE syntax](/img/posts/tabularis-notebook-cell-references-cte-query-chaining.png)
+![Two SQL cells with cell reference — Cell 11 filters results from Cell 10 using CTE syntax](/img/posts/archive/tabularis-notebook-cell-references-cte-query-chaining.png)
 
 ---
 
@@ -79,9 +79,9 @@ This is not meant to compete with dedicated BI tools. It is for the moment when 
 
 <div class="post-gallery">
 
-![SQL cell with bar chart and label column selector dropdown open showing chart configuration](/img/posts/tabularis-notebook-bar-chart-column-selector.png)
+![SQL cell with bar chart and label column selector dropdown open showing chart configuration](/img/posts/archive/tabularis-notebook-bar-chart-column-selector.png)
 
-![Pie chart and line chart in separate notebook cells showing chart type variety](/img/posts/tabularis-notebook-line-chart-pie-chart-variety.png)
+![Pie chart and line chart in separate notebook cells showing chart type variety](/img/posts/archive/tabularis-notebook-line-chart-pie-chart-variety.png)
 
 </div>
 
@@ -101,7 +101,7 @@ Any SQL cell containing `@start_date` will have it substituted before execution.
 
 Particularly useful for recurring analyses — monthly reports, cohort comparisons, threshold testing — where the logic stays the same but the inputs change.
 
-![Notebook parameters panel with productCategory and orderStatus variables defined](/img/posts/tabularis-notebook-parameters-panel-variables.png)
+![Notebook parameters panel with productCategory and orderStatus variables defined](/img/posts/archive/tabularis-notebook-parameters-panel-variables.png)
 
 ---
 
@@ -115,7 +115,7 @@ Sequential cells still run in order. Parallel cells fire together. You control i
 
 :::newsletter:::
 
-![Two SQL cells with parallel execution lightning bolt icons enabled for concurrent running](/img/posts/tabularis-notebook-parallel-execution-concurrent-cells.png)
+![Two SQL cells with parallel execution lightning bolt icons enabled for concurrent running](/img/posts/archive/tabularis-notebook-parallel-execution-concurrent-cells.png)
 
 ---
 
@@ -133,7 +133,7 @@ If you have multiple databases connected, each SQL cell can target a different o
 
 Works across MySQL, MariaDB, PostgreSQL, and SQLite.
 
-![SQL cell with database selector dropdown showing multiple MySQL, PostgreSQL, and SQLite connections](/img/posts/tabularis-notebook-multi-database-selector-dropdown.png)
+![SQL cell with database selector dropdown showing multiple MySQL, PostgreSQL, and SQLite connections](/img/posts/archive/tabularis-notebook-multi-database-selector-dropdown.png)
 
 ---
 
@@ -141,7 +141,7 @@ Works across MySQL, MariaDB, PostgreSQL, and SQLite.
 
 Every SQL cell keeps a record of its last 10 executions — timestamp, execution time, row count. Expand the history panel, pick any previous run, and **restore** that query version. Useful when you have been iterating on a cell and want to go back, or when you need to compare current results against an earlier run.
 
-![Execution history panel showing timestamp, duration, and row count for previous query runs](/img/posts/tabularis-notebook-execution-history-panel.png)
+![Execution history panel showing timestamp, duration, and row count for previous query runs](/img/posts/archive/tabularis-notebook-execution-history-panel.png)
 
 ---
 
@@ -155,9 +155,9 @@ Notebooks plug into the AI features that already exist in Tabularis, in two ways
 
 <div class="post-gallery">
 
-![SQL cell with AI and Explain buttons, execution history, and collapsed cells overview](/img/posts/tabularis-notebook-ai-explain-buttons-history.png)
+![SQL cell with AI and Explain buttons, execution history, and collapsed cells overview](/img/posts/archive/tabularis-notebook-ai-explain-buttons-history.png)
 
-![Notebook outline panel with AI-generated cell names and markdown headings as table of contents](/img/posts/tabularis-notebook-outline-panel-cell-navigation.png)
+![Notebook outline panel with AI-generated cell names and markdown headings as table of contents](/img/posts/archive/tabularis-notebook-outline-panel-cell-navigation.png)
 
 </div>
 
@@ -175,7 +175,7 @@ Notebooks can grow. To keep them manageable:
 - **Cell names** (manual or AI-generated) give each cell identity beyond "Cell 7."
 - **Markdown cells** act as section headers and documentation between query groups.
 
-![Notebook with collapsed and expanded SQL and markdown cells showing organization](/img/posts/tabularis-notebook-collapsed-expanded-cells-organization.png)
+![Notebook with collapsed and expanded SQL and markdown cells showing organization](/img/posts/archive/tabularis-notebook-collapsed-expanded-cells-organization.png)
 
 ---
 

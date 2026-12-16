@@ -9,7 +9,7 @@ og:
     title: 'v0.17.0:'
     accent: 'Explain. Format. Follow.'
     claim: 'Visual EXPLAIN with exclusive metrics and per-node findings, a selection-following row editor sidebar, configurable SQL formatting, clause-aware autocomplete, a nightly update channel, and pgvector support.'
-    image: '/img/tabularis-explain-findings.png'
+    image: '/img/archive/tabularis-explain-findings.png'
     appLabel: 'tabularis'
 ---
 
@@ -38,7 +38,7 @@ Underneath, the explain core moved out of the app into a standalone npm package 
 
 The row editor used to open as a fixed overlay: it covered your results, stayed pinned to the row you opened it on, and had to be reopened from the context menu for every other row. PR [#510](https://github.com/TabularisDB/tabularis/pull/510), from [@aesslinger](https://github.com/aesslinger), replaces it with a **right sidebar** that behaves like the Explorer on the left — a first-class layout citizen that pushes content aside instead of covering it, resizes with a drag handle (width persisted), toggles with **Cmd/Ctrl+Shift+B**, and _follows your row selection_ by default. A pin button locks it to a specific row when you want the old behaviour, and the underlying panel system is generic, so future panels get the same treatment for free.
 
-<video src="/videos/posts/tabularis-row-editor-sidebar.mp4" poster="/videos/posts/tabularis-row-editor-sidebar.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-row-editor-sidebar.mp4" poster="/videos/posts/archive/tabularis-row-editor-sidebar.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -46,7 +46,7 @@ The row editor used to open as a fixed overlay: it covered your results, stayed 
 
 The rail on the far left got a matching polish in PR [#511](https://github.com/TabularisDB/tabularis/pull/511): active items are marked by a pill indicator that follows the current view, connection badges grew so the driver logo is actually readable, and **split view now holds up to four connections** instead of two — join a group from the context menu or by dragging a connection onto the group badge, swap panes by dragging the icons, remove one with a right click.
 
-<video src="/videos/posts/tabularis-split-four-panes.mp4" poster="/videos/posts/tabularis-split-four-panes.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-split-four-panes.mp4" poster="/videos/posts/archive/tabularis-split-four-panes.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -56,7 +56,7 @@ A request as old as the repo — issue [#23](https://github.com/TabularisDB/tabu
 
 The follow-up PR [#504](https://github.com/TabularisDB/tabularis/pull/504) makes the style configurable in Settings: keyword and function case, indent style and width, tabs vs. spaces, blank lines between queries, dense operators. Settings apply on the next format action, no restart.
 
-<video src="/videos/posts/tabularis-sql-format.mp4" poster="/videos/posts/tabularis-sql-format.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-sql-format.mp4" poster="/videos/posts/archive/tabularis-sql-format.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -66,7 +66,7 @@ Two changes teach the editor to actually parse what's around the cursor instead 
 
 **Clause-aware autocomplete** (PR [#505](https://github.com/TabularisDB/tabularis/pull/505)) replaces the offer-everything-everywhere completion with a context analyzer that classifies the cursor into one of 29 clause contexts. After `FROM` or `JOIN` you get tables, after `WHERE` or `ON` or inside function arguments you get columns, inside an `INSERT INTO t (...)` column list you get columns only, and inside a string literal or comment you get nothing at all. The analyzer handles subqueries (clause scoped per parenthesis frame), CTEs, nested `CASE … END`, quoted identifiers and escape sequences — and degrades to the old behaviour on anything it doesn't recognize, so a miss can never hide valid suggestions.
 
-<video src="/videos/posts/tabularis-clause-autocomplete.mp4" poster="/videos/posts/tabularis-clause-autocomplete.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-clause-autocomplete.mp4" poster="/videos/posts/archive/tabularis-clause-autocomplete.jpg" autoplay loop muted playsinline ></video>
 
 **Query parameters stop firing inside strings** ([@ymadd](https://github.com/ymadd), PR [#519](https://github.com/TabularisDB/tabularis/pull/519), fixes [#458](https://github.com/TabularisDB/tabularis/issues/458)) — `WHERE value = 'x:y'` no longer pops the parameter modal for `:y`, and filling in a value no longer rewrites the inside of your string literal. The detection now reuses the dialect-aware tokenizer that already powers the statement splitter, so URLs, timestamps and JSON-in-text stop being mistaken for parameters.
 
@@ -80,7 +80,7 @@ Signed nightly builds have existed since v0.16.0 — but installing one meant fi
 
 The versioning under it is carefully boring: a nightly is stamped as the _next_ patch with a prerelease suffix, so it always supersedes the current stable, any real release supersedes the nightly, and comparisons run through semver so nightly users can always come back to stable when a release ships. If you want to see where Tabularis is going a few weeks early, this is the switch — and if you don't touch it, nothing changes.
 
-![The release channel selector in Settings → Info → Updates, switched to Nightly](/img/tabularis-release-channel.png)
+![The release channel selector in Settings → Info → Updates, switched to Nightly](/img/archive/tabularis-release-channel.png)
 
 ---
 

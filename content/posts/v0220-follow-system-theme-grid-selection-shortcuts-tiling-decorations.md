@@ -9,7 +9,7 @@ og:
   title: "v0.22.0:"
   accent: "Follow. Select. Tile."
   claim: "Pick a light and a dark theme and let the OS choose between them, select rows, columns and ranges from the keyboard like a spreadsheet, and lose the native titlebar automatically under a tiling window manager."
-  image: "/img/tabularis-theme-mode-follow-system.png"
+  image: "/img/archive/tabularis-theme-mode-follow-system.png"
   appLabel: "tabularis"
 ---
 
@@ -28,7 +28,7 @@ Tabularis has had a light/dark listener in the theme provider for a long time, b
 
 The resolution is a pure helper, `resolveActiveThemeId(settings, systemIsDark)`, and the edge cases are handled rather than hoped away: toggling Follow System applies the current-mode theme immediately, a picked theme that no longer resolves (a deleted custom theme, say) falls back to the preset for the *current* OS mode instead of always landing on dark, and deleting a custom theme resets any per-mode pick that referenced it. The editor is untouched: **Same as App** follows the switch automatically, explicit editor overrides stay fixed. Three optional fields land in `config.json`, `followSystemTheme`, `lightThemeId` and `darkThemeId`; absent fields mean Static, so there is no migration. Strings shipped in all eleven locales, and the PR came with provider tests for hydration, persistence, bidirectional OS switching and the fallback paths, plus a follow-up from the Kilo review that fixed the delete-active-theme case in follow mode.
 
-![Settings → Appearance with the Theme Mode switch set to Follow System and separate Light Theme and Dark Theme pickers](/img/tabularis-theme-mode-follow-system.png)
+![Settings → Appearance with the Theme Mode switch set to Follow System and separate Light Theme and Dark Theme pickers](/img/archive/tabularis-theme-mode-follow-system.png)
 
 ---
 

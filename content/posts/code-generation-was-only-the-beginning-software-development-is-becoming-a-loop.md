@@ -9,7 +9,7 @@ og:
   title: "Code generation was only the beginning"
   accent: "Development is becoming a loop."
   claim: "The model wrote the code. Plans, fresh contexts, tests, Git and CI are what made 48 tasks converge into one feature."
-  image: "/img/tabularis-sql-editor-data-grid.png"
+  image: "/img/archive/tabularis-sql-editor-data-grid.png"
   codeTitle: "pi · web-ui task runner"
   codeLines:
     - '$ PI_WEB_UI_MODEL=openai/gpt-5.6-sol pnpm web:tasks'

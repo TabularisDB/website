@@ -8,7 +8,7 @@ og:
   title: "v0.10.1:"
   accent: "Pagination, Context Menus, Bindings."
   claim: "A SQL tokenizer for pagination, three new data grid context menu actions, and a parameterized binding module for the PostgreSQL driver."
-  image: "/img/tabularis-sql-editor-data-grid.png"
+  image: "/img/archive/tabularis-sql-editor-data-grid.png"
 ---
 
 # v0.10.1: Pagination Fix, Context Menu Actions, and Postgres Bindings

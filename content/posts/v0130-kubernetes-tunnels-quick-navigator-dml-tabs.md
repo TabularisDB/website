@@ -8,7 +8,7 @@ og:
   title: "v0.13.0:"
   accent: "Kubernetes, Cmd+P, MCP."
   claim: "First-class Kubernetes port-forward tunnels, a Quick Navigator search overlay, MCP that reaches plugin drivers with hardened fail-closed gates, Codex integration, DML tabs in Generate SQL, display timezone, and self-healing query history."
-  image: "/img/tabularis-kubernetes-tunnel.png"
+  image: "/img/archive/tabularis-kubernetes-tunnel.png"
 ---
 
 # v0.13.0: Kubernetes Tunnels, a Quick Navigator, and MCP That Reaches Your Plugins
@@ -25,7 +25,7 @@ If your database lives inside a Kubernetes cluster, the ritual is familiar: `kub
 
 [@metalgrid](https://github.com/metalgrid) (Iskren Hadzhinedev) — new to the contributor list — ships PR [#246](https://github.com/TabularisDB/tabularis/pull/246), which makes Kubernetes a **first-class transport option alongside SSH tunnels**. The connection modal grows a **Kubernetes** tab: pick a kubectl context, a namespace, a resource (service or pod), and a container port — each dropdown discovered live from your kubeconfig and cascading into the next.
 
-![The Kubernetes tab in the connection modal with cascading dropdowns for context, namespace, resource, and port](/img/tabularis-kubernetes-tunnel.png)
+![The Kubernetes tab in the connection modal with cascading dropdowns for context, namespace, resource, and port](/img/archive/tabularis-kubernetes-tunnel.png)
 
 How it works:
 
@@ -47,7 +47,7 @@ If you've been keeping a `kubectl port-forward` alive in tmux just to browse a s
 
 Every editor since Sublime has had a "jump to anything" key. Your database client now does too. PR [#252](https://github.com/TabularisDB/tabularis/pull/252) — co-authored with **lecndu**, taking inspiration from [Beekeeper Studio](/compare/beekeeper-studio-alternative)'s Quick Search — adds a **Quick Navigator** overlay on `Cmd+P` / `Ctrl+P`:
 
-<video src="/videos/wiki/19-quick-navigator.mp4" poster="/videos/wiki/19-quick-navigator.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+<video src="/videos/wiki/archive/19-quick-navigator.mp4" poster="/videos/wiki/archive/19-quick-navigator.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 - Type to filter **tables, views, routines, and triggers** of the active connection.
 - All databases and schemas configured on the connection are indexed **in the background** when the overlay opens — a multi-database MySQL connection or a multi-schema Postgres one is searched whole, with results grouped under per-database/schema headers.
@@ -89,7 +89,7 @@ The execution layer's prepared-statement protocol already rejected most stacked 
 
 The **Generate SQL** tool in the table context menu used to do one thing: show the `CREATE TABLE` statement. [@capvalen](https://github.com/capvalen) (Infocat) — new to the contributor list — extends it in PR [#259](https://github.com/TabularisDB/tabularis/pull/259) with a tab per statement kind:
 
-![The Generate SQL modal with tabs for CREATE TABLE, SELECT *, SELECT fields, UPDATE, and DELETE](/img/tabularis-generate-sql-dml-tabs.png)
+![The Generate SQL modal with tabs for CREATE TABLE, SELECT *, SELECT fields, UPDATE, and DELETE](/img/archive/tabularis-generate-sql-dml-tabs.png)
 
 - **SELECT \*** and **SELECT [fields]** — ready-made queries against the table.
 - **UPDATE** and **DELETE** — templates with every column laid out.

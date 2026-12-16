@@ -9,7 +9,7 @@ og:
   title: "Why I chose Tauri"
   accent: "And what it cost me."
   claim: "The 17 MB installer is real. So are three system webviews, Wayland blank screens, and the JSON tax on every result page that crosses the Rust boundary."
-  image: "/img/tabularis-sql-editor-data-grid.png"
+  image: "/img/archive/tabularis-sql-editor-data-grid.png"
   codeTitle: "tabularis · release assets"
   codeLines:
     - '$ ls -lh release/'

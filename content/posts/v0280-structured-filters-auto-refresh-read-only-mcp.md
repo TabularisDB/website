@@ -31,7 +31,7 @@ The structured filter panel had grown features over several releases but still a
 
 **Pick values instead of typing them.** In PR [#956](https://github.com/TabularisDB/tabularis/pull/956), closing [#869](https://github.com/TabularisDB/tabularis/issues/869), [@Detoy](https://github.com/Detoy) puts a value picker next to the value field. It loads the column's 100 most frequent non-`NULL` values with their counts, narrowed by the panel's other complete rows when matching all, with a search box. One pick fills the field with `=`, several switch the operator to `IN`, and `!=` / `NOT IN` stay negated. Nothing is applied until you press **Apply**. The query runs on the tab's connection, schema and session, goes through the same request guard as the table, and is discarded if the filter changes before it returns. It is not offered on BLOB, binary or JSON columns.
 
-<video src="/videos/posts/tabularis-structured-filter-value-picker.mp4" poster="/videos/posts/tabularis-structured-filter-value-picker.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-structured-filter-value-picker.mp4" poster="/videos/posts/archive/tabularis-structured-filter-value-picker.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 Three fixes make the panel safer to leave half-filled. An empty row, which opening the panel adds, used to produce `id = ''` on close, which PostgreSQL rejects on numeric columns; incomplete rows are now skipped, both by **Apply All** and by the per-row Apply ([@gcapellib](https://github.com/gcapellib), PR [#941](https://github.com/TabularisDB/tabularis/pull/941)). `IN` and `NOT IN` values containing commas, escaped quotes or empty strings now survive the split ([@vivekyarra](https://github.com/vivekyarra), PR [#969](https://github.com/TabularisDB/tabularis/pull/969)). On MySQL and MariaDB, backslashes in typed and picked values are escaped when each clause is built.
 
@@ -41,7 +41,7 @@ Three fixes make the panel safer to leave half-filled. An empty row, which openi
 
 Watching a queue, a job table or a log table meant pressing refresh over and over. [@Detoy](https://github.com/Detoy) closes [#868](https://github.com/TabularisDB/tabularis/issues/868) with PR [#915](https://github.com/TabularisDB/tabularis/pull/915): table tabs get a refresh button with an interval select beside it, **Off**, **5s**, **10s**, **30s** or **60s**. New tabs start at Off, and each tab keeps its own interval. When a timer is running, the icon, the **Auto-refresh** label and the select switch to the accent color, so you can tell at a glance which tabs are live.
 
-<video src="/videos/posts/tabularis-table-auto-refresh.mp4" poster="/videos/posts/tabularis-table-auto-refresh.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-table-auto-refresh.mp4" poster="/videos/posts/archive/tabularis-table-auto-refresh.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 Most of the work is in what refreshing must not do. A tick keeps the grid, the scroll position and the query settings, and a failure is shown inline while the last good rows stay on screen. The timer pauses while you edit a cell, have pending changes, or have rows selected, since selected rows are indexes and new data would shift them onto other records; a status line says **Paused while editing** or **Paused while rows are selected**. Inactive tabs stop polling, and coming back either waits the remaining time or refreshes once if the deadline has passed, without replaying missed ticks. Every table request goes through one queue per tab, so a manual run, a page change and a tick never overlap, and a late tick result is dropped if you edited, paged, changed the query or switched connection in the meantime.
 
@@ -55,7 +55,7 @@ Most of the work is in what refreshing must not do. A tick keeps the grid, the s
 
 **Switch by recency.** With PR [#1011](https://github.com/TabularisDB/tabularis/pull/1011), closing [#999](https://github.com/TabularisDB/tabularis/issues/999), [@Detoy](https://github.com/Detoy) makes **Ctrl+Tab** go back to the tab you used before instead of the next one in the bar: after visiting A, C and A again, Ctrl+Tab selects C. The order holds while Ctrl is held, repeated Tab presses walk through it, and **Ctrl+Shift+Tab** walks back. Each connection has its own history.
 
-<video src="/videos/posts/tabularis-reopen-closed-tab.mp4" poster="/videos/posts/tabularis-reopen-closed-tab.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-reopen-closed-tab.mp4" poster="/videos/posts/archive/tabularis-reopen-closed-tab.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 ---
 
@@ -65,7 +65,7 @@ Most of the work is in what refreshing must not do. A tick keeps the grid, the s
 
 [@vivekyarra](https://github.com/vivekyarra) also fixes a quiet data loss in PR [#970](https://github.com/TabularisDB/tabularis/pull/970): an edit typed just before switching console tabs could be dropped by the debounce; it is now kept. And in PR [#953](https://github.com/TabularisDB/tabularis/pull/953), closing [#534](https://github.com/TabularisDB/tabularis/issues/534), the main window remembers its size and position across restarts, stays on a connected monitor, and still respects **Start maximized**.
 
-![Settings, General, Query execution: Notify when long queries finish with a 20-second threshold](/img/tabularis-settings-query-notifications.png)
+![Settings, General, Query execution: Notify when long queries finish with a 20-second threshold](/img/archive/tabularis-settings-query-notifications.png)
 
 :::newsletter:::
 
@@ -101,9 +101,9 @@ Thanks to [@timharris777](https://github.com/timharris777), [@gh0stsh3ll56](http
 
 <div class="post-gallery">
 
-![New MySQL connection form with Save passwords in Keychain unticked and the plain-text password warning](/img/tabularis-new-connection-keychain-warning.png)
+![New MySQL connection form with Save passwords in Keychain unticked and the plain-text password warning](/img/archive/tabularis-new-connection-keychain-warning.png)
 
-![SSL tab for a remote MySQL host in Required mode with the hint to use verify_identity](/img/tabularis-ssl-remote-hint.png)
+![SSL tab for a remote MySQL host in Required mode with the hint to use verify_identity](/img/archive/tabularis-ssl-remote-hint.png)
 
 </div>
 
@@ -119,11 +119,11 @@ Thanks to [@timharris777](https://github.com/timharris777), [@gh0stsh3ll56](http
 
 <div class="post-gallery">
 
-![Pasted SQL with a non-breaking space, a zero-width space and curly quotes highlighted in the editor, with Clean up pasted characters in the context menu](/img/tabularis-editor-invisible-characters.png)
+![Pasted SQL with a non-breaking space, a zero-width space and curly quotes highlighted in the editor, with Clean up pasted characters in the context menu](/img/archive/tabularis-editor-invisible-characters.png)
 
-![Autocomplete after tc. suggesting the columns of the top_customers CTE](/img/tabularis-autocomplete-cte-columns.png)
+![Autocomplete after tc. suggesting the columns of the top_customers CTE](/img/archive/tabularis-autocomplete-cte-columns.png)
 
-![Autocomplete keyword case setting with Match typing, UPPER and lower, below the Show invisible characters toggle](/img/tabularis-settings-autocomplete-keyword-case.png)
+![Autocomplete keyword case setting with Match typing, UPPER and lower, below the Show invisible characters toggle](/img/archive/tabularis-settings-autocomplete-keyword-case.png)
 
 </div>
 
@@ -133,7 +133,7 @@ Thanks to [@timharris777](https://github.com/timharris777), [@gh0stsh3ll56](http
 
 **Jump to a column.** ([@vivekyarra](https://github.com/vivekyarra), PR [#954](https://github.com/TabularisDB/tabularis/pull/954), closes [#871](https://github.com/TabularisDB/tabularis/issues/871)): **Ctrl/Cmd+Shift+J** in a grid opens a fuzzy column picker with types; Enter scrolls the column into view and returns focus to the grid. The shortcut can be rebound.
 
-<video src="/videos/posts/tabularis-grid-jump-to-column.mp4" poster="/videos/posts/tabularis-grid-jump-to-column.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-grid-jump-to-column.mp4" poster="/videos/posts/archive/tabularis-grid-jump-to-column.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 **Image previews on hover.** ([@Totopo27](https://github.com/Totopo27), PR [#1008](https://github.com/TabularisDB/tabularis/pull/1008), closes [#998](https://github.com/TabularisDB/tabularis/issues/998)): hovering an image BLOB, or a text cell holding SVG markup, shows the image in a popover. SVG is rendered through an `<img>` data URL, never inserted into the page, so scripts in it cannot run, and only data already loaded is used.
 
@@ -150,7 +150,7 @@ Thanks to [@timharris777](https://github.com/timharris777), [@gh0stsh3ll56](http
 
 <div class="post-gallery">
 
-![JSON viewer with an invoice URL and its open-link button, and color swatches next to hex and rgb values](/img/tabularis-json-viewer-links-colors.png)
+![JSON viewer with an invoice URL and its open-link button, and color swatches next to hex and rgb values](/img/archive/tabularis-json-viewer-links-colors.png)
 
 ![Query History filtered to Failed and Today, showing 3 of 7 entries](/img/tabularis-query-history-filters.png)
 
@@ -162,7 +162,7 @@ Thanks to [@timharris777](https://github.com/timharris777), [@gh0stsh3ll56](http
 
 - **View definitions and DDL** ([@cestercian](https://github.com/cestercian), PR [#1010](https://github.com/TabularisDB/tabularis/pull/1010), closes [#995](https://github.com/TabularisDB/tabularis/issues/995)): views get **Show Definition** and **Copy DDL** in the explorer, and materialized views gain **Copy DDL**.
 
-  ![Right-click menu on a view in the explorer with Show Definition and Copy DDL](/img/tabularis-view-copy-ddl.png)
+  ![Right-click menu on a view in the explorer with Show Definition and Copy DDL](/img/archive/tabularis-view-copy-ddl.png)
 
 - **PostgreSQL overloads, told apart** ([@stroexd](https://github.com/stroexd), PR [#926](https://github.com/TabularisDB/tabularis/pull/926), closes [#893](https://github.com/TabularisDB/tabularis/issues/893)): four functions named `f` used to show as four identical rows, and View Definition, Parameters, Run, Edit and Drop picked whichever came back first. Each routine is now labeled and addressed by its signature, `f(a integer, b integer)`, in the sidebar and the command palette, and Drop works on an overloaded name. Tested on PostgreSQL 11 and 18.
 - **Generate SQL keeps types** ([@aesslinger](https://github.com/aesslinger), PR [#939](https://github.com/TabularisDB/tabularis/pull/939), closes [#840](https://github.com/TabularisDB/tabularis/issues/840)): a `bigint` identity column becomes `BIGSERIAL` instead of `SERIAL`, composite foreign keys come out as one multi-column constraint in the right order instead of several invalid duplicates, and `numeric(p,s)` and `varchar(n)` keep their modifiers on PostgreSQL and MySQL.

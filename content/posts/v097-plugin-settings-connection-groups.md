@@ -8,7 +8,7 @@ og:
     title: 'Plugin Settings,'
     accent: 'v0.9.7.'
     claim: 'Per-plugin interpreter settings, connection groups, credential cache, and a smarter plugin error flow.'
-    image: '/img/tabularis-task-manager.png'
+    image: '/img/archive/tabularis-task-manager.png'
 ---
 
 # Plugin Settings, Connection Groups, and Credential Cache: v0.9.7
@@ -33,7 +33,7 @@ From this modal you can:
 - Use the file picker to browse to the executable
 - Save the setting — the plugin process is **restarted automatically** without needing to restart Tabularis
 
-<img src="/img/posts/plugin-settings-modal.png" alt="PluginSettingsModal with interpreter path field and file picker"  />
+<img src="/img/posts/archive/plugin-settings-modal.png" alt="PluginSettingsModal with interpreter path field and file picker"  />
 
 The interpreter is resolved with the following priority: **user config → manifest hint → `.py` heuristic**. If none of these resolve to a working binary, the startup error flow (see below) catches it and shows a clear message.
 

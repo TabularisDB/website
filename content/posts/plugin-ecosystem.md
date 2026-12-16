@@ -8,7 +8,7 @@ og:
   title: "Build Your Own Driver:"
   accent: "Plugin System."
   claim: "Supporting every database with a flexible, language-agnostic plugin architecture."
-  image: "/img/tabularis-plugin-manager.png"
+  image: "/img/archive/tabularis-plugin-manager.png"
 ---
 
 # Build Your Own Driver: Tabularis Gets a Plugin System
@@ -65,5 +65,5 @@ The database ecosystem is too large for any one team. Let's build it together.
 
 ---
 
-![Plugin Manager in Tabularis v0.9.0](../img/tabularis-plugin-manager.png)
+![Plugin Manager in Tabularis v0.9.0](../img/archive/tabularis-plugin-manager.png)
 *Plugin Manager — install and manage drivers from Settings without restarting the app.*

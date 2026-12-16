@@ -8,7 +8,7 @@ og:
     title: 'v0.9.10 Fixes and'
     accent: 'UI Extensions WIP.'
     claim: 'Bugfixes, multi-database polish, and a first look at plugin UI slots tested with JSON Viewer and Google Sheets.'
-    image: '/img/tabularis-plugin-manager.png'
+    image: '/img/archive/tabularis-plugin-manager.png'
 ---
 
 # v0.9.10, UI Extensions in Progress, and Two Real Plugins

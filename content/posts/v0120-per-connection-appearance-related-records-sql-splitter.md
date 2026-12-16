@@ -36,7 +36,7 @@ The New Connection modal grows an **Appearance** section at the bottom of the Ge
   - **Emoji** takes a single emoji of your choice.
   - **Image** uploads a PNG / JPG / WebP / SVG (max 512 KB). Uploads are scanned for the usual SVG nasties (`<script>`, `javascript:` URLs, `on*=` event handlers).
 
-<video src="/videos/wiki/16-per-connection-appearance.mp4" poster="/videos/wiki/16-per-connection-appearance.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+<video src="/videos/wiki/archive/16-per-connection-appearance.mp4" poster="/videos/wiki/archive/16-per-connection-appearance.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 When no override is set, the resolvers fall back to the driver's default — so existing connections keep behaving exactly as before, and you never see a "blank" connection. The override is persisted alongside the rest of the profile in `connections.json` and round-trips through Export / Import like every other field.
 
@@ -52,7 +52,7 @@ v0.11.0 made foreign keys *navigable* — hover an FK cell, click the ↗, the r
 
 [@m-tonon](https://github.com/m-tonon) — new to the contributor list — closes [#228](https://github.com/TabularisDB/tabularis/issues/228) with PR [#230](https://github.com/TabularisDB/tabularis/pull/230) by adding the second affordance: an inline **Related Records Panel** that slides up from the bottom of the data grid.
 
-<video src="/videos/wiki/17-related-records-panel.mp4" poster="/videos/wiki/17-related-records-panel.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+<video src="/videos/wiki/archive/17-related-records-panel.mp4" poster="/videos/wiki/archive/17-related-records-panel.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 Click any FK value (or pick **Show related record** from the cell context menu) and the panel opens *below* the current grid, keeping the parent table visible and interactive above it. Clicking a different FK in the parent grid swaps the panel content in place — no close-then-reopen. The panel is **drag-resizable**, so a wide referenced row can claim the height it needs.
 
@@ -146,7 +146,7 @@ Full reference in the wiki: [Connections → TLS & CA Certificates](/wiki/connec
 
 [@thomaswasle](https://github.com/thomaswasle) closes [#218](https://github.com/TabularisDB/tabularis/issues/218) with PR [#221](https://github.com/TabularisDB/tabularis/pull/221). Pressing `Delete` or `Backspace` with one or more rows selected now marks them for deletion — the same behavior already available from the right-click context menu, just reachable from the keyboard.
 
-<video src="/videos/wiki/18-delete-row-shortcut.mp4" poster="/videos/wiki/18-delete-row-shortcut.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+<video src="/videos/wiki/archive/18-delete-row-shortcut.mp4" poster="/videos/wiki/archive/18-delete-row-shortcut.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 The shortcut fires only when rows are selected, no cell is being edited, and the grid is not read-only — so `Backspace` inside an active cell editor still does what `Backspace` should do.
 

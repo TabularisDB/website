@@ -8,7 +8,7 @@ og:
   title: "v0.9.17:"
   accent: "Visual EXPLAIN Arrives."
   claim: "Inspect query plans as graphs, compare estimates with actuals, and get AI-assisted analysis without leaving Tabularis."
-  image: "/img/posts/tabularis-visual-explain-graph-view-execution-plan.png"
+  image: "/img/posts/archive/tabularis-visual-explain-graph-view-execution-plan.png"
 ---
 
 # v0.9.17: Visual EXPLAIN Arrives
@@ -32,7 +32,7 @@ Tabularis selects the right explain format for the current driver, parses the re
 
 The goal is simple: less time decoding plan output, more time understanding what the optimizer is doing.
 
-![Visual EXPLAIN modal with graph view showing execution plan nodes, cost heatmap, and summary bar](/img/posts/tabularis-visual-explain-graph-view-execution-plan.png)
+![Visual EXPLAIN modal with graph view showing execution plan nodes, cost heatmap, and summary bar](/img/posts/archive/tabularis-visual-explain-graph-view-execution-plan.png)
 
 :::newsletter:::
 

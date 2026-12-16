@@ -9,7 +9,7 @@ og:
     title: 'Security keys. Detachable results.'
     accent: 'A sharper SQL editor.'
     claim: 'Interactive SSH auth with hardware security keys, a detachable results window, a rebuilt autocomplete engine, three new community drivers, and a stack of Postgres/MySQL fixes.'
-    image: '/img/tabularis-sql-editor-data-grid.png'
+    image: '/img/archive/tabularis-sql-editor-data-grid.png'
     appLabel: 'tabularis'
 ---
 
@@ -27,7 +27,7 @@ Until now an SSH tunnel could only authenticate non-interactively — a key on d
 
 The result: when a tunnel needs a passphrase, a security-key PIN, or a password mid-connect, you get a clean modal asking for exactly that, and the secret goes straight to SSH without touching disk. A per-connection **"allow interactive prompts"** toggle in the connection modals keeps the behavior opt-in, and the prompt strings are localized across all eight languages. If you've been stuck unable to use a YubiKey-backed jump host, this is the release that unblocks you.
 
-<video src="/videos/posts/tabularis-ssh-askpass.mp4" poster="/videos/posts/tabularis-ssh-askpass.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-ssh-askpass.mp4" poster="/videos/posts/archive/tabularis-ssh-askpass.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -37,7 +37,7 @@ The query results panel had a single chevron to collapse it and not much else. P
 
 The right side of the results bar now carries **Minimize**, **Maximize**, **Detach**, and **Close**. Minimize and Close collapse the panel without losing data — the existing "Show Results" button brings it back. Maximize hides the editor so results take the full height, and clicking it again restores the split. Manual drag-to-resize is untouched. The new one is **Detach**: it pops the active tab's results into a separate OS window, so you can keep the grid on a second monitor while you keep editing SQL on the first. The detached window stays in sync with the tab it came from, and closing it folds the results back into the main layout.
 
-<video src="/videos/posts/tabularis-detach-results.mp4" poster="/videos/posts/tabularis-detach-results.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-detach-results.mp4" poster="/videos/posts/archive/tabularis-detach-results.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -59,7 +59,7 @@ Three changes converge to make the editor read your intent better.
 
 ## Collapse Notebook Sections Individually
 
-<video src="/videos/posts/tabularis-notebooks-collapse.mp4" poster="/videos/posts/tabularis-notebooks-collapse.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-notebooks-collapse.mp4" poster="/videos/posts/archive/tabularis-notebooks-collapse.jpg" autoplay loop muted playsinline ></video>
 
 Notebook cells could only be collapsed as a whole. PR [#399](https://github.com/TabularisDB/tabularis/pull/399) adds independent collapse for the three areas inside an SQL cell — the **query** editor, the **results** grid, and the **chart** — on top of the existing master cell collapse. Each area gets a thin labelled header with a chevron, the chart section appears only when the result is chartable, and the collapsed state of every section is saved with the notebook so it sticks across reloads. Chart visibility is persisted too now — it used to reset on every reload — defaulting to whether a chart config already exists, so older notebooks keep showing their charts exactly as before.
 
@@ -67,7 +67,7 @@ Notebook cells could only be collapsed as a whole. PR [#399](https://github.com/
 
 ## A Startup Script Per Connection
 
-![Startup script field in the Advanced tab of the connection modal](/img/posts/tabularis-startup-script.png)
+![Startup script field in the Advanced tab of the connection modal](/img/posts/archive/tabularis-startup-script.png)
 
 [@boredland](https://github.com/boredland) added an optional **startup script** to a connection in PR [#352](https://github.com/TabularisDB/tabularis/pull/352) (closes [#350](https://github.com/TabularisDB/tabularis/issues/350)). It's SQL that runs on every new pooled connection, so session-level settings stick across the whole pool no matter which physical connection serves a given query — the DataGrip-style behavior people asked for. The motivating case is RLS-bypass-in-dev: a `SELECT set_config('app.bypass_rls', 'on', false);` (or any `SET`) now applies to every query instead of randomly depending on which pooled connection you landed on. It's executed per physical connection — MySQL/SQLite via sqlx `after_connect`, Postgres via deadpool `post_create` — blank scripts are skipped, and the script is stored with the connection as non-secret config.
 

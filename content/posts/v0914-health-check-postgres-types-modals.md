@@ -8,7 +8,7 @@ og:
   title: "v0.9.14:"
   accent: "Always Connected."
   claim: "Health check pings, 40+ PostgreSQL types, searchable modals, and smarter autocomplete."
-  image: "/img/tabularis-connection-manager.png"
+  image: "/img/archive/tabularis-connection-manager.png"
 ---
 
 # v0.9.14: Always Connected

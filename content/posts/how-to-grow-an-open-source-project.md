@@ -9,7 +9,7 @@ og:
     title: 'Grow an open-source project.'
     accent: 'On the road to 5,000 stars.'
     claim: 'Practical lessons from Tabularis: contributors, reliability, and building something people can keep using.'
-    image: '/img/tabularis-sql-editor-data-grid.png'
+    image: '/img/archive/tabularis-sql-editor-data-grid.png'
 ---
 
 # How to Grow an Open-Source Project: Lessons on the Road to 5,000 Stars

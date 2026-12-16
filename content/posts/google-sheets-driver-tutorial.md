@@ -7,7 +7,7 @@ og:
     title: 'Your First Driver'
     accent: 'in 20 Minutes.'
     claim: 'A step-by-step tutorial: scaffold, wire, install — and end up with Google Sheets as a SQL database in Tabularis.'
-    image: '/img/tabularis-plugin-manager.png'
+    image: '/img/archive/tabularis-plugin-manager.png'
 ---
 
 # Your First Tabularis Driver in 20 Minutes: Google Sheets, Step by Step

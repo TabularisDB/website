@@ -8,7 +8,7 @@ og:
     title: 'Nobody reads'
     accent: 'the SQL anymore.'
     claim: 'AI writing your queries is fine. Nobody being able to read them is not. SQL literacy is quietly becoming the rarest skill on the team.'
-    image: '/img/posts/tabularis-visual-explain-graph-view-execution-plan.png'
+    image: '/img/posts/archive/tabularis-visual-explain-graph-view-execution-plan.png'
 ---
 
 # Nobody Reads the SQL Anymore
@@ -39,7 +39,7 @@ The standard prescription at this point would be that developers should study SQ
 
 This is, honestly, a big part of why I build Tabularis the way I do. The [visual query builder](/wiki/visual-query-builder) works in both directions: you compose a query visually, and it always shows you the SQL it is generating, so the tool doubles as a reading tutor without asking anything from you. The AI assistant can [explain a query](/wiki/ai-assistant) you inherited instead of just writing new ones. And for the cost question — the one the text cannot answer — [visual EXPLAIN](/wiki/visual-explain) renders the execution plan as an interactive graph where the expensive node is red and the estimate that is off by 40x is highlighted, instead of buried at line 60 of a text dump:
 
-<video src="/videos/wiki/05-visual-explain.mp4" poster="/videos/wiki/05-visual-explain.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture ></video>
+<video src="/videos/wiki/archive/05-visual-explain.mp4" poster="/videos/wiki/archive/05-visual-explain.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture ></video>
 
 _(There is a longer walkthrough in the [visual EXPLAIN wiki page](/wiki/visual-explain).)_
 

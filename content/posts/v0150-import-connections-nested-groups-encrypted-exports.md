@@ -9,7 +9,7 @@ og:
     title: 'Import from anywhere.'
     accent: 'Nested folders. Encrypted exports.'
     claim: 'Import connections from DBeaver, Beekeeper, TablePlus, DataGrip and Sequel Ace; organize them in nested groups; select many at once; export them AES-encrypted — plus ENUM dropdowns and a Tagalog UI.'
-    image: '/img/tabularis-connection-manager.png'
+    image: '/img/archive/tabularis-connection-manager.png'
     appLabel: 'tabularis'
 ---
 
@@ -27,7 +27,7 @@ Each source is parsed into a neutral envelope, and credentials are decrypted or 
 
 The feature ships marked **beta**, with a visible badge and a direct link to [file an issue](https://github.com/TabularisDB/tabularis/issues) — parsing five other apps' formats across three platforms is exactly the kind of surface where real-world files will find edge cases. One already got fixed before release: Beekeeper payloads containing non-ASCII characters used to abort the whole import on a byte-boundary panic; they now parse or skip gracefully.
 
-<video src="/videos/posts/tabularis-import-connections.mp4" poster="/videos/posts/tabularis-import-connections.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-import-connections.mp4" poster="/videos/posts/archive/tabularis-import-connections.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -44,7 +44,7 @@ The workflow got the attention the data model change deserved:
 
 Existing `connections.json` files keep working unchanged — `parent_id` is optional and defaults to root — and the export/import path preserves the hierarchy, demoting any dangling parent reference to root instead of rendering ghost trees.
 
-<video src="/videos/posts/tabularis-nested-groups.mp4" poster="/videos/posts/tabularis-nested-groups.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-nested-groups.mp4" poster="/videos/posts/archive/tabularis-nested-groups.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
@@ -54,7 +54,7 @@ With imports and folders in place, you need a way to move things around in bulk.
 
 [@pokertour](https://github.com/pokertour) immediately wired the selection into the export flow in PR [#469](https://github.com/TabularisDB/tabularis/pull/469): the action bar gains an **Export** button that writes only the selected connections. The filtering happens _before_ secrets are resolved, so credentials for unselected connections never leave the keychain, and the exported group list is pruned to just the ancestor chains the retained connections actually need.
 
-![Three connections selected in the grid, with the pinned action bar showing Export selected, the Move to group submenu open on the nested group tree, and Delete selected](/img/tabularis-connections-multiselect.png)
+![Three connections selected in the grid, with the pinned action bar showing Export selected, the Move to group submenu open on the nested group tree, and Delete selected](/img/archive/tabularis-connections-multiselect.png)
 
 ---
 
@@ -68,7 +68,7 @@ Until now, exporting connections wrote database, SSH and Kubernetes credentials 
 
 Import detects the encrypted envelope and prompts for the password before merging. The decryption path is hardened too: the Argon2 parameters read from the envelope are bounded, so a malicious import file can't request unbounded memory or CPU. Plain exports from older versions import unchanged.
 
-![Export Connections modal offering the three export modes, with the encrypted option selected and password fields below](/img/tabularis-export-connections-modes.png)
+![Export Connections modal offering the three export modes, with the encrypted option selected and password fields below](/img/archive/tabularis-export-connections-modes.png)
 
 :::newsletter:::
 
@@ -82,7 +82,7 @@ On MySQL, [@fhriz](https://github.com/fhriz) introspected the full `column_type`
 
 PostgreSQL followed in PR [#471](https://github.com/TabularisDB/tabularis/pull/471) (fixes [#465](https://github.com/TabularisDB/tabularis/issues/465)), where the problem ran deeper: editing an enum cell failed outright with SQLSTATE 42804 — _column is of type X but expression is of type text_ — because the bound value was never cast to the enum type. The binding layer now wraps enum parameters in a `CAST($N AS "schema"."type")` with the qualified type name resolved from `pg_catalog`, mirroring the existing temporal/UUID coercions. And since column introspection now aggregates labels from `pg_enum` into the same `enum('a','b',...)` shape MySQL uses, the dropdown editor kicks in for PostgreSQL automatically — grid and sidebar both.
 
-![Editing a MySQL SET cell inline: the grid shows a dropdown of the allowed values with checkboxes and a NULL option](/img/tabularis-enum-dropdown.png)
+![Editing a MySQL SET cell inline: the grid shows a dropdown of the allowed values with checkboxes and a NULL option](/img/archive/tabularis-enum-dropdown.png)
 
 ---
 

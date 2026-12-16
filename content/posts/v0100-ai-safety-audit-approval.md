@@ -8,7 +8,7 @@ og:
   title: "AI Safety, Audit Log,"
   accent: "v0.10.0."
   claim: "Local audit log of every MCP tool call, read-only mode, and approval gates with pre-flight EXPLAIN. Give your AI agent safe access to your databases."
-  image: "/img/tabularis-mcp-server.png"
+  image: "/img/archive/tabularis-mcp-server.png"
 ---
 
 # AI Safety, Audit Log and Approval Gates: v0.10.0
@@ -23,7 +23,7 @@ v0.10.0 is the release that closes that gap. Three features land together, all v
 
 Two smaller features come along for the ride: exporting an entire AI session as a SQL notebook, and jumping from any audit row into Visual Explain.
 
-<img src="/img/tabularis-mcp-server.png" alt="Tabularis MCP Server Integration panel showing one-click install for Claude Desktop, Claude Code, Cursor, Windsurf and Antigravity" style="width:100%;border-radius:8px;margin:1.5rem 0" />
+<img src="/img/archive/tabularis-mcp-server.png" alt="Tabularis MCP Server Integration panel showing one-click install for Claude Desktop, Claude Code, Cursor, Windsurf and Antigravity" style="width:100%;border-radius:8px;margin:1.5rem 0" />
 
 ---
 
@@ -55,7 +55,7 @@ Results aren't embedded; opening the notebook re-executes the cells, same as eve
 
 If you want to disable the audit log entirely, setting `aiAuditEnabled: false` in `config.json` falls back to the original code path with zero overhead.
 
-<img src="/img/tabularis-ai-audit-log-sessions.png" alt="MCP Activity panel grouped by sessions, with Export as Notebook button" style="width:100%;border-radius:8px;margin:1.5rem 0" />
+<img src="/img/archive/tabularis-ai-audit-log-sessions.png" alt="MCP Activity panel grouped by sessions, with Export as Notebook button" style="width:100%;border-radius:8px;margin:1.5rem 0" />
 
 ---
 
