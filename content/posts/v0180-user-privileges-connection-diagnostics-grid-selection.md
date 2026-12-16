@@ -83,7 +83,7 @@ With no selection, Run and Cmd/Ctrl+Enter execute only the statement under the c
 
 PR [#532](https://github.com/TabularisDB/tabularis/pull/532) labels the button with its actual target: **Run Selection** when text is selected, **Run Statement** when the buffer holds several statements and nothing is selected, plain **Run** otherwise. Behaviour is untouched — this only makes it visible before you commit to it. And when the button would run one statement out of several, the tooltip surfaces `Run All (Cmd/Ctrl+Shift+Enter)`, a shortcut that was already bound and mentioned nowhere. The decision lives in one pure function, `resolveRunTarget`, so the label can't drift from the behaviour it describes.
 
-<video src="/videos/posts/tabularis-run-target-label.mp4" poster="/videos/posts/tabularis-run-target-label.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-run-target-label.mp4" poster="/videos/posts/archive/tabularis-run-target-label.jpg" autoplay loop muted playsinline ></video>
 
 ---
 

@@ -25,7 +25,7 @@ Long migration scripts and seed files are mostly noise around the one statement 
 
 The part that makes folding usable rather than merely available is the preview. Hover a collapsed statement and a syntax-highlighted popup shows what's inside; you can move the pointer into it and scroll it without expanding the fold. Previews are scoped to the main query editor, so the small SQL fields elsewhere in the app don't grow tooltips they don't need.
 
-<video src="/videos/posts/tabularis-sql-folding.mp4" poster="/videos/posts/tabularis-sql-folding.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-sql-folding.mp4" poster="/videos/posts/archive/tabularis-sql-folding.jpg" autoplay loop muted playsinline ></video>
 
 ---
 

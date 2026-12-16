@@ -56,7 +56,7 @@ A request as old as the repo — issue [#23](https://github.com/TabularisDB/tabu
 
 The follow-up PR [#504](https://github.com/TabularisDB/tabularis/pull/504) makes the style configurable in Settings: keyword and function case, indent style and width, tabs vs. spaces, blank lines between queries, dense operators. Settings apply on the next format action, no restart.
 
-<video src="/videos/posts/tabularis-sql-format.mp4" poster="/videos/posts/tabularis-sql-format.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-sql-format.mp4" poster="/videos/posts/archive/tabularis-sql-format.jpg" autoplay loop muted playsinline ></video>
 
 ---
 

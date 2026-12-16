@@ -35,7 +35,7 @@ The result grid is virtualized: only the rows on screen are in the DOM. With an 
 
 PR [#847](https://github.com/TabularisDB/tabularis/pull/847) keeps the first paint as it was, sized to the header and the first visible rows, then measures the header cells and locks those widths. From then on scrolling never reflows the columns; longer values are truncated with an ellipsis and remain available in the tooltip and the cell expander. Widths are measured again only when the column set changes, another query or another table, or when rows first arrive in a result that was empty. Paging and refreshing keep the current widths, and a grid hidden in an inactive tab waits until it is visible before measuring.
 
-<video src="/videos/posts/tabularis-stable-column-widths.mp4" poster="/videos/posts/tabularis-stable-column-widths.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-stable-column-widths.mp4" poster="/videos/posts/archive/tabularis-stable-column-widths.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 Manual column resizing is not part of this release. Locked widths make it a natural next step, since there is now one place where widths are applied.
 
@@ -83,7 +83,7 @@ Two fixes for actions that executed SQL the user had reason to think was only be
 
 - **Result tabs named from a comment** ([@w3lld1](https://github.com/w3lld1), PR [#874](https://github.com/TabularisDB/tabularis/pull/874), closes [#855](https://github.com/TabularisDB/tabularis/issues/855)): when you run several statements, a leading `-- Active customers` or `/* Active customers */` comment becomes that result's tab name. Whitespace is collapsed and the label is capped at 80 characters; statements without a comment keep the numbered name, and renaming a tab by hand still wins.
 
-  <video src="/videos/posts/tabularis-result-tab-names.mp4" poster="/videos/posts/tabularis-result-tab-names.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+  <video src="/videos/posts/archive/tabularis-result-tab-names.mp4" poster="/videos/posts/archive/tabularis-result-tab-names.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 - **Convert Selection to SQL List** ([@Xnadir](https://github.com/Xnadir), PR [#880](https://github.com/TabularisDB/tabularis/pull/880), closes [#870](https://github.com/TabularisDB/tabularis/issues/870)): select values in the editor, for example a column pasted from a spreadsheet, and the context-menu action turns them into `'alice@example.com', 'bob@example.com'`, ready for `IN (...)`. It splits on newlines, tabs and commas, skips blanks and doubles embedded quotes. Purely numeric input stays unquoted, but values with a leading zero or `+` are treated as text, so IDs and phone numbers are not silently turned into numbers. Multi-cursor selections are converted in one undo step.
 

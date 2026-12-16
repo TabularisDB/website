@@ -78,7 +78,7 @@ Making back-to-back statement runs easy exposed two long-standing result bugs, f
 
 And if you _liked_ the old picker: [@GabrielMalava](https://github.com/GabrielMalava) added a **Query Execution** toggle in Settings → General in PR [#487](https://github.com/TabularisDB/tabularis/pull/487) — running the statement under the cursor stays the default, but switching it off brings back the query-selection dialog for multi-statement scripts.
 
-<video src="/videos/posts/tabularis-run-at-cursor.mp4" poster="/videos/posts/tabularis-run-at-cursor.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-run-at-cursor.mp4" poster="/videos/posts/archive/tabularis-run-at-cursor.jpg" autoplay loop muted playsinline ></video>
 
 ---
 
