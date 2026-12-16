@@ -56,7 +56,7 @@ This works on the built-in PostgreSQL driver and on the [PostgreSQL plugin](http
 - **Connections**: saved connections are listed and connect, or switch to the already open one, directly.
 - **Tables**: inspect, generate SQL, count rows or open in a SQL console.
 
-<video src="/videos/posts/tabularis-command-palette-actions.mp4" poster="/videos/posts/tabularis-command-palette-actions.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-command-palette-actions.mp4" poster="/videos/posts/archive/tabularis-command-palette-actions.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 Root commands such as Open settings and Open connection manager stay available while the editor is loading or showing its error boundary, so the palette is a way out of a broken state rather than part of it.
 
@@ -70,7 +70,7 @@ v0.25.0 made themes installable packages. It also exposed how little of the UI h
 
 PR [#809](https://github.com/TabularisDB/tabularis/pull/809) routes everything through the tokens. Status banners take their colors from the theme's accents instead of a fixed `:root`. Rounded corners follow `layout.borderRadius`, so square-corner themes, the built-in High Contrast included, are square everywhere. The grid paints modified, new and deleted rows and primary-key, foreign-key and index icons with the `semantic.*` tokens every theme already defined and nothing used. The ER diagram, the visual query builder, notebook charts, the drag ghost and the editor tab accent read the theme instead of hex literals. Native `select` popups are no longer forced dark, and the startup flash uses the saved theme's background. A codemod replaced 1,305 palette classes in 153 files by meaning, and labels on success, warning and error fills now pick black or white from the fill's lightness. The **System** font setting, which used to override every theme's font, follows the theme and is now labelled **Theme default**.
 
-<video src="/videos/posts/tabularis-theme-tokens.mp4" poster="/videos/posts/tabularis-theme-tokens.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-theme-tokens.mp4" poster="/videos/posts/archive/tabularis-theme-tokens.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 PR [#812](https://github.com/TabularisDB/tabularis/pull/812) adds a **Design & Accessibility** workflow with three blocking checks, and fixes everything they found on the way in:
 
@@ -94,7 +94,7 @@ For theme authors, PR [#807](https://github.com/TabularisDB/tabularis/pull/807) 
 
 The first plugin to use it is [SQL Server](https://github.com/TabularisDB/tabularis-sqlserver-plugin) 1.0.0-beta.3, which emits `SELECT TOP (100)`, schema-qualified bracket-escaped identifiers, unique `:value_N` placeholders, and `WHERE 1 = 0` guards on UPDATE and DELETE previews, and stops rewriting queries that carry their own `TOP` or `OFFSET/FETCH`. The capability defaults to false, so no plugin needs a newer runtime just because this exists.
 
-<video src="/videos/posts/tabularis-generate-sql-sqlserver.mp4" poster="/videos/posts/tabularis-generate-sql-sqlserver.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
+<video src="/videos/posts/archive/tabularis-generate-sql-sqlserver.mp4" poster="/videos/posts/archive/tabularis-generate-sql-sqlserver.jpg" autoplay loop muted playsinline style="width:100%;border-radius:8px;margin:1rem 0"></video>
 
 ---
 

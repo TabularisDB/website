@@ -27,7 +27,7 @@ Until now an SSH tunnel could only authenticate non-interactively — a key on d
 
 The result: when a tunnel needs a passphrase, a security-key PIN, or a password mid-connect, you get a clean modal asking for exactly that, and the secret goes straight to SSH without touching disk. A per-connection **"allow interactive prompts"** toggle in the connection modals keeps the behavior opt-in, and the prompt strings are localized across all eight languages. If you've been stuck unable to use a YubiKey-backed jump host, this is the release that unblocks you.
 
-<video src="/videos/posts/tabularis-ssh-askpass.mp4" poster="/videos/posts/tabularis-ssh-askpass.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-ssh-askpass.mp4" poster="/videos/posts/archive/tabularis-ssh-askpass.jpg" autoplay loop muted playsinline ></video>
 
 ---
 

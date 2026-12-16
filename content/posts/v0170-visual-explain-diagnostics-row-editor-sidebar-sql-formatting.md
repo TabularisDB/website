@@ -46,7 +46,7 @@ The row editor used to open as a fixed overlay: it covered your results, stayed 
 
 The rail on the far left got a matching polish in PR [#511](https://github.com/TabularisDB/tabularis/pull/511): active items are marked by a pill indicator that follows the current view, connection badges grew so the driver logo is actually readable, and **split view now holds up to four connections** instead of two — join a group from the context menu or by dragging a connection onto the group badge, swap panes by dragging the icons, remove one with a right click.
 
-<video src="/videos/posts/tabularis-split-four-panes.mp4" poster="/videos/posts/tabularis-split-four-panes.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-split-four-panes.mp4" poster="/videos/posts/archive/tabularis-split-four-panes.jpg" autoplay loop muted playsinline ></video>
 
 ---
 

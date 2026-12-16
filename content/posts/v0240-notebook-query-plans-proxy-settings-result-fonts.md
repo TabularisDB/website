@@ -70,7 +70,7 @@ Choose **Same as interface**, a bundled font or a custom family. The default rem
 
 PR [#767](https://github.com/TabularisDB/tabularis/pull/767) replaces a tab's type icon with a spinner in the connection's accent colour while a query is executing. It carries an **Executing query** tooltip and an accessible status role, and remains visible when another tab is active. The thin pulsing line beneath the tab stays too.
 
-<video src="/videos/posts/tabularis-running-tab.mp4" poster="/videos/posts/tabularis-running-tab.jpg" autoplay loop muted playsinline ></video>
+<video src="/videos/posts/archive/tabularis-running-tab.mp4" poster="/videos/posts/archive/tabularis-running-tab.jpg" autoplay loop muted playsinline ></video>
 
 Notebook tabs participate: one running cell or Run All keeps the indicator active until all currently executing cells finish. Errors and cancelled execution guards clear it correctly, and loading state is not persisted into a restored session. A small change, but it answers “which query is still running?” without opening each tab.
 
