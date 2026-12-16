@@ -21,6 +21,8 @@ og:
 
 Say the warehouse sends a new copy of yesterday’s orders. A few have shipped, one has been cancelled and two are new. Right-click the table, choose **Import data… → Choose file…**, open the `.xlsx` workbook and pick the sheet. Check the header and column mapping in the preview.
 
+<video src="/videos/posts/tabularis-xlsx-match-key.mp4" poster="/videos/posts/tabularis-xlsx-match-key.jpg" controls autoplay loop muted playsinline aria-label="Choosing the December orders worksheet and updating or inserting orders by order ID"></video>
+
 Choose **Append to existing** and map `order_id` to the table’s key. Under **Existing rows**, the choice depends on what the file means.
 
 | What the file contains | What to choose | What happens |
@@ -33,8 +35,6 @@ Choose **Append to existing** and map `order_id` to the table’s key. Under **E
 The last three choices require a usable key. If the table has more than one, choose **Match rows by**. Map every column of a composite key. The summary reports rows inserted, updated and skipped. The same choices apply to pasted data and text files.
 
 [@saudademjj](https://github.com/saudademjj) added Excel import in [#1760](https://github.com/TabularisDB/tabularis/pull/1760), closing [issue #1712](https://github.com/TabularisDB/tabularis/issues/1712). [@Detoy](https://github.com/Detoy) added matching by key in [#1770](https://github.com/TabularisDB/tabularis/pull/1770), closing [issue #1716](https://github.com/TabularisDB/tabularis/issues/1716). See the [import guide](/wiki/clipboard-import).
-
-<video src="/videos/posts/tabularis-xlsx-match-key.mp4" poster="/videos/posts/tabularis-xlsx-match-key.jpg" controls autoplay loop muted playsinline aria-label="Choosing the December orders worksheet and updating or inserting orders by order ID"></video>
 
 ## Sort by more than one column
 
