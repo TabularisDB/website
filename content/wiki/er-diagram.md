@@ -80,16 +80,16 @@ The ER Diagram reads the schema **at the time you open it**. If you modify table
 
 ## Export
 
-Since v0.18.0 the toolbar has an **Export** button offering two text formats, both generated from the schema data already in memory:
+Use **Export** in the toolbar to save the diagram. For a text representation, choose Mermaid or DBML.
 
-![The ER diagram toolbar with the Export menu open on Export as Mermaid diagram and Export as DBML](/img/tabularis-er-export-menu.png)
+![The ER diagram for orders, customers, shipments and order items, with SVG and PNG in the Export menu.](/img/tabularis-er-diagram-export-formats.png)
 
 | Format | What it is good for |
 |--------|---------------------|
 | **Mermaid** (`erDiagram`) | Renders natively on GitHub, GitLab, Notion and most documentation tools, so the output can be pasted straight into a README. Relationships are entity-level, so the foreign-key column appears only as an edge label. |
 | **DBML** | Keeps relationships at **column level** (`Ref: orders.client_id > clients.id`) and round-trips through dbdiagram.io and `dbml-to-sql`. Composite primary keys are expressed with an `Indexes` block, since inline `[pk]` cannot represent them. |
 
-To save the diagram as an image instead, take a screenshot of the window — `Cmd + Shift + 4` on macOS, `Win + Shift + S` on Windows, or your desktop environment's tool on Linux. **Fullscreen** mode first gives a larger, cleaner capture.
+Choose **Export as SVG** for a scalable image or **Export as PNG** for a bitmap you can paste into a document.
 
 ## Notes
 

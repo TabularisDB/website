@@ -65,6 +65,8 @@ This is what makes a YubiKey-backed jump host usable: when the token needs its P
 
 ## SSH Profiles
 
+To reach an internal host through a bastion, save the bastion profile first. On the internal host’s profile, choose it under **Jump Host (Bastion)**. Select the internal host’s profile on the database connection. Remove references to the bastion before deleting its profile.
+
 SSH connections are stored as reusable profiles in `ssh_connections.json`, separate from database connections. A single SSH profile (e.g., your production bastion) can be reused across multiple database connections.
 
 Manage profiles from **Settings → SSH Connections** or the SSH Connections modal.

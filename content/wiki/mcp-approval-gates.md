@@ -15,7 +15,7 @@ This is the feature that makes "give your AI agent access to your production dat
 
 1. Agent calls `run_query` with `UPDATE orders SET status = 'shipped' WHERE id = 42`.
 2. MCP server classifies it (`write`), and because **Approval mode** = `writes_only`, it doesn't dispatch yet. If the Tabularis app is not running, the call fails right away (see [below](#what-the-agent-experiences)).
-3. MCP server runs `EXPLAIN` against the connection (best-effort) and writes a `pending_approval` file with the query + the plan as JSON.
+3. MCP server checks whether the query is eligible for a plan preview, optionally requests a plan and writes a `pending_approval` file with the query + the plan as JSON.
 4. The Tabularis main app, watching the directory via `notify`, picks up the file and pops up the **AI Approval Modal**:
    - Query in a Monaco editor (read-only by default; toggle "Edit before approving" to modify).
    - Pre-flight execution plan rendered with the same Visual Explain component used for ad-hoc EXPLAINs.
@@ -58,7 +58,7 @@ The choice is on the **Advanced** tab of the connection editor.
 
 ## Pre-flight EXPLAIN
 
-The plan preview is the most useful thing in the modal — it's why approval gates are different from the "yes/no" prompts other tools offer.
+Since v0.37.0, SQL pre-flight accepts a single eligible SELECT or DML statement. It skips batches, DDL, unclassified SQL and requests that already start with EXPLAIN or ANALYZE. You can still review the SQL and approve or deny it when a plan is unavailable.
 
 You see, before a single row is touched:
 
@@ -73,7 +73,7 @@ Pre-flight EXPLAIN is **best-effort**:
 - MySQL/MariaDB → `EXPLAIN FORMAT=JSON` (with appropriate version detection — same code path as the regular [Visual Explain](/wiki/visual-explain)).
 - SQLite → `EXPLAIN QUERY PLAN`.
 
-If `EXPLAIN` fails (DDL, syntax error, missing permission), the modal still shows up — with a "EXPLAIN unavailable" / "EXPLAIN failed: <error>" notice instead of the plan. You can still approve or deny: the failure to explain doesn't mean the query itself is broken.
+If `EXPLAIN` fails (for example, because of a syntax error or missing permission), the modal still shows up — with a "EXPLAIN unavailable" / "EXPLAIN failed: <error>" notice instead of the plan. You can still approve or deny: the failure to explain doesn't mean the query itself is broken.
 
 To turn pre-flight off entirely, untick **Pre-flight EXPLAIN**.
 

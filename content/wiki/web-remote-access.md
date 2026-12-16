@@ -163,7 +163,7 @@ tabularis web --no-open --auth password \
   --connection-mode managed-only
 ```
 
-> Every authenticated user of an instance shares all of its managed connections. There are no per-user grants and no multi-tenant isolation: run a separate instance for each group of users that needs different access.
+> The default `--access-scope instance` shares all managed connections with every authenticated user. For individual grants, use [per-user access](#per-user-access).
 
 - The server refuses to start without `--auth`, together with `--allow-high-risk`, or when a stored credential is shorter than four characters.
 - `--managed-allow-branding` lets users change connection colors and icons, and `--managed-allow-organization` groups and tags. Both are stored in the instance's connections file, so a change applies to every user.
@@ -171,6 +171,14 @@ tabularis web --no-open --auth password \
 - Importing a connections file cannot mark a connection as managed.
 
 Prepare the connections before starting the instance, for example by running it once without the option, or maintain them with the provisioning API.
+
+### Per-user access
+
+Since v0.37.0, use `--access-scope tenant` with `--auth proxy`, `--connection-mode managed-only` and a provisioning token. This mode is incompatible with `--allow-high-risk`, `--managed-allow-branding` and `--managed-allow-organization`.
+
+Configure the trusted proxy to remove client-supplied identity headers and set `X-Tabularis-Tenant` and `X-Tabularis-User` alongside the proxy secret on HTTP requests and WebSocket upgrades. Each user sees only connections granted to that tenant and user.
+
+Use the machine provisioning API at `/api/v1/provisioning/grants` to create or replace a grant with `PUT`, list grants with `GET` and revoke a grant with `DELETE`. A grant identifies a tenant, user and connection. The optional `allowed_databases` list limits database selection. Enforce SQL permissions with database roles. See the [operator guide](https://github.com/TabularisDB/tabularis/blob/v0.37.0/docs/web/WEB_MODE_OPERATIONS.md) for startup options.
 
 ### Provisioning API
 

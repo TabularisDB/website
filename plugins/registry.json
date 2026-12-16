@@ -935,8 +935,19 @@
       "homepage": "https://github.com/TabularisDB/tabularis-oracle-plugin",
       "registry_url": "https://registry.tabularis.dev/plugins/oracle",
       "icon_url": "https://raw.githubusercontent.com/TabularisDB/tabularis-oracle-plugin/main/oracle-icon.png",
-      "latest_version": "0.1.4",
+      "latest_version": "0.2.0",
       "releases": [
+        {
+          "version": "0.2.0",
+          "min_tabularis_version": "0.25.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/oracle/releases/0.2.0?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/oracle/releases/0.2.0?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/oracle/releases/0.2.0?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/oracle/releases/0.2.0?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/oracle/releases/0.2.0?os=win&arch=x64&redirect=1"
+          }
+        },
         {
           "version": "0.1.4",
           "min_tabularis_version": "0.25.0",
@@ -1093,8 +1104,63 @@
       "homepage": "https://github.com/TabularisDB/tabularis-trino-plugin",
       "registry_url": "https://registry.tabularis.dev/plugins/trino",
       "icon_url": "https://raw.githubusercontent.com/trinodb/docs.trino.io/653a46f6bdc64b5f67302dc9ab8a0c432ca25e70/352/_static/trino.svg",
-      "latest_version": "0.1.17",
+      "latest_version": "0.1.22",
       "releases": [
+        {
+          "version": "0.1.22",
+          "min_tabularis_version": null,
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.22?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.22?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.22?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.22?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.22?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.21",
+          "min_tabularis_version": null,
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.21?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.21?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.21?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.21?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.21?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.20",
+          "min_tabularis_version": null,
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.20?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.20?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.20?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.20?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.20?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.19",
+          "min_tabularis_version": null,
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.19?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.19?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.19?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.19?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.19?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.18",
+          "min_tabularis_version": null,
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.18?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.18?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.18?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.18?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/trino/releases/0.1.18?os=win&arch=x64&redirect=1"
+          }
+        },
         {
           "version": "0.1.17",
           "min_tabularis_version": null,
@@ -1407,8 +1473,63 @@
       "homepage": "https://github.com/TabularisDB/tabularis-cockroachdb-plugin",
       "registry_url": "https://registry.tabularis.dev/plugins/cockroachdb",
       "icon_url": "https://raw.githubusercontent.com/TabularisDB/tabularis-cockroachdb-plugin/main/cockroachdb-icon.svg",
-      "latest_version": "1.2.2",
+      "latest_version": "2.0.1",
       "releases": [
+        {
+          "version": "2.0.1",
+          "min_tabularis_version": "0.29.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.1?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.1?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.1?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.1?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.1?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "2.0.0",
+          "min_tabularis_version": "0.29.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.0?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.0?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.0?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.0?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/2.0.0?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "1.2.5",
+          "min_tabularis_version": "0.29.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.5?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.5?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.5?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.5?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.5?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "1.2.4",
+          "min_tabularis_version": "0.29.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.4?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.4?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.4?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.4?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.4?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "1.2.3",
+          "min_tabularis_version": "0.29.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.3?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.3?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.3?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.3?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/cockroachdb/releases/1.2.3?os=win&arch=x64&redirect=1"
+          }
+        },
         {
           "version": "1.2.2",
           "min_tabularis_version": "0.29.0",
@@ -2288,6 +2409,135 @@
           "min_tabularis_version": "0.32.1-4",
           "assets": {
             "universal": "https://github.com/TabularisDB/tabularis-gemini-plugin/releases/download/v1.0.2/gemini-1.0.2-universal.zip"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amazon-athena",
+      "kind": "driver",
+      "name": "Amazon Athena",
+      "description": "Browse Amazon Athena metadata and run SQL against Athena workgroups",
+      "author": "pippolino <https://github.com/TabularisDB/tabularis-athena-plugin>",
+      "homepage": "https://github.com/TabularisDB/tabularis-athena-plugin",
+      "registry_url": "https://registry.tabularis.dev/plugins/amazon-athena",
+      "icon_url": "https://icon.icepanel.io/AWS/svg/Analytics/Athena.svg",
+      "latest_version": "0.1.2",
+      "releases": [
+        {
+          "version": "0.1.2",
+          "min_tabularis_version": "0.36.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.2?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.2?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.2?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.2?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.2?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "min_tabularis_version": "0.36.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.1?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.1?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.1?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.1?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.1?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "min_tabularis_version": "0.36.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.0?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.0?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.0?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.0?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/amazon-athena/releases/0.1.0?os=win&arch=x64&redirect=1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "amazon-redshift",
+      "kind": "driver",
+      "name": "Amazon Redshift",
+      "description": "Amazon Redshift Direct SQL and AWS Data API connections",
+      "author": "pippolino <https://github.com/TabularisDB/tabularis-redshift-plugin>",
+      "homepage": "https://github.com/TabularisDB/tabularis-redshift-plugin",
+      "registry_url": "https://registry.tabularis.dev/plugins/amazon-redshift",
+      "icon_url": "https://awsfundamentals.com/assets/aws-icons/Arch_Amazon-Redshift_64.svg#svgView(viewBox(10,10,60,60))",
+      "latest_version": "0.1.2",
+      "releases": [
+        {
+          "version": "0.1.2",
+          "min_tabularis_version": "0.36.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.2?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.2?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.2?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.2?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.2?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.1",
+          "min_tabularis_version": "0.36.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.1?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.1?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.1?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.1?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.1?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "min_tabularis_version": "0.36.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.0?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.0?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.0?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.0?os=linux&arch=x64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/amazon-redshift/releases/0.1.0?os=win&arch=x64&redirect=1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "supabase",
+      "kind": "cloud",
+      "name": "Supabase",
+      "description": "Supabase workspace: sign in, import projects through the Session pooler, and browse PostgreSQL, service health, branches, Edge Functions, Storage buckets and advisors.",
+      "author": "debba <https://github.com/TabularisDB/supabase-plugin>",
+      "homepage": "https://github.com/TabularisDB/supabase-plugin",
+      "registry_url": "https://registry.tabularis.dev/plugins/supabase",
+      "icon_url": "https://raw.githubusercontent.com/TabularisDB/supabase-plugin/v0.1.1/assets/icon.svg",
+      "latest_version": "0.1.1",
+      "releases": [
+        {
+          "version": "0.1.1",
+          "min_tabularis_version": "0.33.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.1?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.1?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.1?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.1?os=linux&arch=x64&redirect=1",
+            "win-arm64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.1?os=win&arch=arm64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.1?os=win&arch=x64&redirect=1"
+          }
+        },
+        {
+          "version": "0.1.0",
+          "min_tabularis_version": "0.33.0",
+          "assets": {
+            "darwin-arm64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.0?os=darwin&arch=arm64&redirect=1",
+            "darwin-x64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.0?os=darwin&arch=x64&redirect=1",
+            "linux-arm64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.0?os=linux&arch=arm64&redirect=1",
+            "linux-x64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.0?os=linux&arch=x64&redirect=1",
+            "win-arm64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.0?os=win&arch=arm64&redirect=1",
+            "win-x64": "https://registry.tabularis.dev/api/plugins/supabase/releases/0.1.0?os=win&arch=x64&redirect=1"
           }
         }
       ]

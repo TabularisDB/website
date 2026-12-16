@@ -1,11 +1,11 @@
 ---
 title: "Data Import (Clipboard and Files)"
 order: 6.6
-excerpt: "Import CSV, TSV, JSON, or Markdown table data from the clipboard or from a file into any database table, with automatic type inference and a schema editor."
+excerpt: "Import a worksheet, text file or clipboard selection. Map columns and insert, update or skip rows by key."
 category: "Database Objects"
 ---
 
-**Import data** lets you take structured data — a copied spreadsheet range, a CSV paste, a JSON array, a Markdown table, or since v0.29.0 a CSV, TSV, JSON or Markdown file — and insert it into a database table without writing a single SQL statement.
+**Import data** accepts copied spreadsheet ranges, CSV, TSV, JSON arrays and Markdown tables. Since v0.37.0 it can also import a sheet directly from an Excel workbook (`.xlsx`).
 
 Right-click a table in the sidebar and choose **Import data...**, or press `Cmd/Ctrl + Shift + V`. The import modal opens and immediately reads your clipboard; switch the source to a file with **Choose file...**.
 
@@ -16,9 +16,11 @@ Right-click a table in the sidebar and choose **Import data...**, or press `Cmd/
 The modal has two sources:
 
 - **Clipboard** — read when the modal opens. The format is detected from the content.
-- **Choose file...** (since v0.29.0) — opens a native file picker for one CSV, TSV, JSON or Markdown file. The file extension decides the format. Files over 20 MiB are refused before they are read. Cancelling the picker keeps the previous preview, and a read that finishes after you switched source or closed the modal is discarded.
+- **Choose file...** (since v0.29.0) — opens a native file picker for one CSV, TSV, JSON, Markdown or Excel file. The file extension decides the format. Files over 20 MiB are refused before they are read. Cancelling the picker keeps the previous preview, and a read that finishes after you switched source or closed the modal is discarded.
 
-Both sources go through the same pipeline: type inference, schema editor, preview, then create a new table or append to an existing one. The CSV parser keeps quoted newlines, CRLF line endings and escaped quotes.
+For Excel, choose the worksheet under **Sheet**. Tabularis starts on the first visible worksheet. Check the preview for formula errors such as `#N/A`. A warning lists the affected cells, which import as NULL.
+
+Review the inferred types and column mapping, then create a table or write to an existing one. The CSV parser keeps quoted newlines, CRLF line endings and escaped quotes.
 
 ## Supported Formats
 
@@ -70,6 +72,21 @@ Use **AI Suggest** to let the configured AI provider propose a descriptive table
 Select a target table from the dropdown. The **Column Schema** panel switches to a mapping view: each source column can be mapped to an existing column in the target table, set to create a new column via `ALTER TABLE ADD COLUMN`, or skipped entirely.
 
 Tabularis auto-maps source columns to target columns by name. Unmatched columns default to **Skip**.
+
+### Match rows by key
+
+If the target table has a usable primary or unique key, **Existing rows** lets you choose how to handle duplicates. In **Match rows by**, choose the key and map all its columns, including every part of a composite key.
+
+| Mode | Key already exists | New key |
+| --- | --- | --- |
+| Insert every row (default) | Duplicate key error | Insert |
+| Update | Update | Skip |
+| Upsert | Update | Insert |
+| Skip existing | Skip | Insert |
+
+For a file of corrections, choose **Update** to avoid creating rows for mistyped IDs. Use **Upsert** if the file also includes new records. Check the inserted, updated and skipped counts when the import finishes.
+
+![The December orders sheet has six rows. The target is orders, with order_id as the key and upsert selected.](/img/tabularis-xlsx-match-key.png)
 
 ## The Schema Editor
 

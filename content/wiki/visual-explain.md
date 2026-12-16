@@ -249,6 +249,8 @@ Click the **Re-run** button in the footer to execute the EXPLAIN again with the 
 
 ## Plan Snapshots and Comparison
 
+Search snapshots by name to find a baseline. Since v0.37.0, Tabularis converts older MySQL and MariaDB snapshots on load so repeated operators count their loops once when compared with fresh plans.
+
 Since v0.32.0, save the current plan as a snapshot and select a compatible snapshot as a baseline. The comparison shows available metric changes and operator differences. Pin or delete snapshots in the snapshots dialog. Comparisons require the same engine, and the viewer flags estimated versus analyzed plans.
 
 ![Visual EXPLAIN with a saved SQLite plan selected as a baseline](/img/tabularis-explain-comparison.png)

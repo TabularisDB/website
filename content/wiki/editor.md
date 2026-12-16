@@ -21,6 +21,10 @@ Unlike basic editors that simply suggest a static list of SQL keywords and table
 
 ### Clause Awareness
 
+After a `JOIN`, type `ON` followed by a space. When the tables have a known foreign key, autocomplete can suggest the join condition with your aliases, for example `c.id = o.customer_id` for `orders o JOIN customers c`.
+
+![Autocomplete suggests c.id = o.customer_id after joining orders and customers with aliases.](/img/tabularis-join-completion.png)
+
 Since v0.17.0 the completion engine also understands *where* the cursor is. A context analyzer classifies the cursor into one of 29 clause contexts and filters suggestions accordingly:
 
 <video src="/videos/posts/tabularis-clause-autocomplete.mp4" poster="/videos/posts/tabularis-clause-autocomplete.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>

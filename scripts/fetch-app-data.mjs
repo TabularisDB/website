@@ -114,9 +114,20 @@ async function listTabulariumPlugins() {
 
 async function fetchTabulariumPlugins() {
     const listed = await listTabulariumPlugins();
-    const details = await Promise.all(
-        listed.map(async ({id, kind}) => toLegacyPlugin(await fetchPlainJson(`${TABULARIUM}/api/plugins/${id}`), kind)),
-    );
+    // Limit concurrent requests. One transient gateway error used to drop the entire catalog.
+    const details = [];
+    const batchSize = 5;
+    for (let i = 0; i < listed.length; i += batchSize) {
+        const batch = listed.slice(i, i + batchSize);
+        const plugins = await Promise.all(
+            batch.map(async ({id, kind}) => {
+                const url = `${TABULARIUM}/api/plugins/${id}`;
+                const detail = await fetchPlainJson(url).catch(() => fetchPlainJson(url));
+                return toLegacyPlugin(detail, kind);
+            }),
+        );
+        details.push(...plugins);
+    }
     return details.filter((p) => p.latest_version && p.releases.length > 0);
 }
 
@@ -216,10 +227,16 @@ function firstSentence(text) {
 }
 
 function toBounty(request, previous) {
-    const b = request.bounty ?? {};
-    const h = hashOf(request.slug);
-    const boardStatus = b.boardStatus ?? previous?.boardStatus ?? 'open';
+    // Keep release copy for a fulfilled request instead of reverting to its original brief.
     const shipped = request.status === 'fulfilled';
+    const published =
+        shipped &&
+        previous?.pluginId === request.fulfilledPlugin?.id &&
+        previous?.tags?.includes('shipped') &&
+        !request.bounty?.tags?.includes('shipped');
+    const b = published ? previous : request.bounty ?? {};
+    const h = hashOf(request.slug);
+    const boardStatus = request.bounty?.boardStatus ?? previous?.boardStatus ?? 'open';
     const claimers = request.claimers.map(({username, displayName, avatarUrl, repoUrl}) => ({
         username,
         displayName,
@@ -236,7 +253,7 @@ function toBounty(request, previous) {
         status: shipped ? 'shipped' : claimers.length > 0 ? 'in-progress' : boardStatus,
         boardStatus,
         tagline: b.tagline ?? previous?.tagline ?? firstSentence(request.description),
-        description: request.description,
+        description: published ? previous.description : request.description,
         stage: b.stage ?? previous?.stage ?? (shipped ? 'Shipped' : 'Open brief'),
         nextStep:
             b.nextStep ??

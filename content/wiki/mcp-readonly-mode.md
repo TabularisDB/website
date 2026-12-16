@@ -28,6 +28,8 @@ Read-only mode lets `select` through and **rejects everything else** — includi
 
 Since v0.15.0, `EXPLAIN` classification is **option-aware**: a plain `EXPLAIN` stays `select` because it only plans, but `EXPLAIN ANALYZE …` (and `EXPLAIN (ANALYZE, …) …`) actually *executes* the wrapped statement, so it is classified as if that statement had been submitted directly — `EXPLAIN ANALYZE DELETE …` is a `write` and gets blocked or gated like a bare `DELETE`. Matching is word-boundary aware (`FROM analyze_runs` doesn't trip it) and unbalanced option lists fail closed as `unknown`.
 
+Since v0.37.0 PostgreSQL’s `ANALYSE` spelling follows the same rules as `ANALYZE`. Unrecognized EXPLAIN options are classified as `unknown`.
+
 Since v0.28.0 a leading `SELECT` is no longer proof of a read. These are classified as `write`, including inside CTEs and `EXPLAIN ANALYZE`:
 
 - `SELECT … INTO` (creates a table on PostgreSQL) and `INTO OUTFILE` / `INTO DUMPFILE` (writes a file on the MySQL server).
@@ -51,6 +53,8 @@ Since v0.28.0 the classifier is no longer the only check. Every query on a read-
 The transaction is always rolled back, so a write the classifier missed is refused by the database itself. If the reset fails or the call is dropped, the connection is closed instead of being returned to the pool, so the read-only setting cannot leak into your own editor session. Plugin drivers keep the previous behavior, where the classifier is the only safeguard, unless they declare `read_only_queries` (since v0.33.0): the host then runs these queries through the plugin's protected `execute_read_only_query` path. See [Plugin Protocol](/wiki/plugin-protocol#read-only-mode-and-query-classification-optional-since-v0330).
 
 Some PostgreSQL functions act outside the transaction (`lo_export` writes a server file even inside `BEGIN READ ONLY`; backend-signal and `dblink_*` functions affect other sessions), so for those the classifier remains the check that blocks them.
+
+For MySQL-compatible servers that reject read-only transactions, such as some versions of Doris and StarRocks, **Skip read-only transactions for MCP reads** disables the transaction wrapper for ordinary MCP reads on that connection. Use a dedicated read-only database account. This option has no effect on a read-only connection or in MCP read-only mode.
 
 ### When a call is rejected
 

@@ -100,9 +100,17 @@ SQL cells can reference another cell's result using `{{cell_N}}` syntax, where `
 
 This enables building multi-step analytical workflows where each cell builds on the results of previous ones.
 
+### Result aliases
+
+Give a SQL cell a **Result alias** such as `orders_due`. Choose **Copy reference** and use it in another cell, for example `SELECT COUNT(*) FROM {{orders_due}}`. Moving the source cell preserves the reference. A positional reference such as `{{cell_2}}` still refers to the second cell.
+
+Use up to 63 ASCII letters, digits and underscores, beginning with a letter or underscore. Aliases must be unique regardless of case. Names such as `cell_2` are reserved. Update references before renaming or removing an alias.
+
+![The first SQL cell supplies orders_due. The second uses that alias to count eight Metro, three Parcel and one Swift shipment.](/img/tabularis-notebook-result-alias.png)
+
 ### Dependency-Aware Runs
 
-Since v0.35.0 **Run Cell**, **Run All** and **Run affected cells** share one execution plan. Before anything reaches the database, Tabularis builds the graph of `{{cell_N}}` references, ignoring comments, string literals and typed text parameters, and reports self-references, cycles, missing, empty or non-SQL targets and disabled prerequisites. Each prerequisite then runs once, in dependency order, and a cached result is reused only when its SQL, connection, schema, dialect, page limit and prerequisites are unchanged.
+Since v0.35.0 **Run Cell**, **Run All** and **Run affected cells** share one execution plan. Before anything reaches the database, Tabularis builds the graph of positional and named references, ignoring comments, string literals and typed text parameters, and reports self-references, cycles, missing, empty or non-SQL targets and disabled prerequisites. Each prerequisite then runs once, in dependency order, and a cached result is reused only when its SQL, connection, schema, dialect, page limit and prerequisites are unchanged.
 
 **Run affected cells** in a SQL cell's header refreshes that cell, every cell that depends on it and any missing prerequisite, and leaves unrelated cells untouched. The run summary lists preflight issues, blocked and skipped cells and the inputs that changed. Parallel start across different databases is explained under [Parallel cells](#parallel-cells).
 
@@ -151,7 +159,7 @@ Edits to typed rows are drafts. **Apply** commits all of them in one undoable ch
 
 ### Naming Cells
 
-Click the cell name in the header to rename it. Cell names appear in the outline panel; cross-cell variable references always use the cell position (`{{cell_N}}`), not the name. Unnamed cells show as "Untitled" with a preview of their content.
+Click the cell name in the header to rename it. The display name appears in the outline. For SQL references, use a [result alias](#result-aliases) or the cell position (`{{cell_N}}`). Unnamed cells show as "Untitled" with a preview of their content.
 
 ### Reordering
 
@@ -207,6 +215,8 @@ Every cell header has an **Include in Report** / **Exclude from Report** toggle.
 <video src="/videos/posts/tabularis-notebook-report-view.mp4" poster="/videos/posts/tabularis-notebook-report-view.jpg" controls autoplay loop muted playsinline></video>
 
 ## Outline
+
+Select **Needs attention** to show only failed or blocked cells. Clear the filter to return to the full outline.
 
 The **Outline** side panel shows the notebook structure at a glance — every cell listed with its name (or a content preview for unnamed cells). Click any entry to scroll directly to that cell. The outline updates in real time as you add, rename, or reorder cells.
 
@@ -266,7 +276,7 @@ Export a notebook as a `.tabularis-notebook` file to share with colleagues. Impo
 
 ### HTML Export
 
-Click **Export as HTML** to generate a standalone HTML document containing all cells, their results, and rendered Markdown. This is useful for sharing findings with non-technical stakeholders or archiving completed analyses.
+Click **Export as HTML** to generate a standalone HTML document containing all cells, their results, inline charts and rendered Markdown. This is useful for sharing findings with non-technical stakeholders or archiving completed analyses.
 
 ### Markdown Export
 

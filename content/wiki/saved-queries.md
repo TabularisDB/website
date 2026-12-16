@@ -24,7 +24,7 @@ Open the Explorer's **Favorites** tab. The saved-query list is separated from th
 
 ![Favorites tab in the Explorer sidebar](/img/tabularis-favorites-sidebar.png)
 
-Each entry displays the query name, a highlighted preview of its SQL, the database it was saved against (when set) and when it was last updated. Use the **Search favorites...** box at the top to filter the list by name or SQL text. Since v0.29.0, when the SQL matches, the entry shows the line containing the first match, shortened to about 80 characters, with the matched text highlighted; the term is matched literally and case-insensitively. Search covers every folder and shows where each result is filed. Click once to select an entry; **double-click** it, or press `Enter` on the selected entry, to execute it immediately in a new editor tab.
+Each entry displays the query name, a highlighted preview of its SQL, the database it was saved against (when set) and when it was last updated. Use the **Search favorites...** box at the top to filter the list by name or SQL text. Enable **Names only** to exclude SQL text from the search. Since v0.29.0, when the SQL matches, the entry shows the line containing the first match, shortened to about 80 characters, with the matched text highlighted; the term is matched literally and case-insensitively. Search covers every folder and shows where each result is filed. Click once to select an entry; **double-click** it, or press `Enter` on the selected entry, to execute it immediately in a new editor tab.
 
 ## Folders
 

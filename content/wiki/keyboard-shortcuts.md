@@ -133,6 +133,8 @@ On macOS, since v0.35.0, the menu bar also lists Tabularis actions (**Check for 
 
 ### Searching Shortcuts
 
+In **Settings → Shortcuts**, select **Customized only** to show bindings you have changed. The text search still applies.
+
 Since v0.33.0 the tab has a search field (*Search actions or shortcuts*) that filters the list by action name or by key combination, including your overrides. Matching ignores case and spacing around `+`, accepts a space as a separator (`ctrl enter`), and treats symbol and word forms of modifiers as the same key (`⌘`/`Cmd`, `⌥`/`Alt`, `⇧`/`Shift`, `⌃`/`Ctrl`), as well as `Esc`/`Escape`, `Enter`/`Return` and `Del`/`Delete`. On Windows and Linux a `Cmd+P` query finds `Ctrl+P`; on macOS Cmd and Ctrl stay distinct. Categories without matches are hidden, and editing and resetting work on the filtered rows. The query is not saved.
 
 ---

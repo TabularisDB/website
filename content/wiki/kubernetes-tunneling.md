@@ -5,7 +5,7 @@ excerpt: "Connect to databases running inside Kubernetes clusters through manage
 category: "Security & Networking"
 ---
 
-Starting with v0.13.0, Tabularis supports **Kubernetes port-forward tunnels** as a first-class transport option, alongside [SSH tunnels](/wiki/ssh-tunneling). You can connect to any database running inside a Kubernetes cluster by configuring a kubectl context, namespace, resource (service or pod), and container port — without keeping a manual `kubectl port-forward` alive in a terminal.
+Starting with v0.13.0, Tabularis supports **Kubernetes port-forward tunnels** as a first-class transport option, alongside [SSH tunnels](/wiki/ssh-tunneling). You can connect to any database running inside a Kubernetes cluster by configuring a kubectl context, namespace, resource, and container port — without keeping a manual `kubectl port-forward` alive in a terminal.
 
 ![The Kubernetes tab in the connection modal with cascading dropdowns for context, namespace, resource, and port](/img/tabularis-kubernetes-tunnel.png)
 
@@ -37,7 +37,7 @@ Since v0.28.0 a cached tunnel is checked before it is reused. If its `kubectl po
 3. Pick the configuration with cascading dropdowns, each discovered live via kubectl. The context, namespace, saved-connection, and resource-name selectors are **searchable** — type to filter long lists instead of scrolling.
    - **Context** — from your kubeconfig.
    - **Namespace** — listed from the selected context.
-   - **Resource type** and **resource name** — services and pods in the selected namespace.
+   - **Resource type** and **resource name** — choose a Service, Pod, Deployment, ReplicaSet or StatefulSet in the selected namespace.
    - **Container port** — the port the database listens on inside the cluster. The default is **driver-aware**: it follows the selected driver's manifest `default_port` (MySQL → `3306`, Postgres → `5432`, ClickHouse → `8123`, plugin drivers → their declared port) and can be derived from a service's actually-exposed port rather than always defaulting to MySQL's `3306`.
 4. Set the database credentials on the General tab as usual — host/port are replaced by the tunnel automatically.
 5. **Test Connection** and save.

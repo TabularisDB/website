@@ -33,6 +33,8 @@ Each slot passes its component a `context` object (and a `pluginId` prop). The f
 | `row-editor-sidebar.header.actions` | Row Editor sidebar header | `connectionId`, `tableName`, `schema`, `database`, `driver`, `rowData`, `rowIndex`, `isInsertion` | "Copy as JSON", audit links |
 | `data-grid.toolbar.actions` | Table toolbar | `connectionId`, `tableName`, `schema`, `driver` | Export buttons, analysis tools |
 | `data-grid.context-menu.items` | Right-click menu on grid rows | `connectionId`, `tableName`, `schema`, `columnName`, `rowIndex`, `rowData` | Row-level custom actions |
+| `explorer.table.context-menu.items` | Explorer table menu | `connectionId`, `driver`, `schema`, `database`, `objectName`, `objectType`, `onClose()` | Table actions |
+| `explorer.view.context-menu.items` | Explorer view menu | `connectionId`, `driver`, `schema`, `database`, `objectName`, `objectType`, `onClose()` | View actions |
 | `sidebar.footer.actions` | Sidebar footer | *(empty)* | Status indicators, quick actions |
 | `settings.plugin.actions` | Per-plugin actions in Settings | `targetPluginId` | Diagnostics, re-auth buttons |
 | `settings.plugin.before_settings` | Above the plugin settings form | `targetPluginId` | OAuth panels, status banners |
@@ -43,6 +45,8 @@ Each slot passes its component a `context` object (and a `pluginId` prop). The f
 Since v0.29.0 the row editor slots resolve `driver` from the row's own connection rather than the globally active one, so in [split view](/wiki/split-view) a plugin filtered to one driver no longer appears on another driver's rows; if that connection is missing, `driver` is `null`. The toolbar slot receives the table's own schema (an explicit `null` stays schema-less).
 
 The `SlotContextMap` types in `@tabularis/plugin-api` describe some slots with more fields than the host currently passes; rely on the fields listed above. In slots with an empty context, read the active connection with `usePluginConnection()`.
+
+For an inline label or badge beside a table, use `explorer.table.decoration`. The provider returns data such as secondary text, a badge or a tooltip. The host renders it in the Explorer.
 
 ### Custom connection fields
 

@@ -333,7 +333,7 @@ Full reference: [AWS SSM Tunneling](/wiki/aws-ssm-tunneling).
 
 ## Server sessions
 
-Open **Sessions** in the Explorer on a MySQL/MariaDB connection or a driver that declares `server_sessions`. Search by user, host, database or query, filter to active sessions and open **Full SQL** to inspect a statement. Use refresh or select a refresh interval. **Current** marks the connection Tabularis is using.
+Open **Sessions** in the Explorer on a MySQL/MariaDB connection or a driver that declares `server_sessions`. Search by user, host, database or query, filter to active sessions, set **Min duration** in whole seconds and open **Full SQL** to inspect a statement. Use refresh or select a refresh interval. **Current** marks the connection Tabularis is using.
 
 **Cancel query** stops a statement. **Terminate** closes the client session. Both ask for confirmation, require permission on the database server, and are disabled on read-only connections.
 

@@ -96,6 +96,10 @@ Since v0.25.0, hovering a column header shows the column's database comment next
 
 Click the sort icon in a column header (revealed on hover) to sort by that column (ascending). Click again to sort descending. A third click removes the sort. Since v0.29.0, **Settings → Appearance → Data Grid → Default sort direction** (**Ascending** or **Descending**, `defaultSortDirection` in `config.json`) sets the direction of the first click; the second click switches to the opposite direction and the third clears the sort. Since v0.22.0 a plain click on the header itself selects the column instead of sorting; see [Column-level copy](#column-level-copy). Sorting is applied server-side — a new query is issued with an `ORDER BY` clause so the sort is consistent across all pages.
 
+To sort by multiple columns, click the first sort icon and **Shift-click** each additional sort icon in priority order. Shift-click again to change that column’s direction or remove it. A number beside each arrow shows its priority. Clicking a sort icon without Shift returns to a single sort.
+
+![The orders table sorted by region first and total second. Each header shows its priority.](/img/tabularis-grid-multi-sort.png)
+
 > **LIMIT / OFFSET preservation** — if your query includes a `LIMIT` or `OFFSET` clause, sorting from a column header will preserve it. Only the `ORDER BY` portion is replaced.
 
 ### Filtering
@@ -117,6 +121,10 @@ Since v0.28.0 the panel is part of the layout rather than an overlay: it sits ab
 Since v0.30.0, on PostgreSQL connections and on plugins with the PostgreSQL SQL dialect, the **contains**, **starts with** and **ends with** operators show a **Match case** checkbox. Ticked, the default, the filter uses `LIKE`; unticked, it uses `ILIKE` for a case-insensitive match. Other dialects keep `LIKE`.
 
 ![A PostgreSQL products table filtered with name contains laptop and Match case unticked: the WHERE preview uses ILIKE and two rows match](/img/tabularis-filter-match-case.png)
+
+#### Filter and sort history
+
+The history controls beside the table toolbar’s **WHERE** and **ORDER BY** fields let you search and reuse the last 30 distinct entries in each field. **Clear history** clears the selected list. History is stored locally for the connection, database, schema and table.
 
 #### Saved filter presets
 
@@ -224,6 +232,10 @@ Double-click a cell to enter edit mode. Type the new value and press `Enter` to 
 
 **Boolean columns** render as **checkboxes** since v0.33.0, in the grid (normal and transposed layouts) and in the row-editor sidebar. They are recognized for `BOOL` / `BOOLEAN`, MySQL/MariaDB `TINYINT(1)` and `BIT(1)`, and SQL Server `BIT`, including on plugin drivers whose column metadata identifies a Boolean. A nullable checkbox cycles `NULL` → true → false → `NULL`. Toggles are pending changes like any other edit, and toggling back to the original value removes the change. A bare `tinyint`, wider bit fields, PostgreSQL bit strings and Boolean arrays keep their usual editor.
 
+### Generating test rows
+
+Right-click a table in the Explorer and choose **Generate test rows…**. Select the row count, review the generator and NULL percentage for each column, and check the preview. Use an optional seed to repeat a set of generated values. **Insert** writes the generated rows to the table.
+
 ### Adding a Row
 
 Click the **+** button (**New Row**) in the results toolbar. A new empty row appears at the end. Fill in the values for each cell and commit when ready. **Duplicate Row** in the row context menu stages a copy of an existing row as a new insertion.
@@ -261,6 +273,14 @@ Each change is staged as a pending edit, to be reviewed, submitted or rolled bac
 Select one or more rows by clicking the row header checkbox, then click the **−** button (**Delete Row**) in the results toolbar, pick **Delete Row** from the row context menu, or press `Delete` / `Backspace` with the rows selected (works whenever no cell is being edited and the grid isn't read-only). The rows are only **marked for deletion** as pending changes; nothing is deleted until you submit.
 
 <video src="/videos/wiki/18-delete-row-shortcut.mp4" poster="/videos/wiki/18-delete-row-shortcut.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
+
+#### Check related rows before deleting
+
+On **Submit**, the grid checks foreign keys for staged deletes. Review the counts for each table and action. A cascade can remove related rows, while **Set to NULL** retains them and clears the reference. Resolve blocking references first. Cancel to keep reviewing your pending changes.
+
+The counts can change before submission and exclude triggers. A timeout, a depth limit or inaccessible metadata can leave the check incomplete. **Delete without checking** proceeds without a complete preview.
+
+![Deleting three orders would delete nine order items and set the order reference to NULL on three shipments.](/img/tabularis-delete-impact.png)
 
 ### Committing Changes
 
@@ -379,6 +399,8 @@ Since v0.18.0 you can also select whole columns DBeaver-style: `Cmd/Ctrl + click
 `Shift + click` a second cell to select the rectangle between it and the currently focused cell, or since v0.22.0 grow it from the keyboard with `Shift + Arrow` (one step) and `Cmd/Ctrl + Shift + Arrow` (to the grid edge). The range is highlighted, and the context menu offers **Copy Range (R×C)** to copy exactly those cells. A plain click moves the anchor and clears the range.
 
 ### Selection Summary
+
+The **NULL** count shows how many selected cells contain a database NULL. Empty strings and insertion placeholders do not increase it.
 
 Since v0.35.0, selecting two or more cells shows a **Selection summary** with their **Count, Sum, Average, Minimum and Maximum**, and it updates as the selection changes. NULL, empty and non-numeric values are handled without errors, large integers and decimals keep their precision, and hidden columns are left out. Click a figure to copy it to the clipboard on its own.
 

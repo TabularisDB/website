@@ -194,12 +194,12 @@
             "kind": "driver",
             "name": "Amazon Redshift",
             "target": "Warehouse compatibility",
-            "status": "scoped",
+            "status": "shipped",
             "boardStatus": "scoped",
-            "tagline": "Validate Redshift as a first-class analytical warehouse workflow.",
-            "description": "Redshift speaks a PostgreSQL-derived dialect, but full support still needs warehouse-specific validation for metadata, pagination, auth, explain output, and query behavior.",
-            "stage": "Compat lab",
-            "nextStep": "Build a Redshift test matrix around connection auth, schema discovery, query execution, exports, and docs.",
+            "tagline": "Connect to Amazon Redshift over direct SQL or the Data API.",
+            "description": "Browse schemas, page through result sets and cancel running queries on Amazon Redshift.",
+            "stage": "Shipped",
+            "nextStep": "Install Amazon Redshift from the plugin registry.",
             "difficulty": "Medium",
             "accent": "#ef4444",
             "radar": {
@@ -208,38 +208,40 @@
                 "scale": 0.92
             },
             "tags": [
+                "shipped",
                 "warehouse",
-                "aws",
-                "postgres-compatible",
-                "features"
+                "aws"
             ],
             "capabilities": [
                 {
                     "label": "connect",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "schema",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "query",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
-                    "label": "exports",
-                    "state": "stretch"
-                },
-                {
-                    "label": "docs",
-                    "state": "stretch"
+                    "label": "cancellation",
+                    "state": "ready"
                 }
             ],
-            "signal": "Good candidate for a compatibility bounty because it can reuse parts of the PostgreSQL path only after real warehouse testing.",
-            "sponsorUrl": "/sponsors",
+            "signal": "The Python driver supports both Redshift connection methods.",
+            "sponsorUrl": "/plugins",
             "upvotes": 1,
-            "claimers": [],
-            "pluginId": null
+            "claimers": [
+                {
+                    "username": "pippolino",
+                    "displayName": "pippolino",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/237308?v=4",
+                    "repoUrl": null
+                }
+            ],
+            "pluginId": "amazon-redshift"
         },
         {
             "id": "firebird",
@@ -1584,6 +1586,112 @@
             "upvotes": 0,
             "claimers": [],
             "pluginId": "cassandra"
+        },
+        {
+            "id": "amazon-athena",
+            "requestId": "01M9J54W18M5DAEAJT1GZE35RH",
+            "kind": "driver",
+            "name": "Amazon Athena",
+            "target": "Driver plugin",
+            "status": "shipped",
+            "boardStatus": "open",
+            "tagline": "Query Amazon Athena using an AWS profile.",
+            "description": "Browse catalogs and workgroups, run or cancel queries and export full results to CSV.",
+            "stage": "Shipped",
+            "nextStep": "Install Amazon Athena from the plugin registry.",
+            "difficulty": "Medium",
+            "accent": "#a855f7",
+            "radar": {
+                "x": 55,
+                "y": 85,
+                "scale": 1
+            },
+            "tags": [
+                "shipped",
+                "aws",
+                "sql"
+            ],
+            "capabilities": [
+                {
+                    "label": "connect",
+                    "state": "ready"
+                },
+                {
+                    "label": "catalog",
+                    "state": "ready"
+                },
+                {
+                    "label": "query",
+                    "state": "ready"
+                },
+                {
+                    "label": "export",
+                    "state": "ready"
+                }
+            ],
+            "signal": "The driver can discover workgroups for a named AWS profile.",
+            "sponsorUrl": "/plugins",
+            "upvotes": 0,
+            "claimers": [
+                {
+                    "username": "pippolino",
+                    "displayName": "pippolino",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/237308?v=4",
+                    "repoUrl": null
+                }
+            ],
+            "pluginId": "amazon-athena"
+        },
+        {
+            "id": "supabase",
+            "requestId": "01M9K1NJRKCN0KFTDFNV5NS74E",
+            "kind": "cloud",
+            "name": "Supabase",
+            "target": "Plugin",
+            "status": "shipped",
+            "boardStatus": "open",
+            "tagline": "Import Supabase projects as PostgreSQL connections.",
+            "description": "Select an organization and project, import its connection and browse the project’s services in the Explorer.",
+            "stage": "Shipped",
+            "nextStep": "Install Supabase from the plugin registry.",
+            "difficulty": "Medium",
+            "accent": "#a855f7",
+            "radar": {
+                "x": 17,
+                "y": 72,
+                "scale": 1
+            },
+            "tags": [
+                "shipped",
+                "cloud",
+                "postgresql"
+            ],
+            "capabilities": [
+                {
+                    "label": "connect",
+                    "state": "ready"
+                },
+                {
+                    "label": "import",
+                    "state": "ready"
+                },
+                {
+                    "label": "services",
+                    "state": "ready"
+                }
+            ],
+            "signal": "The Supabase workspace works alongside the PostgreSQL driver.",
+            "sponsorUrl": "/plugins",
+            "upvotes": 0,
+            "claimers": [
+                {
+                    "username": "debba",
+                    "displayName": "debba",
+                    "avatarUrl": "https://avatars.githubusercontent.com/u/3198901?v=4",
+                    "repoUrl": null
+                }
+            ],
+            "pluginId": "supabase"
         }
     ]
 }
