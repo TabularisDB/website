@@ -11,7 +11,14 @@ import {usePathname} from 'next/navigation';
 import {useCallback, useEffect, useRef, useState} from 'react';
 import styles from './EngagementPrompt.module.scss';
 
-const EXCLUDED_PATHS = ['/survey', '/thanks-survey', '/thanks-newsletter', '/sponsors/confirm', '/download'];
+const EXCLUDED_PATHS = [
+    '/survey',
+    '/thanks-survey',
+    '/thanks-newsletter',
+    '/sponsors/confirm',
+    '/download',
+    '/xmas-2026',
+];
 
 function isExcluded(pathname: string | null): boolean {
     if (!pathname) return false;
