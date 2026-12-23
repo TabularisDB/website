@@ -9,13 +9,13 @@ import {buildBreadcrumbJsonLd} from '@/lib/seo';
 import {SOCIAL_URLS} from '@/lib/social';
 import {Hammer, MapIcon, Milestone, Rocket, UsersIcon} from 'lucide-react';
 import type {Metadata} from 'next';
-import Link from 'next/link';
 import type {ComponentType} from 'react';
 import styles from './RoadmapPage.module.scss';
 
 const path = '/roadmap';
 const title = 'Roadmap | Tabularis';
-const description = 'Tabularis roadmap. Active initiatives, open tasks, planned work.';
+const description =
+    'Explore active Tabularis projects, planned features and shipped work. Follow each initiative on GitHub.';
 
 export const metadata: Metadata = {
     title,
@@ -34,9 +34,9 @@ export const metadata: Metadata = {
 const STATUS_ORDER: InitiativeStatus[] = ['in-progress', 'planned', 'done'];
 
 const CATEGORY_LABEL: Record<InitiativeStatus, string> = {
-    'in-progress': 'Being built right now',
-    planned: "What's next",
-    done: 'Already shipped',
+    'in-progress': 'In progress',
+    planned: 'Planned',
+    done: 'Shipped',
 };
 
 const STATUS_ICON: Record<InitiativeStatus, ComponentType<{className?: string}>> = {
@@ -69,15 +69,20 @@ export default function RoadmapPage() {
                     <MapIcon />
                     Roadmap
                 </span>
-                <h1 className="title">What we're building next.</h1>
+                <h1 className="title">What we're building in Tabularis</h1>
                 <p className="description">
-                    Active initiatives and the work queued behind them. Each card links to a GitHub epic, its open
-                    tasks, and how to claim one. Looking for something smaller?{' '}
-                    <Link href="/contribute#issues" className={styles.headerLink}>
-                        Browse open issues
-                    </Link>
-                    .
+                    Explore each project or follow the work on GitHub. Plans can change as contributors test ideas and
+                    share feedback.
                 </p>
+                {groups.length > 1 && (
+                    <nav className={styles.navigation} aria-label="Roadmap sections">
+                        {groups.map(({status, items}) => (
+                            <a key={status} href={`#${status}`}>
+                                {CATEGORY_LABEL[status]} <span>{items.length}</span>
+                            </a>
+                        ))}
+                    </nav>
+                )}
             </header>
 
             <div className={styles.categoriesWrapper}>
@@ -85,7 +90,7 @@ export default function RoadmapPage() {
                     const StatusIcon = STATUS_ICON[group.status];
 
                     return (
-                        <section key={group.status} className={styles.category}>
+                        <section key={group.status} id={group.status} className={styles.category}>
                             <h2 className="category-title">
                                 <StatusIcon aria-hidden="true" />
                                 {CATEGORY_LABEL[group.status]}
@@ -102,16 +107,16 @@ export default function RoadmapPage() {
             </div>
 
             <CalloutBlock
-                title="Not yet on the board"
+                title="Help shape the roadmap"
                 actions={
                     <>
                         <Button href="/contribute#issues">
                             <UsersIcon />
                             Find an issue
                         </Button>
-                        <Button href={SOCIAL_URLS.github} variant="secondary">
+                        <Button href={`${SOCIAL_URLS.github}/discussions`} variant="secondary">
                             <GitHubIcon />
-                            Star on GitHub
+                            Discuss an idea
                         </Button>
                         <Button href={SOCIAL_URLS.discord} variant="secondary">
                             <DiscordIcon />
@@ -120,11 +125,8 @@ export default function RoadmapPage() {
                     </>
                 }
             >
-                Other drivers and major features land here as they move from idea to scoped work. Propose one in a{' '}
-                <a href={`${SOCIAL_URLS.github}/discussions`} target="_blank" rel="noopener noreferrer">
-                    GitHub Discussion
-                </a>
-                .
+                Pick an open issue and leave a comment before you start. If you have a new idea, tell us what you're
+                trying to do and where you get stuck.
             </CalloutBlock>
         </div>
     );

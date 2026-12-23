@@ -4,7 +4,7 @@ slug: 'plugin-registry'
 category: 'Ecosystem'
 status: 'done'
 order: 3
-lede: "Shipped as Tabularium, a purpose-built plugin registry live at registry.tabularis.dev since Tabularis v0.16.0. Developers sign in via OAuth (GitHub, GitLab, Gitea/Forgejo, Codeberg included), claim a plugin slug, link their repo, and new releases are picked up automatically via webhooks. The registry stays a catalog and trust layer, with binaries kept in the author's Releases, and signature and SHA-256 verification on install. Built by Dominik Spitzli (@NewtTheWolf) on issue #196."
+lede: 'Publish a plugin from its repository, sync releases and track downloads through Tabularium, the registry behind the in-app catalogue.'
 contributors:
     - username: debba
       role: Maintainer
@@ -27,23 +27,17 @@ links:
 
 ## What shipped
 
-The registry used to be a single static [`plugins/registry.json`](https://github.com/TabularisDB/website/blob/main/plugins/registry.json) in the website repo — every new plugin or version meant a maintainer PR. Since Tabularis **v0.16.0**, plugin discovery runs through the hosted **[Tabularium](https://registry.tabularis.dev)** registry instead; the static file survives only as a legacy source merged into the catalogue automatically.
+Starting with Tabularis v0.16.0, plugin authors can publish updates through [Tabularium](https://registry.tabularis.dev). Dominik Spitzli (@NewtTheWolf) led the registry work tracked in [issue #196](https://github.com/TabularisDB/tabularis/issues/196). The registry also supports themes and other plugin types.
 
-Instead of adapting an existing marketplace (Open VSX and a Gitea package-registry fork were the candidates), a purpose-built registry was written: **[TabularisDB/tabularium](https://github.com/TabularisDB/tabularium)** — self-hostable, with the official instance at `registry.tabularis.dev`.
+## How publishing works
 
-Delivered, matching the original goals:
+1. Sign in with GitHub, GitLab, Gitea or Forgejo and link the repository you own.
+2. Claim a plugin identifier and publish a release with a valid manifest. The registry checks the manifest and picks up new releases through webhooks.
+3. Users install updates from the Tabularis catalogue. Release files stay in the author's repository. Tabularis checks the registry signature and the downloaded file's checksum.
+4. Authors can follow download counts by plugin, version and platform.
 
-- **OAuth-based ownership.** Authors sign in with GitHub, GitLab, or any Gitea/Forgejo instance (Codeberg included) and claim a plugin slug. Ownership is verified against the linked repository.
-- **Linked-repo publishing.** New releases on the linked repo are picked up automatically via webhooks — no website PR, no maintainer in the loop. The `.tabularium` manifest is resolved from the release assets.
-- **Hybrid storage.** The registry is a catalog + trust layer, not a CDN — binaries keep living in the author's Releases. On install, Tabularis verifies the registry's JWS signature and the download's SHA-256.
-- **Download analytics.** Per-plugin, per-version, per-platform counts.
-- **Manifest validation at publish time.** Schema-validated; invalid manifests are rejected (HTTP 422). CI can pre-validate via `POST /api/manifest/validate`.
-- **Client install unchanged.** The registry changed how plugins are discovered and resolved; the install path stayed put.
+## Resources
 
-Themes and other kinds slot into the same pipeline via `kind:` in the manifest — the kind system is admin-configurable per instance.
-
-## Docs
-
-- Publish a plugin: [docs.tabularium.wiki/publishing](https://docs.tabularium.wiki/publishing/)
-- Manifest reference: [docs.tabularium.wiki/manifest](https://docs.tabularium.wiki/manifest/)
-- Self-host your own instance: [docs.tabularium.wiki/deploy](https://docs.tabularium.wiki/deploy/) (point Tabularis at it via `tabulariumRegistryUrl`)
+- [Publish a plugin](https://docs.tabularium.wiki/publishing/)
+- [Read the manifest reference](https://docs.tabularium.wiki/manifest/)
+- [Host a registry with Docker](https://docs.tabularium.wiki/deploy/docker/)

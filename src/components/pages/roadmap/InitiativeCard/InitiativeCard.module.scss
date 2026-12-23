@@ -1,5 +1,6 @@
 .card {
     --label-size: 0.8rem;
+    --description-lines: none;
 }
 
 .inProgress {
@@ -16,4 +17,21 @@
 
 .label {
     margin-bottom: var(--space-1);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: auto;
+}
+
+.trackingLink {
+    position: relative;
+
+    &:focus-visible {
+        outline: 2px solid var(--color-accent-teal);
+        outline-offset: 3px;
+    }
 }

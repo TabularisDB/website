@@ -21,7 +21,7 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
 
     const {title, lede} = initiative.meta;
     const path = `/roadmap/${initiative.meta.slug}`;
-    const pageTitle = `${title} — Roadmap | Tabularis`;
+    const pageTitle = `${title} | Roadmap | Tabularis`;
     const pageDesc = lede || 'Tabularis roadmap initiative details.';
 
     return {
@@ -33,7 +33,7 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
             url: path,
             title: pageTitle,
             description: pageDesc,
-            images: ogImages(path, `${title} — Tabularis Roadmap`),
+            images: ogImages(path, `${title} | Tabularis Roadmap`),
         },
         twitter: {card: 'summary_large_image'},
     };
