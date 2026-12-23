@@ -46,7 +46,7 @@ Click **Test Connection** to verify the connection before saving. Tabularis make
 
 ### SSH tunnel
 
-If your database is in a private network, enable the **SSH** tab before saving. Create an SSH profile (host, port, user, and either a password or a key file) and associate it with the connection. See [Connection Management](/wiki/connections) for details.
+If your database is in a private network, choose **SSH** under **General → Connect via** before saving. Create an SSH profile (host, port, user, and either a password or a key file) and associate it with the connection. See [Connection Management](/wiki/connections) for details.
 
 ### Or open a data file
 

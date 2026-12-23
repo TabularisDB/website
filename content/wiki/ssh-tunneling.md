@@ -7,9 +7,9 @@ category: "Security & Networking"
 
 Tabularis includes a full SSH tunneling implementation written in Rust. It supports both password and key-based authentication, multi-hop proxy chains, and automatic dynamic port assignment. No external tools are required — everything runs inside the application process.
 
-For databases running inside Kubernetes clusters, see [Kubernetes Tunneling](/wiki/kubernetes-tunneling) — the same managed-tunnel pattern over `kubectl port-forward`. SSH and Kubernetes tunnels are mutually exclusive on a connection.
+For databases running inside Kubernetes clusters, see [Kubernetes Tunneling](/wiki/kubernetes-tunneling) — the same managed-tunnel pattern over `kubectl port-forward`. A Kubernetes connection can use an SSH profile to run kubectl remotely or reach the cluster API through a proxy.
 
-![SSH tunneling configuration with reusable profile settings](/img/tabularis-ssh-tunneling.png)
+![Configure SSH Inline showing the bastion host, user, key path and Test SSH button under General.](/img/tabularis-connect-via-ssh.png)
 
 ## How It Works
 
@@ -22,7 +22,7 @@ When a database connection has SSH enabled, Tabularis:
 
 You never need to choose a local port — Tabularis handles it automatically.
 
-SSH is one of three tunnel methods. [Kubernetes Tunneling](/wiki/kubernetes-tunneling) runs a managed `kubectl port-forward`, and since v0.25.0 [AWS SSM Tunneling](/wiki/aws-ssm-tunneling) opens a Session Manager port-forwarding session through the AWS CLI. A connection uses at most one of them.
+SSH is one of three tunnel methods. [Kubernetes Tunneling](/wiki/kubernetes-tunneling) runs a managed `kubectl port-forward`, and since v0.25.0 [AWS SSM Tunneling](/wiki/aws-ssm-tunneling) opens a Session Manager port-forwarding session through the AWS CLI. Choose the main route under **General → Connect via**. The Kubernetes route can also use an SSH host.
 
 ## Two Backends
 
@@ -73,6 +73,8 @@ Manage profiles from **Settings → SSH Connections** or the SSH Connections mod
 
 ### Profile Fields
 
+SSH key paths can include environment variables such as `$HOME/.ssh/id_rsa` or `%USERPROFILE%\keys\id_ed25519`. Tabularis expands them at connection time.
+
 | Field | Description |
 | :--- | :--- |
 | **Name** | Display label |
@@ -91,30 +93,34 @@ Click **Test Connection** before saving. Tabularis performs a real SSH handshake
 ## Linking SSH to a Database Connection
 
 1. Open the connection editor (new or existing connection).
-2. Check **Use SSH Tunnel**.
+2. Select **SSH** under **General → Connect via**.
 3. Choose **Use Existing SSH Connection** and select an SSH profile from the dropdown, or **Configure SSH Inline** to enter the SSH settings for this connection only.
 4. Save the connection.
 
 When you connect, the tunnel is established first, then the database driver connects through it. If the tunnel fails, the exact SSH error is surfaced — no generic "connection refused" messages.
 
+### Docker on the SSH host
+
+Under **General → Connect via → SSH**, expand **Docker container**. A container name or a Compose service identifies the target. For a database listening on port `3306` in the container, set the database port to `3306` even when the SSH host has no published MySQL port. See the [Docker over SSH example](/wiki/connections#docker-over-ssh) for network selection and testing.
+
 ### Per-Connection SSH User
 
-Since v0.34.0, when **Use Existing SSH Connection** is selected, the SSH tab has an **SSH User Override (optional)** field. A value there replaces the saved profile's user for this connection only, so several connections can share one bastion profile and log in as different users. The placeholder shows the profile's user; leaving the field blank, or entering only spaces, uses it. The value is trimmed, and **Test SSH** tests the effective user.
+Since v0.34.0, when **Use Existing SSH Connection** is selected, the SSH section has an **SSH User Override (optional)** field. A value there replaces the saved profile's user for this connection only, so several connections can share one bastion profile and log in as different users. The placeholder shows the profile's user; leaving the field blank, or entering only spaces, uses it. The value is trimmed, and **Test SSH** tests the effective user.
 
 ### Test SSH from the connection modal
 
-The **SSH** tab of the connection modal has its own **Test SSH** button — available for both inline SSH settings and a saved connection — which verifies the host, the credentials and the tunnel *without touching the database*. It is the fastest way to tell an SSH problem apart from a database problem.
+Use **Test SSH** with either inline settings or a saved profile to check that you can log in to the SSH host. For a database in Docker, use **Detect containers** to check that the SSH account can list containers, then **Test Connection** to check the route and database credentials.
 
 - The success state invalidates the moment you edit any SSH field, so a green result never describes stale settings.
 - A **Stop** button abandons a test that hangs.
-- Host, user and port are validated client-side on both Test and Save; a problem marks the SSH tab with a red dot and navigates to it.
+- Tabularis validates the host, user and port when you test or save the connection.
 - For a saved connection whose inline SSH secrets live in the keychain under the database connection's id, the test resolves them automatically — unless you have edited the password field, in which case it tests exactly what you typed.
 
 A full connection test (the **Test Connection** button) reports its steps as it runs — SSH tunnel, Kubernetes port-forward, database connect — and opens a diagnostics modal on failure with a classified error and a timestamped step log. With a tunnel active, a "connection refused" is attributed to the tunnel rather than to the database host. See [Testing before saving](/wiki/connections#testing-before-saving).
 
 ## Remote Unix Sockets
 
-Since v0.33.0 a connection with SSH can target a Unix socket on the SSH server instead of a host and port: switch the endpoint from **Host / Port** to **Socket Path** in the connection form while **Use SSH Tunnel** is on, and enter the socket's absolute path on the SSH server. The local port is then forwarded to that socket (OpenSSH stream-local forwarding with System SSH, the equivalent channel with Russh), including through a proxied bastion. Because the forward ends at a local port, this works for any driver that connects by host and port (drivers that declare the `connection_uri` capability do not get the option). Database TLS is turned off for a socket, and the SSH tunnel encrypts the path. This form also works on Windows, which has no local Unix sockets. Kubernetes and AWS SSM tunnels stay TCP-only. See [Connection Management → Unix Sockets](/wiki/connections#unix-sockets).
+To target a Unix socket on the SSH server, select **Connect via → SSH**, switch the endpoint from **Host / Port** to **Socket Path** and enter the socket's absolute path on the SSH server. The local port is then forwarded to that socket (OpenSSH stream-local forwarding with System SSH, the equivalent channel with Russh), including through a proxied bastion. Because the forward ends at a local port, this works for any driver that connects by host and port (drivers that declare the `connection_uri` capability do not get the option). Database TLS is turned off for a socket, and the SSH tunnel encrypts the path. This form also works on Windows, which has no local Unix sockets. Kubernetes and AWS SSM tunnels stay TCP-only. See [Connection Management → Unix Sockets](/wiki/connections#unix-sockets).
 
 ## SOCKS5 Proxy for Multi-Host Drivers
 

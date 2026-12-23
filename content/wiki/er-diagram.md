@@ -71,6 +71,8 @@ The ER Diagram reads the schema **at the time you open it**. If you modify table
 
 ## Supported Relationships
 
+Select a relationship line to highlight the columns at both ends. A composite foreign key highlights all its columns together. Escape clears the selection. The highlight is omitted from exported images.
+
 | Database | FK Support |
 |----------|-----------|
 | PostgreSQL | Full — FK constraints of the schema are read from `pg_constraint`. A foreign key that points to a table in a different schema is not drawn, because only tables of the current schema are on the canvas. |

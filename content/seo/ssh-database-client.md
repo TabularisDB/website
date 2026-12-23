@@ -5,7 +5,7 @@ metaTitle: 'SSH Database Client for Remote Environments | Tabularis'
 order: 5
 excerpt: 'A desktop SQL workflow with built-in SSH tunneling for working against remote PostgreSQL, MySQL/MariaDB, and other private environments.'
 description: 'Use Tabularis as an SSH database client for remote development, staging, and production environments with local credential handling and a modern SQL workflow.'
-image: '/img/tabularis-ssh-tunneling.png'
+image: '/img/tabularis-connect-via-ssh.png'
 audience: 'Ops & developers'
 useCase: 'Remote database access'
 format: 'Guide'
@@ -19,7 +19,7 @@ The value is not just the tunnel. It is that the tunnel sits inside the same wor
 
 ## Why consider it
 
-![Tabularis SSH tunneling configuration](/img/tabularis-ssh-tunneling.png)
+![Tabularis SSH tunneling configuration](/img/tabularis-connect-via-ssh.png)
 
 For many teams, the real challenge is not querying a database. It is reaching the right one safely.
 
@@ -45,6 +45,10 @@ Built-in tunneling keeps the connection workflow inside the same place where you
 ### Connection profiles plus SSH
 
 You can manage the database connection and the SSH layer together instead of stitching them manually each time.
+
+### Docker over SSH
+
+If the remote database runs in Docker, you can [target a container or Compose service](/wiki/connections#docker-over-ssh) without publishing its database port. Choose **SSH** in the connection form, select the running container and specify the port it listens on inside Docker. When a deployment replaces the container, Tabularis looks up its new address.
 
 ### Local credential handling
 

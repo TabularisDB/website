@@ -49,6 +49,8 @@ Tabularis runs as a native desktop app built on Tauri, not a local web server an
 
 ![Tabularis connection manager](/img/tabularis-connection-manager.png)
 
+Moving existing connections? Export `servers.json` in pgAdmin 4 and [import the server definitions in Tabularis](/wiki/connections#pgadmin-4). Review the SSL and SSH settings, then supply the passwords when you connect.
+
 ### 2. A real developer editor
 
 The SQL editor is Monaco-based, with multi-cursor, command palette, and keybindings developers already know. Execution, result tabs, and schema browsing coexist without reloading the page.

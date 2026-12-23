@@ -192,6 +192,12 @@ Since v0.33.0, when a linked folder is inside a Git repository, the branch icon 
 - Tabularis performs no reset, clean, push or other remote operation.
 - Git 2.36 or later and a checked-out branch with at least one commit are required. Binary or non-UTF-8 scripts and files or diffs above 2 MiB are refused, and the list is capped at 1,000 scripts.
 
+## Navigate a script
+
+Press `Ctrl/Cmd+Shift+O` to open **Statements**. Filter the list by text and choose an entry to move the caret to the statement without running it. The outline uses the active SQL dialect.
+
+For lines you revisit, use **Toggle Bookmark** in the editor. Jump to the next or previous bookmark in the same tab with the [editor shortcuts](/wiki/keyboard-shortcuts#editor).
+
 ## Statement Folding
 
 Since v0.21.0 every multiline statement in the main query editor gets its own fold range in the Monaco gutter, computed with the same dialect-aware splitter that powers run-at-cursor, so dollar-quoted bodies and custom-`DELIMITER` blocks fold as one unit. Fold controls stay visible instead of appearing only on hover. Hovering a collapsed statement shows a syntax-highlighted preview of its content; you can move into the preview and scroll it without expanding the fold.
@@ -241,6 +247,8 @@ Since v0.33.0, **Settings → Appearance → SQL Editor** has three more options
 <video src="/videos/posts/tabularis-sql-format.mp4" poster="/videos/posts/tabularis-sql-format.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
 **Format SQL** (since v0.17.0) is available as a keyboard shortcut (`Shift+Alt+F`, `Shift+Option+F` on macOS), a toolbar button, and a right-click context-menu entry. Select text first to format only the selection; with no selection the whole buffer is formatted and the cursor position preserved. The dialect follows the active connection (PostgreSQL, MySQL, SQLite, T-SQL, PL/SQL), and formatting pushes to the undo stack, so `Cmd/Ctrl+Z` reverses it.
+
+In v0.38.0, choose **Tabularis Default**, **Compact** or **Verbose** under **Style Preset** and check **Preview** as you change individual options. **Export JSON** and **Import JSON** share the style between installations. Optional **Post-format Actions** can add missing semicolons, qualify identifiers or expand `SELECT *` when the required schema information is available. All three are off by default.
 
 The style is configurable in **Settings → Appearance → SQL Editor → SQL Formatter**:
 
@@ -406,11 +414,31 @@ Only a modelled subset is accepted. Several statements, joins, `FROM`, `USING`, 
 
 ### Result Status Bar
 
+The status bar shows the range of rows loaded on the current page and the total when available.
+
 Since v0.29.0 the status bar of a result shows the column count after the row count, for example `120 rows retrieved · 8 columns`, in the single result bar, the result tabs and the stacked view. On PostgreSQL, MySQL and SQLite, hovering the duration shows a breakdown: **Execution** (until the first row arrives), **Fetch** (reading the remaining rows) and **Total**. Plugin drivers and statements without a result set show only the total.
+
+### Pin a result
+
+Choose **Pin result** in a query tab before rerunning the query. Use **Live result** and **Pinned result** to compare the two grids. **Replace pin** updates the snapshot and **Unpin** releases it.
+
+Each tab keeps one read-only copy of its loaded rows in memory. A pin excludes masked values and shows a warning for truncated results. Results estimated above 32 MB cannot be pinned. Closing the tab or connection clears the pin.
+
+![The live query selects shipped orders. The pinned grid still shows the seven packed orders from the first run.](/img/tabularis-pinned-result.png)
+
+### Result maps
+
+Run a query with two numeric coordinate columns and choose **Map**. Select **Latitude** and **Longitude** if Tabularis cannot infer them from the column names. The map uses bundled land outlines and works offline.
+
+Use the arrow keys to move between locations and Enter to inspect their rows. Choose **Show row** to return to the grid. Check the plotted count for missing or out-of-range values and any limit on the loaded rows. Masked coordinates are excluded.
+
+**Export GeoJSON** writes one Point for each plotted row in result order, including points outside the current zoom. Select the properties to include. Masked columns are unavailable.
+
+![The result map plots all 25 rows returned by a shipment query using latitude and longitude.](/img/tabularis-result-map.png)
 
 ### Result Charts
 
-Since v0.30.0 the result status bar has a **Grid | Chart** switch, in query tabs, in the result tabs of the multi-result panel and in the detached results window. **Chart** draws the result as a **Bar** or **Line** chart, with one column on the **X axis** and one or more numeric columns on the **Y axis**. Since v0.35.0 it also offers **Area**, **Scatter** and **Pie** (see [More chart types](#more-chart-types)).
+The result status bar offers **Grid**, **Chart** and **Map**, in query tabs, in the result tabs of the multi-result panel and in the detached results window. **Chart** draws the result as a **Bar** or **Line** chart, with one column on the **X axis** and one or more numeric columns on the **Y axis**. Since v0.35.0 it also offers **Area**, **Scatter** and **Pie** (see [More chart types](#more-chart-types)).
 
 <video src="/videos/posts/tabularis-result-chart.mp4" poster="/videos/posts/tabularis-result-chart.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
@@ -422,6 +450,10 @@ Since v0.30.0 the result status bar has a **Grid | Chart** switch, in query tabs
 Since v0.31.0 a single numeric column with multiple rows plots against **Row number** by default. Duplicate column names are distinguished (for example `id (2)`), and series refer to column positions. A single scalar asks for more rows or another column. Chart code is loaded when needed; a load failure offers **Try again** or **Show grid**.
 
 ### More chart types
+
+Choose **Histogram** and a numeric column to count rows in each interval. Adjust **Bins** to change the number of intervals. The chart reports skipped values. For bar charts, turn on **Show values** to label bars when there is enough room.
+
+![A histogram groups 25 order totals into seven intervals.](/img/tabularis-result-histogram.png)
 
 Since v0.35.0 the type picker also has:
 
@@ -544,6 +576,18 @@ Since v0.13.0, history writes are **atomic** (written to a temp file, then renam
 
 ### Transaction Management
 By default, queries are executed in auto-commit mode. However, you can manually wrap your statements in `BEGIN; ... COMMIT;` blocks. If an error occurs midway through a block, Tabularis halts execution and outputs the precise line and database engine error.
+
+#### Manual commit
+
+With MySQL or another driver that declares `manual_commit`, select **Manual commit** on the SQL console toolbar. Set **Transaction mode** in the connection’s **Advanced** tab to change the default for new consoles.
+
+1. Submit or discard pending grid edits before switching. The result grid becomes read-only in this mode.
+2. Run an `UPDATE` against a transactional table, then verify the affected rows with a `SELECT` in the same tab. The **TX** badge shows the open transaction.
+3. Choose **Commit** or **Rollback** before changing modes. The database’s own implicit commit rules still apply, including those for MySQL DDL.
+
+Closing a tab or disconnecting with pending changes asks for a decision by default. Tabularis rolls back idle manual transactions after 30 minutes.
+
+![The MySQL console shows a TX badge and the updated status of order 1042 before commit.](/img/tabularis-manual-commit.png)
 
 #### A tab keeps its transaction between runs (PostgreSQL)
 

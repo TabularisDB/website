@@ -41,12 +41,12 @@ export async function generateMetadata({params}: PageProps): Promise<Metadata> {
         openGraph: {
             type: 'article',
             url: path,
-            title,
+            title: meta.og?.shareTitle ?? title,
             description,
             siteName: 'Tabularis Blog',
             publishedTime: meta.date,
             tags: meta.tags,
-            images: ogImages(path, meta.title),
+            images: ogImages(path, meta.og?.shareTitle ?? meta.title),
         },
         twitter: {card: 'summary_large_image'},
     };

@@ -75,7 +75,8 @@ For enterprise databases with strict compliance requirements, you cannot send sc
 1. Install [Ollama](https://ollama.com/) on your machine.
 2. Pull a coding model: `ollama pull codellama` or `ollama pull llama3`.
 3. In Tabularis Settings, set the provider to **Ollama**. The default port is `11434`; change it via `aiOllamaPort` if needed.
-**Result**: Powerful AI assistance with a guarantee that zero bytes of data ever leave your network.
+
+For a model that supports reasoning, enable **Thinking** in the Ollama provider settings. It is off by default. Models without thinking support can reject requests when it is on.
 
 ### External Providers
 
@@ -84,6 +85,10 @@ Since v0.33.0 an AI provider can also ship as a declarative package (plugin kind
 In **Settings → AI**, the **Available providers** list shows the packages you can add. **Install and use** installs one, selects it and opens its settings. A failed install leaves the saved provider unchanged. Installed packages can be removed there or in the Plugin Center, which also handles updates, and they stay usable when the registry is offline. If the active provider is removed, AI is disabled until you select another provider. The first external package is [Google Gemini](https://github.com/TabularisDB/tabularis-gemini-plugin), which takes a Gemini API key or `GEMINI_API_KEY`.
 
 Existing provider settings, keys, saved models, custom endpoints and the Ollama port are carried over unchanged.
+
+For [Vercel AI Gateway](https://github.com/TabularisDB/tabularis-vercel-ai-gateway-plugin), use **Install and use**, enter a gateway key or set `AI_GATEWAY_API_KEY`, then choose a default model.
+
+Since v0.38.0 a database driver can also supply an assistant. Choose its provider in **Settings → AI** and select a saved connection with AI credentials. Disabling or removing the driver removes the provider. If it was active, choose a new provider to resume using AI.
 
 ### Provider Proxy Overrides
 

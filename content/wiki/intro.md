@@ -66,7 +66,7 @@ Download the right package from [GitHub Releases](https://github.com/TabularisDB
 
 ### 2. Create a connection
 
-Click `+` in the sidebar (or `Cmd/Ctrl + Shift + N`). Fill in host, port, database, and credentials. If the database is in a private network, enable the SSH tunnel in the SSH tab. Click **Test Connection** to verify before saving. Check **Save passwords in Keychain** to keep the password in the OS keychain; without it, the password is saved in plain text in `connections.json`.
+Click `+` in the sidebar (or `Cmd/Ctrl + Shift + N`). Fill in host, port, database, and credentials. If the database is in a private network, choose **General → Connect via → SSH**. Click **Test Connection** to verify before saving. Check **Save passwords in Keychain** to keep the password in the OS keychain; without it, the password is saved in plain text in `connections.json`.
 
 ### 3. Start working
 
