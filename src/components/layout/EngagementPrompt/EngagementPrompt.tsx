@@ -4,6 +4,7 @@ import {Button} from '@/components/ui/Button/Button';
 import {GitHubIcon} from '@/components/ui/Icons/SocialIcons';
 import {SURVEY_STORAGE_KEY} from '@/components/ui/SurveyForm/SurveyForm';
 import {trackEvent} from '@/lib/analytics';
+import {COOKIE_CONSENT_KEY} from '@/lib/cookieConsent';
 import {SURVEY_CONFIGURED} from '@/lib/siteConfig';
 import {SOCIAL_URLS} from '@/lib/social';
 import {DownloadIcon, MessagesSquareIcon} from 'lucide-react';
@@ -25,7 +26,6 @@ function isExcluded(pathname: string | null): boolean {
     return EXCLUDED_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
 }
 
-const COOKIE_KEY = 'tabularis-cookie-consent';
 const PROMO_STORAGE_KEY = 'tabularis-promo-cta-v1';
 const PROMO_COOLDOWN_MS = 21 * 24 * 60 * 60 * 1000;
 const MIN_DWELL_MS = 8000;
@@ -70,7 +70,7 @@ export function EngagementPrompt() {
 
         const reveal = () => {
             if (shownRef.current) return;
-            if (!localStorage.getItem(COOKIE_KEY)) return;
+            if (!localStorage.getItem(COOKIE_CONSENT_KEY)) return;
             if (Date.now() - mountedAt < MIN_DWELL_MS) return;
 
             shownRef.current = true;

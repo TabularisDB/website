@@ -42,6 +42,18 @@
       <path d="M8 0v25M0 11h17" stroke="#b36132" stroke-width="2"/>
       <circle cx="8" cy="12" r="29" fill="url(#glow)" opacity=".55"/>
     </g>
+    <linearGradient id="pine" x1="0" x2="1" y2=".3">
+      <stop stop-color="#168e84"/><stop offset=".55" stop-color="#075459"/><stop offset="1" stop-color="#072945"/>
+    </linearGradient>
+    <g id="ornament">
+      <path d="M-3-7v-5h6v5" fill="#ffda83"/>
+      <circle r="10"/><circle cx="-3.5" cy="-4" r="2.7" fill="#fff" opacity=".8"/>
+      <path d="M-7 6q12 4 16-9Q10 10-2 10Z" fill="#390c35" opacity=".3"/>
+    </g>
+    <path id="lights" d="M455 136q20 13 54 1M426 184q67 23 102-8M412 241q81 34 137-3M391 302q92 42 178-6M368 365q105 45 223-10M336 412q128 45 284-2" fill="none" stroke-linecap="round" stroke-dasharray="1 15"/>
+    <filter id="shine" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
   </defs>
   <path fill="url(#sky)" d="M0 0h960v540H0z"/>
   <g filter="url(#blur)">
@@ -69,7 +81,7 @@
   </g>
   <path fill="url(#ice)" d="M0 367q180-29 410 27c205 35 340-97 550-58v204H0Z"/>
   <path fill="#2f589a" d="M-10 340Q408 370 669 480L0 540Z"/>
-  <g transform="translate(680 346)">
+  <g id="cabin" transform="translate(733 337)">
     <path d="M-65-58v-35h19v42" fill="#702f48"/>
     <path d="M-59-100q24-9-6-20t-27-24" fill="none" stroke="#dafdff" stroke-width="8" stroke-linecap="round" opacity=".27"/>
     <path d="M-99-18h150v59H-99Z" fill="#492d46"/>
@@ -82,19 +94,42 @@
     <circle cx="17" cy="-29" r="10" fill="#ffda7c"/><circle cx="17" cy="-29" r="32" fill="url(#glow)"/>
     <path fill="#432545" d="M8 43V7a10 10 0 0 1 20 0v36Z"/>
   </g>
-  <path d="M0 427Q260 471 596 389t364 45v106H0Z" fill="url(#ice)"/>
-  <path fill="#5086d1" d="M694 381c-147 47 40 34-88 74s-47 62-27 85H384c-19-85 346-98 253-123-22-9 11-27 57-36Z"/>
-  <ellipse cx="693" cy="384" rx="79" ry="17" fill="url(#glow)" opacity=".65"/>
+  <use xlink:href="#cabin" transform="translate(1020 -22) scale(-1.12 1.12)"/>
+  <path d="M0 399Q260 373 500 389T960 361v179H0Z" fill="url(#ice)"/>
+  <ellipse cx="747" cy="379" rx="79" ry="17" fill="url(#glow)" opacity=".65"/>
+  <ellipse cx="179" cy="393" rx="85" ry="19" fill="url(#glow)" opacity=".65"/>
   <g fill="#0e254b">
-    <use xlink:href="#snowfir" transform="translate(789 401) scale(1.09)"/>
+    <use xlink:href="#snowfir" transform="translate(811 401) scale(1.09)"/>
     <use xlink:href="#snowfir" transform="translate(861 452) scale(1.5)"/>
     <use xlink:href="#snowfir" transform="translate(86 432) scale(1.85)"/>
-    <use xlink:href="#snowfir" transform="translate(296 452) scale(.88)"/>
-    <use xlink:href="#snowfir" transform="translate(220 473) scale(2.07)"/>
+    <use xlink:href="#snowfir" transform="translate(336 395) scale(1.25)"/>
+    <use xlink:href="#snowfir" transform="translate(615 402) scale(1.3)"/>
   </g>
-  <path d="M194 264q35 16 55 6m-68 44q36 8 77-11m-78 48q32 20 94 13m-115 30q77 34 134 8" stroke="#ffdc72" stroke-dasharray="1 16" stroke-linecap="round" stroke-width="7" fill="none"/>
-  <circle cx="220" cy="170" r="54" fill="url(#glow)"/>
-  <use xlink:href="#star" transform="translate(220 170) scale(2.2)"/>
+  <path d="M0 230q244 122 480-15 245 126 480 0" fill="none" stroke="#ffe494" stroke-dasharray="1 13" stroke-linecap="round" stroke-width="4"/>
+  <ellipse cx="480" cy="466" rx="188" ry="21" fill="#35518b" opacity=".65"/>
+  <use xlink:href="#snowfir" transform="translate(480 475) scale(3.95 2.77)" fill="url(#pine)"/>
+  <use xlink:href="#lights" stroke="#ff982d" stroke-width="13" filter="url(#shine)"/>
+  <use xlink:href="#lights" stroke="#fff4af" stroke-width="6"/>
+  <g fill="#fa4647">
+    <use xlink:href="#ornament" x="473" y="165"/><use xlink:href="#ornament" x="512" y="211"/>
+    <use xlink:href="#ornament" x="429" y="266"/><use xlink:href="#ornament" x="556" y="321"/>
+    <use xlink:href="#ornament" x="403" y="356"/><use xlink:href="#ornament" x="511" y="395"/>
+  </g>
+  <g fill="#ffbc36">
+    <use xlink:href="#ornament" x="488" y="117"/><use xlink:href="#ornament" x="448" y="223"/>
+    <use xlink:href="#ornament" x="488" y="288"/><use xlink:href="#ornament" x="415" y="331"/>
+    <use xlink:href="#ornament" x="532" y="355"/><use xlink:href="#ornament" x="373" y="397"/>
+  </g>
+  <g fill="#439afa">
+    <use xlink:href="#ornament" x="501" y="180"/><use xlink:href="#ornament" x="532" y="258"/>
+    <use xlink:href="#ornament" x="462" y="346"/><use xlink:href="#ornament" x="578" y="386"/>
+  </g>
+  <g fill="#d5faff">
+    <use xlink:href="#ornament" x="480" y="235"/><use xlink:href="#ornament" x="443" y="299"/>
+    <use xlink:href="#ornament" x="541" y="290"/><use xlink:href="#ornament" x="455" y="405"/>
+  </g>
+  <circle cx="480" cy="71" r="72" fill="url(#glow)"/>
+  <use xlink:href="#star" transform="translate(480 71) scale(3.4)"/>
   <g fill="#071c3a">
     <path d="M0 405q257 31 431 135H0ZM960 380Q817 421 634 540h326Z"/>
     <use xlink:href="#fir" transform="translate(22 465) scale(2.9)"/>

@@ -3,19 +3,13 @@
 'use client';
 import {Button} from '@/components/ui/Button/Button';
 import {Modal} from '@/components/ui/Modal/Modal';
+import {readCookiePrefs, saveCookiePrefs} from '@/lib/cookieConsent';
 import clsx from 'clsx';
 import Link from 'next/link';
 import {useEffect, useState} from 'react';
 import promptStyles from '../EngagementPrompt/EngagementPrompt.module.scss';
 import styles from './CookieConsent.module.scss';
 
-type CookiePrefs = {
-    necessary: true;
-    measurement: boolean;
-    marketing: boolean;
-};
-
-const STORAGE_KEY = 'tabularis-cookie-consent';
 const MATOMO_URL = '//analytics.debbaweb.it/';
 const MATOMO_SITE_ID = '4';
 
@@ -80,13 +74,13 @@ export function CookieConsent() {
     const [prefs, setPrefs] = useState({measurement: false, marketing: false});
 
     useEffect(() => {
-        const stored = readPrefs();
+        const stored = readCookiePrefs();
         if (stored) setPrefs(stored);
         initMatomo(stored?.measurement ?? false);
         if (!stored) setBannerOpen(true);
 
         function handleManage() {
-            const current = readPrefs();
+            const current = readCookiePrefs();
             if (current) setPrefs(current);
             setSettingsOpen(true);
         }
@@ -96,8 +90,7 @@ export function CookieConsent() {
     }, []);
 
     function save(measurement: boolean, marketing: boolean) {
-        const stored: CookiePrefs = {necessary: true, measurement, marketing};
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+        saveCookiePrefs({measurement, marketing});
         setPrefs({measurement, marketing});
         setBannerOpen(false);
         setSettingsOpen(false);
@@ -105,7 +98,7 @@ export function CookieConsent() {
     }
 
     function closeSettings() {
-        setPrefs(readPrefs() ?? {measurement: false, marketing: false});
+        setPrefs(readCookiePrefs() ?? {measurement: false, marketing: false});
         setSettingsOpen(false);
     }
 
@@ -183,15 +176,4 @@ export function CookieConsent() {
             </Modal>
         </>
     );
-}
-
-function readPrefs(): Omit<CookiePrefs, 'necessary'> | null {
-    try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return null;
-        const prefs: CookiePrefs = JSON.parse(raw);
-        return {measurement: Boolean(prefs.measurement), marketing: Boolean(prefs.marketing)};
-    } catch {
-        return null;
-    }
 }

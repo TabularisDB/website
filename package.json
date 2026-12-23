@@ -31,6 +31,7 @@
         "@types/node": "^22.19.11",
         "@types/react": "^19.2.14",
         "@types/react-dom": "^19.2.3",
+        "@types/youtube": "^0.3.0",
         "eslint": "^10.11.0",
         "eslint-config-prettier": "^10.1.8",
         "eslint-plugin-css-modules": "^2.12.0",
