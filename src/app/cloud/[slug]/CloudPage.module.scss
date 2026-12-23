@@ -1,0 +1,16 @@
+.faq {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    width: 100%;
+    max-width: var(--max-width-md);
+    margin-inline: auto;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 500;
+    line-height: 1;
+    text-align: center;
+    color: var(--color-text-primary);
+}

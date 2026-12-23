@@ -1,6 +1,7 @@
 export const dynamic = 'force-static';
 
 import type {MetadataRoute} from 'next';
+import {getAllCloudPages} from '@/lib/cloud';
 import {getAllWikiPages} from '@/lib/wiki';
 import {getAllPosts, getAllAuthorHandles} from '@/lib/blog/posts';
 import {AUTHORS} from '@/lib/blog/authors';
@@ -44,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
             changeFrequency: 'monthly',
             priority: 0.7,
         },
+        ...getAllCloudPages().map(({slug}) => ({
+            url: `${BASE_URL}/cloud/${slug}`,
+            lastModified: new Date(),
+            changeFrequency: 'monthly' as const,
+            priority: 0.7,
+        })),
         ...getPublishedKinds().map((kind) => ({
             url: `${BASE_URL}/plugins/${getKindSlug(kind.key)}`,
             lastModified: new Date(),
