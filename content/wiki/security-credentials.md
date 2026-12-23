@@ -25,6 +25,10 @@ Servers and containers often have no keychain. Setting `TABULARIS_SECRET_STORE=f
 
 The [container image](/wiki/docker-helm#stored-credentials) uses this store by default. When `TABULARIS_SECRET_KEY` is unset, the image generates a random key in `/data/secrets.key`: secrets survive restarts, but anyone who can read the volume can read them. Set your own key in production and back it up separately, because a lost key makes the stored credentials unrecoverable.
 
+## Shared connections
+
+When you use [Team share](/wiki/connections#team-share), the credentials of the selected connections move to the shared vault. The vault also carries the SSH profiles and Kubernetes tunnels those connections use. The local profile keeps the connection details without the shared secrets. Unlock the vault with the master password to use them. **Unshare** moves the credentials back to the local keychain.
+
 ## What Is Stored Where
 
 ### In the OS Keychain (encrypted)

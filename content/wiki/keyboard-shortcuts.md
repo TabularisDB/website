@@ -34,6 +34,10 @@ Tabularis ships with a set of keyboard shortcuts for common actions across navig
 
 | Action | macOS | Windows / Linux |
 | :--- | :--- | :--- |
+| Toggle statement outline | `⌘+Shift+O` | `Ctrl+Shift+O` |
+| Toggle line bookmark | `⌘+⌥+K` | `Ctrl+Alt+K` |
+| Next / previous bookmark | `⌘+⌥+.` / `⌘+⌥+,` | `Ctrl+Alt+.` / `Ctrl+Alt+,` |
+| Clear bookmarks | `⌘+⌥+Shift+K` | `Ctrl+Alt+Shift+K` |
 | Run query | `⌘+F5` | `Ctrl+F5` |
 | Run query (from Monaco editor) | `⌘+Enter` | `Ctrl+Enter` |
 | Run statement and move to next | `⇧+⌥+Return` | `Shift+Alt+Enter` |

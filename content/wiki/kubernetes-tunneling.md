@@ -7,18 +7,32 @@ category: "Security & Networking"
 
 Starting with v0.13.0, Tabularis supports **Kubernetes port-forward tunnels** as a first-class transport option, alongside [SSH tunnels](/wiki/ssh-tunneling). You can connect to any database running inside a Kubernetes cluster by configuring a kubectl context, namespace, resource, and container port — without keeping a manual `kubectl port-forward` alive in a terminal.
 
-![The Kubernetes tab in the connection modal with cascading dropdowns for context, namespace, resource, and port](/img/tabularis-kubernetes-tunnel.png)
+![Kubernetes selected under Connect via. The three kubectl locations are visible, with On the SSH host selected.](/img/tabularis-connect-via-kubernetes.png)
 
 ## Requirements
+
+These requirements apply on the machine where you run `kubectl`.
 
 - `kubectl` installed and available in your `$PATH`.
 - A valid kubeconfig (`~/.kube/config` or `$KUBECONFIG`) with access to the target cluster.
 
 Tabularis does not embed a Kubernetes client — it delegates to your `kubectl`, so whatever contexts, auth plugins, and exec credentials work in your terminal work here too. If the defaults don't fit, both the binary and the kubeconfig can be [overridden per connection](#advanced-kubectl-and-kubeconfig-overrides).
 
+## Choose where kubectl runs
+
+Since v0.38.0, select **Kubernetes** under **General → Connect via**. Under **kubectl runs**, choose one of three locations.
+
+| Location | When to use it |
+| --- | --- |
+| On this machine | Your local kubeconfig can reach the cluster directly. |
+| On the SSH host | The SSH host has the kubeconfig and runs the port-forward. |
+| On this machine, through the SSH host | Your local kubectl reaches the cluster API through a SOCKS5 proxy on the SSH host. |
+
+Select a saved SSH profile for either SSH route. Discovery of contexts and resources uses the chosen route too.
+
 ## How It Works
 
-When a database connection has Kubernetes enabled, Tabularis:
+For a local port-forward, Tabularis does the following.
 
 1. Runs `kubectl port-forward` as a **managed child process** for the configured context / namespace / resource / port.
 2. Binds a free local ephemeral port on `127.0.0.1`.
@@ -33,7 +47,7 @@ Since v0.28.0 a cached tunnel is checked before it is reused. If its `kubectl po
 ## Configuring a Connection
 
 1. Open the connection editor (new or existing connection).
-2. Switch to the **Kubernetes** tab and enable **Use Kubernetes Port-Forward**.
+2. In **General → Connect via**, select **Kubernetes** and choose where kubectl runs.
 3. Pick the configuration with cascading dropdowns, each discovered live via kubectl. The context, namespace, saved-connection, and resource-name selectors are **searchable** — type to filter long lists instead of scrolling.
    - **Context** — from your kubeconfig.
    - **Namespace** — listed from the selected context.
@@ -42,13 +56,13 @@ Since v0.28.0 a cached tunnel is checked before it is reused. If its `kubectl po
 4. Set the database credentials on the General tab as usual — host/port are replaced by the tunnel automatically.
 5. **Test Connection** and save.
 
-Kubernetes, SSH and AWS SSM are **mutually exclusive** on a connection: enabling one disables the others. For databases reachable through an AWS Systems Manager managed node rather than a cluster, see [AWS SSM Tunneling](/wiki/aws-ssm-tunneling).
+For databases reachable through an AWS Systems Manager managed node, see [AWS SSM Tunneling](/wiki/aws-ssm-tunneling).
 
 ## Saved K8s Profiles
 
 Like SSH profiles, Kubernetes tunnel configurations can be stored as reusable profiles in `k8s_connections.json`, separate from database connections. A single profile (e.g. "staging cluster / postgres service") can be reused across multiple database connections.
 
-In the Kubernetes tab you choose between:
+The Kubernetes settings offer two ways to configure a tunnel.
 
 - **Saved** — pick an existing K8s profile from the dropdown.
 - **Inline** — configure the tunnel directly on this connection.

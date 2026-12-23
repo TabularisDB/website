@@ -75,6 +75,8 @@ Tabularis auto-maps source columns to target columns by name. Unmatched columns 
 
 ### Match rows by key
 
+Tabularis matches exact column names first. MySQL unique indexes that cover only a prefix of a column cannot identify rows here. If your chosen key disappears, select another key before continuing. On PostgreSQL, SQLite and MySQL, Skip and Upsert can process existing rows even when the file omits a required non-key column. Inserting a new row still requires a value or a default.
+
 If the target table has a usable primary or unique key, **Existing rows** lets you choose how to handle duplicates. In **Match rows by**, choose the key and map all its columns, including every part of a composite key.
 
 | Mode | Key already exists | New key |

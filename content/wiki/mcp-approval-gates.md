@@ -56,6 +56,12 @@ The choice is on the **Advanced** tab of the connection editor.
 
 ![Connection editor, Advanced tab, with the MCP query approval list open on Inherit global, All queries, Writes only and Off](/img/tabularis-mcp-approval-per-connection.png)
 
+## Row preview
+
+For a supported PostgreSQL `UPDATE` or `DELETE`, **Row preview** shows the matching count and up to ten rows. If you edit the SQL, click **Refresh** to replace the stale preview. The approval dialog explains when a preview is unavailable.
+
+The preview reads the data at the time shown. Concurrent changes, row policies and triggers can affect the final outcome. Review the SQL before approving it.
+
 ## Pre-flight EXPLAIN
 
 Since v0.37.0, SQL pre-flight accepts a single eligible SELECT or DML statement. It skips batches, DDL, unclassified SQL and requests that already start with EXPLAIN or ANALYZE. You can still review the SQL and approve or deny it when a plan is unavailable.

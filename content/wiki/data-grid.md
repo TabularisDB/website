@@ -215,6 +215,35 @@ Since v0.28.0 `Ctrl/Cmd + Shift + J` in a grid opens **Jump to column**, a fuzzy
 
 Tabularis supports **inline cell editing** for tables. Changes are tracked as pending edits and not immediately committed.
 
+### Editing JOIN results
+
+Since v0.38.0 you can edit columns from different tables in the same query result. Use a driver that reports column origins, such as MySQL, and select the complete primary key of each table you want to edit.
+
+```sql
+SELECT o.id AS order_id, o.status, c.id AS customer_id, c.name
+FROM orders AS o
+JOIN customers AS c ON c.id = o.customer_id
+ORDER BY o.id
+```
+
+- Edit `status` to change one order. Edit `name` to change the customer. If the customer appears on several lines, all copies show the pending name and **Submit** writes it once. **Rollback** clears the copies together.
+- Omit `c.id` and the customer columns lock. Check the lock for the reason. Primary keys, generated values, expressions and unmatched rows on the missing side of an outer join stay read-only. Grouped results, CTEs and set operations also stay read-only.
+- This mode updates existing rows. Open the source table to insert or delete rows. In [Manual commit](/wiki/editor#manual-commit), use SQL for all changes.
+
+![Orders 1042 and 1044 share a pending name change for Sofia Martin. Only order 1042 has a pending status change.](/img/tabularis-join-edits.png)
+
+### Conflicting changes
+
+With a driver that checks for concurrent edits, such as SQLite or MySQL, **Conflicting row changes** shows the original value, your edit and the current value on the server. Other edits may already have succeeded. Check the saved count before retrying.
+
+Choose **Skip row** to keep an edit pending, **Discard edit** to drop it or **Overwrite** to replace the server value. You cannot overwrite a deleted row. Choose **Apply resolutions** when you have reviewed each conflict.
+
+### Find duplicate keys
+
+Choose **Find duplicate keys** in a column header or cell menu. Select several columns first to check a composite key. Step through repeated groups to see the row numbers. Two NULLs in the same key position match. Empty text, NULL, the number `1` and the string `'1'` are distinct. Masked columns cannot be keys.
+
+This check runs on the loaded rows only. It cannot establish uniqueness across pages.
+
 ### Editing a Cell
 
 Double-click a cell to enter edit mode. Type the new value and press `Enter` to confirm or `Escape` to cancel. Edited cells are highlighted to distinguish them from unchanged values. Since v0.26.0 the edited value itself is drawn in the primary text color, so it stays readable on every theme; the row tint, the italic style and the `NEW` marker on inserted rows show the state.
@@ -580,6 +609,8 @@ In the row-editor sidebar, any complete BLOB up to 10 KiB opens in a dedicated *
 Since v0.33.0, a BLOB that the grid shows as text (complete, at most 10 KiB, generic `application/octet-stream` and valid printable UTF-8) opens in the row editor in a **Text** editor, with an **Edit as** **Text** / **Hex** switch. Saved text is encoded as UTF-8 and keeps the BLOB's MIME type. Values with CRLF line endings or a UTF-8 byte order mark stay in hex, because a text edit could not write the same bytes back.
 
 ## Foreign Key Navigation
+
+The foreign key marker in a column header identifies the referenced column. Use it to check the destination before following a value.
 
 When the active result is a table with foreign keys, FK cells get a click-to-navigate affordance:
 

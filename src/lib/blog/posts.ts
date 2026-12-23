@@ -7,6 +7,8 @@ import {wrapVideosInHtml} from '@/lib/videos/markdownVideos';
 import {DEFAULT_AUTHOR_HANDLE} from '@/lib/blog/authors';
 
 export interface PostOg {
+    // Optional social link title, independent of the article heading and card layout.
+    shareTitle?: string;
     title: string;
     accent: string;
     claim: string;

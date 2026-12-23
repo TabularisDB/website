@@ -65,6 +65,8 @@ See Neon's [connection guide](https://neon.com/docs/connect/connect-from-any-app
 
 ## Connections Page
 
+Use **Filter by driver** to show profiles for one driver. Choose **All drivers** to clear the filter. In the connection editor, select a route under **General → Connect via** before filling in its settings.
+
 The Connections page (`Cmd/Ctrl + Shift + C`) lists all saved profiles and supports two display modes, switchable from the toolbar:
 
 - **Grid** — each connection is a card with the driver icon, status badge, host/database info, and SSH indicator.
@@ -118,7 +120,7 @@ When creating a connection (`+` button in the sidebar or `Cmd/Ctrl + Shift + N`)
 | **Password** | No | Stored in the OS keychain when **Save passwords in Keychain** is checked; otherwise written to `connections.json` in plain text |
 | **Credential profile** | No | Since v0.34.0. Takes the username and password from a shared login instead of this connection (see [Shared Credential Profiles](#shared-credential-profiles) below). |
 | **Save passwords in Keychain** | — | On by default for new connections since v0.28.0 (off before). When checked, the database and SSH passwords are kept in the OS keychain and removed from `connections.json`. If the keychain refuses the write, the connection is still saved, with the password in the file and the plain-text warning shown |
-| **Use SSH Tunnel** | No | Activates the SSH tunnel for this connection |
+| **Connect via** | No | Under **General**, choose Direct, SSH, Kubernetes or AWS SSM. The settings for the selected route appear below it. |
 | **SSH profile** | — | **Use Existing SSH Connection** picks a saved SSH profile; **Configure SSH Inline** defines the tunnel on this connection only. Since v0.34.0 **SSH User Override** replaces the saved profile's user for this connection |
 | **Allow SSH password/PIN prompt** | No | Lets the SSH tunnel prompt in-app for a key passphrase, security-key PIN, or password when it can't authenticate silently. See [SSH Tunneling → Interactive Authentication](/wiki/ssh-tunneling#interactive-authentication-passphrases--security-keys). |
 | **Startup script** | No | SQL run on every new pooled connection (see [Startup Script](#startup-script) below). |
@@ -126,7 +128,7 @@ When creating a connection (`+` button in the sidebar or `Cmd/Ctrl + Shift + N`)
 | **Query timeout (seconds)** | No | PostgreSQL since v0.32.0, MySQL/MariaDB since v0.33.0, SQLite since v0.34.0, in the **Advanced** tab (see [Query Timeout](#query-timeout) below). |
 | **Pooler mode** | No | PostgreSQL only, since v0.29.0. Declares that the connection goes through PgBouncer in transaction or session mode (see [Pooler Mode](#pooler-mode-pgbouncer) below). |
 | **Browse multiple databases on this connection** | No | PostgreSQL only, since v0.29.0. Switches the connection to multi-database browsing (see [Multi-Database Support (PostgreSQL)](#multi-database-support-postgresql) below). |
-| **Kubernetes** | No | Tunnels the connection through a managed `kubectl port-forward`. Mutually exclusive with SSH and AWS SSM. See [Kubernetes Tunneling](/wiki/kubernetes-tunneling). |
+| **Kubernetes** | No | Tunnels the connection through a managed `kubectl port-forward`. Can use an SSH profile to reach the cluster. See [Kubernetes Tunneling](/wiki/kubernetes-tunneling). |
 | **AWS SSM** | No | Since v0.25.0. Forwards the connection through an AWS Systems Manager Session Manager port-forwarding session opened with the AWS CLI. Takes a managed node id plus optional profile and region. Mutually exclusive with SSH and Kubernetes. See [AWS SSM Tunneling](/wiki/aws-ssm-tunneling). |
 | **CA Certificate** | No | Path to a PEM bundle to trust for TLS (PostgreSQL and MySQL/MariaDB). See [TLS & CA Certificates](#tls--ca-certificates) below. |
 | **Client Certificate** / **Client Key** | No | PEM paths for mutual TLS (PostgreSQL and MySQL/MariaDB). Since v0.21.0 they are presented to servers that require client authentication. See [Client Certificates](#client-certificates-mtls) below. |
@@ -137,6 +139,10 @@ When creating a connection (`+` button in the sidebar or `Cmd/Ctrl + Shift + N`)
 ### Connection String Import
 
 The **Connection String** field of the connection form (network drivers) fills the host, port, database, credentials and SSL settings from a URL such as `postgres://user:pass@host:5432/db` or `mysql://user:pass@localhost:3306/db`. Since v0.28.0 it also accepts JDBC URLs, `jdbc:postgresql://…` and `jdbc:mysql://…`: credentials in the query string are used when the URL has none before the host, and PostgreSQL and MySQL SSL modes (including `sslMode` in any case) land in the form. Drivers that pass the raw JDBC URL through keep it untouched. Since v0.33.0 a MySQL URL can also carry `?socket=` to fill in the socket path.
+
+### AWS RDS IAM tokens for MySQL
+
+With IAM database authentication configured, select **Auto-generate token via AWS CLI** to run `aws rds generate-db-auth-token` when connecting. Configure the AWS CLI on the machine running Tabularis. Enable **Prompt for MFA / OTP code on connect** if your profile requires a code. The generated token stays in memory and is left out of the keychain.
 
 ### TLS & CA Certificates
 
@@ -249,6 +255,16 @@ A **diagnostics modal** opens on failure — or when you press Stop — showing 
 
 <video src="/videos/posts/tabularis-connection-diagnostics.mp4" poster="/videos/posts/tabularis-connection-diagnostics.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
+## Team share
+
+A credential profile reuses a login across local connections. **Team share** lets colleagues use selected connections and their credentials from an encrypted vault in a shared folder.
+
+1. Open **Settings → Storage → Team share** and select **Set up team share**. Pick a shared folder and set a master password, or unlock the vault already there.
+2. Select connections on the Connections page and choose **Share**. Their credentials move from the local keychain to the vault. The **Shared** filter shows the selected profiles.
+3. On another machine, open the same vault with the master password. Use **Sync now** to check changes. Review conflicts before relying on an updated profile.
+
+Tabularis asks for the password at launch. **Continue without them** leaves shared connections locked while local ones remain available. There is no password recovery. Use **Unshare** to move a connection back to your local keychain. **Leave the share** disconnects this machine and leaves the vault in place for others.
+
 ## Shared Credential Profiles
 
 Since v0.34.0 a database login can be stored once and shared by several connections, so rotating the password of a shared account means editing one profile instead of every connection. A profile has a name, a username and a password. The name lives in `connections.json` with the username; the password is kept in the OS keychain under `<profile_id>:profile:db` and is never shown again.
@@ -267,7 +283,7 @@ In [Tabularis Web](/wiki/web-mode), managing profiles needs administrator rights
 
 ## SSH Tunnel System
 
-![SSH Connections](/img/tabularis-ssh-tunneling.png)
+![SSH selected under Connect via with an inline bastion configuration and an optional Docker target.](/img/tabularis-connect-via-ssh.png)
 
 Tabularis has a full SSH tunneling implementation in Rust with two backends, selected automatically based on your auth method.
 
@@ -317,25 +333,49 @@ Host db-host
 
 Set the SSH profile host to `db-host`, auth type to `ssh_key`, and leave the password field empty. With no password provided, Tabularis uses the System SSH backend, which delegates to `ssh` and resolves the chain automatically.
 
+## Docker containers
+
+Use a Docker target to reach a database without publishing its port on the host. In Tabularis Web the Docker controls are available to local administrators.
+
+### Docker over SSH
+
+The Docker CLI must be available to the SSH user on the remote host. For a MySQL service in a Compose project, configure the connection as follows.
+
+1. In **General**, set the database port to the port inside the container, for example `3306`. Enter the database username and credentials.
+2. Select **Connect via → SSH**. Pick a saved SSH connection or use **Configure SSH Inline** to specify the remote host, SSH port and account.
+3. Expand **Docker container**. If you want to pick a running container, choose **Detect containers**. Filter by name, image, project or network. You can also enter the target manually.
+4. For a manual target, enter either **Container name** or **Compose service**. The **Compose project** distinguishes stacks that use the same service name. In this example, enter `dispatch` for the project and `mysql` for the service, leaving **Container name** blank.
+5. If the container has addresses on multiple networks, set **Docker network** to the network name, such as `dispatch_default`. Choose **Test Connection** to check the full route and the database login.
+
+![The SSH route targets the mysql service in the dispatch Compose project.](/img/tabularis-docker-over-ssh.png)
+
+**Test SSH** checks only the SSH login. If it succeeds but the connection fails, check that the service is running, the SSH user can list and inspect containers and you selected a network attached to that container. Tabularis watches for container starts and stops and resolves the address again when the service is recreated. An interrupted database session may need to reconnect.
+
+### Local Docker containers
+
+Select **General → Connect via → Direct**, expand **Docker container** and choose a local container. The default relay uses `docker exec` with `nc`, `socat` or Bash. Choose the BusyBox helper for images without a shell.
+
 ## Kubernetes Tunnels
 
-For databases running inside a Kubernetes cluster, the connection modal's **Kubernetes** tab runs a managed `kubectl port-forward` as the transport — pick a context, namespace, resource, and container port via cascading dropdowns discovered from your kubeconfig. Saved K8s profiles live in `k8s_connections.json` and are reusable across connections, mirroring the SSH profile pattern. Connections with a tunnel show a blue **K8s badge** in the sidebar and on the Connections page.
+Choose **General → Connect via → Kubernetes** to use a managed `kubectl port-forward`. Pick the kubectl location, context, namespace, resource and container port. Saved K8s profiles live in `k8s_connections.json` and are reusable across connections, mirroring the SSH profile pattern. Connections with a tunnel show a blue **K8s badge** in the sidebar and on the Connections page.
 
 Full reference: [Kubernetes Tunneling](/wiki/kubernetes-tunneling).
 
 ## AWS SSM Port Forwarding
 
-Since v0.25.0 the connection modal has an **AWS SSM** tab. Enable **Use AWS SSM Port Forwarding**, enter the **Managed Node** id and, optionally, an **AWS Profile** and **AWS Region**. On connect Tabularis runs `aws ssm start-session` as a port-forwarding session and points the driver at the local port it reports. The forward target is the connection's own host and port from the General tab: a loopback target uses `AWS-StartPortForwardingSession`, any other host uses `AWS-StartPortForwardingSessionToRemoteHost`, and the tab shows which one applies. **Test SSM** opens a real session and closes it again without connecting to the database. Credentials are handled entirely by the AWS CLI; nothing SSM-specific is stored in the keychain. Connections using SSM show an **SSM** chip on the Connections page and in the sidebar. SSH, Kubernetes and AWS SSM are mutually exclusive on a connection.
+Choose **General → Connect via → AWS SSM** and enter the **Managed Node** ID. Optionally select an **AWS Profile** and **AWS Region**. On connect Tabularis runs `aws ssm start-session` as a port-forwarding session and points the driver at the local port it reports. The forward target uses the host and port on the General tab. Loopback uses `AWS-StartPortForwardingSession`. Other hosts use `AWS-StartPortForwardingSessionToRemoteHost`. **Test SSM** opens a real session and closes it again without connecting to the database. The AWS CLI handles credentials. Tabularis keeps SSM credentials out of the keychain. Connections using SSM show an **SSM** chip on the Connections page and in the sidebar.
 
 Full reference: [AWS SSM Tunneling](/wiki/aws-ssm-tunneling).
 
-![Connection editor with the AWS SSM port forwarding settings](/img/tabularis-aws-ssm-tab.png)
+![The AWS SSM route with a managed node, AWS profile, region and Test SSM button.](/img/tabularis-connect-via-ssm.png)
 
 ## Server sessions
 
 Open **Sessions** in the Explorer on a MySQL/MariaDB connection or a driver that declares `server_sessions`. Search by user, host, database or query, filter to active sessions, set **Min duration** in whole seconds and open **Full SQL** to inspect a statement. Use refresh or select a refresh interval. **Current** marks the connection Tabularis is using.
 
-**Cancel query** stops a statement. **Terminate** closes the client session. Both ask for confirmation, require permission on the database server, and are disabled on read-only connections.
+Choose **Blocking chain** on a waiting session to follow the locks upstream. A session can block others even when idle. If a session is missing, it may have ended or be hidden by server permissions. A cycle has no single head. Wait details and the available actions depend on the driver and your privileges.
+
+**Cancel query** stops a statement when the driver supports cancellation. **Terminate** closes the client session. Both ask for confirmation, require permission on the database server, and are disabled on read-only connections.
 
 ## Connection Actions
 
@@ -455,7 +495,7 @@ Backups run only while Tabularis is open. Plugin drivers are supported when they
 
 ## Import From Other SQL Clients (Beta)
 
-The **Import → Import from App** menu next to *Add Connection* reads saved connections from **DBeaver**, **Beekeeper Studio**, **TablePlus**, **DataGrip** and the other [JetBrains IDEs](#jetbrains-ides), **Sequel Ace**, and, since v0.31.0, **HeidiSQL**, **Navicat** and **MySQL Workbench**. Credential import depends on the source; the three new importers do not import passwords.
+The **Import → Import from App** menu next to *Add Connection* reads saved connections from **DBeaver**, **Beekeeper Studio**, **TablePlus**, **DataGrip** and the other [JetBrains IDEs](#jetbrains-ides), **Sequel Ace**, and, since v0.31.0, **HeidiSQL**, **Navicat** and **MySQL Workbench**. Version 0.38.0 adds **pgAdmin 4**. Credential import depends on the source.
 
 ![Import from App modal reviewing connections found in DBeaver, with per-connection action and target-group selectors](/img/tabularis-import-from-app.png)
 
@@ -464,6 +504,10 @@ Nothing is merged blindly: a preview lists every connection found, flags duplica
 Since v0.35.0 the source list shows only the sources you can import from: apps whose connection files Tabularis found, and sources that read a file or a folder you choose. Tabularis is first, Project Configuration is last, and the other sources are sorted by name. The search field above the list filters the sources by name, and the JetBrains IDEs share one collapsible group.
 
 If TablePlus stores its data outside the default Application Support location, auto-discovery reports the source as unavailable; since v0.21.0 you can point the importer at the TablePlus `Data` directory (or a plist inside it) instead.
+
+### pgAdmin 4
+
+In pgAdmin 4, export your servers from **Tools → Import/Export Servers** to `servers.json`. In Tabularis choose **Import → Import from App → pgAdmin 4**, open the file and review the PostgreSQL profiles. The importer reads server groups, host and port, maintenance database, username, SSL settings, certificate paths and SSH tunnel settings. The file omits passwords. Enter them when connecting.
 
 ### JetBrains IDEs
 

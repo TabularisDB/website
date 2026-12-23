@@ -39,7 +39,7 @@ Starting with v0.9.9, Tabularis lists every supported AI client, checks whether 
 | **Claude Code** | `~/.claude.json` |
 | **Cursor** | `~/.cursor/mcp.json` |
 | **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
-| **Antigravity** | `~/.gemini/antigravity/mcp_config.json` |
+| **Antigravity** | `~/.gemini/config/mcp_config.json` |
 | **Codex** | `~/.codex/config.toml` (installed via `codex mcp add`) |
 
 On macOS and Windows the paths are resolved automatically to their platform equivalents.
@@ -82,6 +82,12 @@ For Codex:
 ```bash
 codex mcp add tabularis -- /path/to/tabularis --mcp
 ```
+
+## Connection access
+
+Open **MCP Server → Safety → Connection access**. By default you can select individual profiles under **Disabled connections**. To expose only selected profiles, turn on **Disable all connections for MCP by default** and choose the profiles in **Allowed connections for MCP**. New connections then stay hidden until you enable them.
+
+Excluded connections are unavailable to MCP tools and resources, including direct requests by name or ID. [Read-only mode](/wiki/mcp-readonly-mode) and [approval gates](/wiki/mcp-approval-gates) still apply to allowed connections.
 
 ## Resources
 
@@ -171,6 +177,7 @@ Executes a SQL query on a specific connection and returns the results.
 | `connection_id` | `string` | Connection UUID or exact name |
 | `query` | `string` | The SQL query to execute |
 | `database` | `string` | Optional, since v0.29.0. Database to run the query on, for a multi-database connection. Defaults to the connection's first database. |
+| `page_size` | `integer` | Optional for reads. Request up to 1,000 rows per page from a single execution. |
 | `limit` | `integer` | Optional. Maximum number of rows to return (default `100`). If the query already has a smaller `LIMIT`, the query's `LIMIT` wins. |
 | `output_format` | `string` | Optional. `json` (default) or `toon`. Available on every tool since v0.25.0. |
 
@@ -188,10 +195,20 @@ Before v0.29.0 these three tools always used the first selected database, so a q
 
 Claude (or any connected AI) will call the appropriate tool with the resolved `connection_id`, then format the result into a readable answer.
 
+### Paged results
+
+For a read query, pass `page_size` to `run_query`. For example, `"limit": 500, "page_size": 50` requests up to 500 rows in pages of up to 50. Omitting `limit` keeps the 100-row default across the entire result.
+
+1. Read page 1 from the reply. If it contains a handle, pass that handle and `"page": 2` to `fetch_result_page` for the next page. Page numbers start at 1.
+2. Check the returned page count and truncation information. Reopening a page reads the same snapshot without executing the SQL again.
+3. Call `close_result` with the handle when finished.
+
+A snapshot belongs to its MCP session. It can expire after 15 minutes or be evicted earlier to make room. A page is limited to 256 KiB and a snapshot to 10,000 rows or 16 MiB. A driver may return fewer rows.
+
 ## Security Considerations
 
 - The MCP server runs with the **same OS permissions** as your Tabularis process — it can read any database you have credentials for.
-- Only connections already saved in Tabularis (with credentials in the OS keychain) are accessible.
+- MCP can use only saved connections enabled under [Connection access](#connection-access).
 - Passwords and API keys are **never** exposed through MCP resources or tool outputs.
 - By default, reads run without a prompt. Writes, DDL and unrecognized statements require [approval in Tabularis](/wiki/mcp-approval-gates). [MCP read-only mode](/wiki/mcp-readonly-mode) is opt-in and blocks those statements even if approval would otherwise be possible. As of v0.13.0 the safety classifier **fails closed on multi-statement payloads** (a stacked `SELECT 1; DROP TABLE …` can no longer pass as a read), and approver-edited queries are re-validated before execution. Since v0.28.0, reads that write (`SELECT … INTO`, locking clauses, side-effecting functions, `PRAGMA` assignments) are classified as writes, and on the built-in drivers queries on read-only connections run in a read-only transaction the database enforces; see [Read-only Mode](/wiki/mcp-readonly-mode#enforced-by-the-database).
 - Plugin drivers reached over MCP run with timeouts and are terminated with the MCP subprocess — a wedged plugin can't block the request loop, and no plugin process is left orphaned.
@@ -206,6 +223,8 @@ Claude (or any connected AI) will call the appropriate tool with the resolved `c
 - Use the **Install Config** button in Tabularis to let it write the correct path automatically.
 
 **`run_query` returns "Connection not found"**
+
+- Check **MCP Server → Safety → Connection access**. If connections are disabled by default, select the profile in the allowed list.
 - Tool calls match by UUID or exact connection name (case-insensitive). Use `tabularis://connections` or `list_connections` to see the available identifiers.
 
 **A schema resource works but shows only the `public` schema on PostgreSQL**

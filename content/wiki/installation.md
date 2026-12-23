@@ -19,6 +19,10 @@ Tabularis runs in two ways:
 | **Linux**   | Ubuntu 22.04+ | x86_64 only. Requires `webkit2gtk-4.1` and `libsecret-1` |
 | **Web**     | A current browser | Served by the container image (`linux/amd64`, `linux/arm64`) or by `tabularis web` on a desktop install |
 
+## Install scripts
+
+For a scripted desktop install, review [install.sh](https://github.com/TabularisDB/tabularis/blob/main/scripts/install.sh) for macOS or Linux, or [install.ps1](https://github.com/TabularisDB/tabularis/blob/main/scripts/install.ps1) for Windows x64. The macOS script installs the app bundle in the system or user Applications folder. On Linux x86_64 the script selects a native package when possible or falls back to AppImage. The PowerShell script runs the installer for the current user.
+
 ## macOS
 
 ### Homebrew (recommended)

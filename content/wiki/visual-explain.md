@@ -166,6 +166,8 @@ The system prompt used for plan analysis can be customized in **Settings > AI > 
 
 ## Overview Bar
 
+To find a node in a large plan, search by operator, relation or index name and move between matches. Use the separate snapshot search to find a saved plan by name.
+
 Below the summary bar, a collapsible **Overview** panel highlights the most relevant findings from the plan:
 
 | Finding | What it shows |

@@ -73,6 +73,12 @@ Each SQL cell keeps a local history of its last 10 executions. Click the **Histo
 
 ![Execution history panel](/img/posts/tabularis-notebook-execution-history-panel.png)
 
+### Row count checks
+
+In a SQL cell, set **Expected rows** to **No rows**, **At least one row** or **Exact count**. For example, use **No rows** for a query that finds orders without a customer. The expectation is saved with the cell. Run summaries report the checks separately from SQL errors.
+
+An incomplete result is inconclusive unless the loaded rows already settle the check. A statement that returns no result set is also inconclusive. An empty `SELECT` counts as zero. After changing the SQL, a parameter or an input cell, run the cell again to refresh the check.
+
 ## Markdown Cells
 
 Markdown cells support standard Markdown syntax. Toggle between **Edit** and **Preview** mode with the eye icon. In preview mode, the rendered Markdown is displayed inline. These cells are ideal for:
@@ -191,6 +197,10 @@ Inside an SQL cell you can also collapse its areas **independently** — the **Q
 
 <video src="/videos/posts/tabularis-notebooks-collapse.mp4" poster="/videos/posts/tabularis-notebooks-collapse.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
+## Run part of a notebook
+
+Choose **Run cells above** or **Run cells below** on a cell to run the enabled, non-empty SQL cells on that side. Both actions exclude the selected cell. If an input outside the range has no reusable result, run that input first. Tabularis identifies the missing dependency before running the range.
+
 ## Run All
 
 Click **Run All** in the notebook toolbar (or press `Cmd/Ctrl + Shift + Enter`) to execute all SQL cells. Cells that use the same database run one by one in document order; a cell without its own database uses the notebook's. Since v0.34.0 each database has its own queue and the queues run at the same time, so a cell aimed at another database no longer waits for unrelated statements. A cell that reads an earlier cell's result through `{{cell_N}}` waits for that cell, even when it is on another database. Options:
@@ -269,6 +279,8 @@ Notebooks are saved automatically to disk in the app config directory (JSON form
 If you set a custom storage location, notebooks are stored there instead.
 
 ## Import & Export
+
+**Export Jupyter Notebook (.ipynb)** saves the SQL and Markdown source in cell order without outputs, connection settings, parameter values or execution history. Set up a suitable kernel and adapt Tabularis references such as `{{cell_2}}` before executing the notebook elsewhere.
 
 ### Notebook format
 
