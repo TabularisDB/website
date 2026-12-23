@@ -47,6 +47,64 @@
     @include frame-corners;
 }
 
+// Shared by the holiday page and the donation request in the release post.
+@mixin holiday-donation($stack-at: 899px) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--space-6);
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 1px solid color-mix(in srgb, var(--color-accent-teal) 28%, transparent);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(110deg, color-mix(in srgb, var(--color-accent-teal) 10%, transparent), transparent 80%);
+    line-height: normal;
+
+    &::before {
+        content: '';
+        width: 7rem;
+        aspect-ratio: 6 / 5;
+        background: url('/img/gifts.svg') center / contain no-repeat;
+    }
+
+    h2,
+    h3 {
+        margin: 0;
+        font-size: clamp(1.4rem, 2vw, 1.75rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
+    }
+
+    p {
+        max-width: 68ch;
+        margin: var(--space-2) 0 0;
+        line-height: 1.5;
+        color: var(--color-text-secondary);
+        text-wrap: pretty;
+    }
+
+    strong {
+        color: var(--color-text-primary);
+        font-weight: 600;
+    }
+
+    @media (max-width: $stack-at) {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: var(--space-4);
+
+        &::before {
+            width: 5.5rem;
+        }
+
+        a {
+            max-width: 100%;
+            padding-inline: var(--space-4);
+        }
+    }
+}
+
 // Solid frame with a square on each corner, filled with $fill. Used by the modals.
 @mixin solid-frame($fill) {
     --corner-size: 0.6rem;

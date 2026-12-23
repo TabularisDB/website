@@ -1,3 +1,5 @@
+@use '../../styles/mixins' as *;
+
 .page {
     max-width: var(--max-width-xl);
     margin-inline: auto;
@@ -232,10 +234,14 @@
     }
 }
 
-.tree,
-.support {
+.tree {
     grid-column: 1 / -1;
     align-items: center;
+    display: grid;
+    grid-template-columns: subgrid;
+    row-gap: var(--space-6);
+    border-top: var(--border);
+    padding-top: var(--space-8);
 
     h2 {
         font-size: 1.35rem;
@@ -248,14 +254,6 @@
         line-height: 1.5;
         color: var(--color-text-secondary);
     }
-}
-
-.tree {
-    display: grid;
-    grid-template-columns: subgrid;
-    row-gap: var(--space-6);
-    border-top: var(--border);
-    padding-top: var(--space-8);
 }
 
 .legend {
@@ -319,35 +317,9 @@
 }
 
 .support {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: var(--space-6);
-    padding: clamp(1.25rem, 3vw, 2.5rem);
-    border: 1px solid color-mix(in srgb, var(--color-accent-teal) 28%, transparent);
-    border-radius: var(--radius-lg);
-    background: linear-gradient(110deg, color-mix(in srgb, var(--color-accent-teal) 10%, transparent), transparent 80%);
+    @include holiday-donation;
 
-    &::before {
-        content: '';
-        width: 7rem;
-        aspect-ratio: 6 / 5;
-        background: url('./gifts.svg') center / contain no-repeat;
-    }
-
-    h2 {
-        font-size: clamp(1.4rem, 2vw, 1.75rem);
-        letter-spacing: -0.02em;
-    }
-
-    p {
-        max-width: 68ch;
-        text-wrap: pretty;
-    }
-
-    strong {
-        color: var(--color-text-primary);
-        font-weight: 600;
-    }
+    grid-column: 1 / -1;
 }
 
 @media (max-width: 899px) {
@@ -360,22 +332,6 @@
 
     .greeting h1 {
         font-size: clamp(2.1rem, 9.5vw, 3.5rem);
-    }
-
-    .support {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-        gap: var(--space-4);
-
-        &::before {
-            width: 5.5rem;
-        }
-
-        a {
-            max-width: 100%;
-            padding-inline: var(--space-4);
-        }
     }
 }
 

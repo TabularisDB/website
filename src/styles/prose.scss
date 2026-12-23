@@ -155,7 +155,7 @@
 
     // -- Links ----------------------------------------------------------------------
 
-    a:not(.post-tag, .star-cta__button, .plugin-link, .post-download) {
+    a:not(.post-tag, .star-cta__button, .plugin-link, .post-download, .post-button) {
         color: var(--color-accent-teal);
         text-decoration: none;
         transition: filter 0.15s ease;
@@ -166,7 +166,8 @@
         }
     }
 
-    .post-download {
+    .post-download,
+    .post-button {
         display: inline-flex;
         padding: var(--space-2) var(--space-4);
         border-radius: var(--radius-md);
@@ -177,6 +178,34 @@
 
         &:hover {
             filter: brightness(1.1);
+        }
+    }
+
+    .holiday-donation {
+        @include holiday-donation($stack-at: 767px);
+
+        margin-block: var(--space-8);
+        padding: var(--space-5);
+        column-gap: var(--space-4);
+
+        &::before {
+            width: 5.5rem;
+        }
+
+        p {
+            text-wrap: balance;
+        }
+
+        strong {
+            display: inline-block;
+        }
+
+        .post-button {
+            align-items: center;
+            gap: var(--space-2);
+            padding: 0.8rem min(2.5vw, var(--space-4));
+            border: var(--border-width) solid transparent;
+            font-size: 1.05rem;
         }
     }
 
