@@ -133,7 +133,7 @@ WHERE o.coupon IS NOT NULL
             image: image(
                 'neon-ai',
                 [1129, 706],
-                [621, 420],
+                [610, 420],
                 'SQL written by a Neon AI Gateway model, with 213 orders and 7,269.23 overpaid in the result grid',
             ),
         },
@@ -151,7 +151,7 @@ WHERE orders.coupon = coupons.code
             image: image(
                 'neon-branch',
                 [1129, 706],
-                [623, 420],
+                [612, 420],
                 'The fix and its check on the fix-discounts branch, with zero orders left without a discount',
             ),
         },
