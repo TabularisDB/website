@@ -38,6 +38,8 @@ If you want a hosted database instead of installing PostgreSQL locally, [Neon](h
 3. In Tabularis, select PostgreSQL ([install the PostgreSQL plugin](/wiki/installing-plugins) if needed), paste the URL into **Connection String**, and name the connection.
 4. Click **Test Connection**, then **Save**. You can now explore the schema and run queries as described below.
 
+The [Neon plugin](/cloud/neon) imports a project without a connection string and adds branches, Auth and Storage. There is one for [Supabase](/cloud/supabase) too.
+
 See [Connection Management → Managed PostgreSQL with Neon](/wiki/connections#managed-postgresql-with-neon) for manual settings and pooled connections, or Neon's [official connection guide](https://neon.com/docs/connect/connect-from-any-app).
 
 ### Test before saving

@@ -1,0 +1,39 @@
+.header {
+    h1 {
+        text-wrap: balance;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+}
+
+.logos {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.logo {
+    display: flex;
+
+    img {
+        width: 3.5rem;
+        height: 3.5rem;
+        object-fit: contain;
+    }
+}
+
+.plus {
+    font-size: 1.5rem;
+    color: var(--color-text-secondary);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+}

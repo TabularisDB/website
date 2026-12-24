@@ -9,6 +9,8 @@ Plugins add database drivers and theme packages to Tabularis. They are published
 
 <video src="/videos/wiki/08-plugins.mp4" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
 
+Neon and Supabase have their own plugins, which import whole projects: see [Cloud Plugins](/wiki/cloud-plugins).
+
 Want to write your own? Start from [Plugin System](/wiki/plugins).
 
 ## The Plugin Center and the Connection Catalogue

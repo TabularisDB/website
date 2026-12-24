@@ -1,5 +1,6 @@
 import {getAllPosts, getAllAuthorHandles, getAllTags} from '@/lib/blog/posts';
 import {AUTHORS, getAuthor} from '@/lib/blog/authors';
+import {getAllCloudPages} from '@/lib/cloud';
 import {APP_VERSION} from '@/lib/download/version';
 import {getAllInitiatives, type InitiativeStatus} from '@/lib/roadmap';
 import {getSeoPagesBySection} from '@/lib/seo/seoPages';
@@ -88,6 +89,14 @@ export function getOgCards(): Record<string, OgCard> {
     for (const bounty of getActiveBounties()) {
         cards[`/plugins/bounties/${bounty.id}`] = () =>
             renderSimpleOgImage({kicker: `Bounty · ${BOUNTY_STATUS_LABEL[bounty.status]}`, title: bounty.name});
+    }
+    for (const page of getAllCloudPages()) {
+        cards[`/cloud/${page.slug}`] = () =>
+            renderScreenshotSplitOgImage({
+                eyebrow: `${page.name} plugin`,
+                title: page.title,
+                image: `/img/cloud/${page.slug}-og.jpg`,
+            });
     }
     for (const video of getAllVideoDemos()) {
         cards[`/demos/${video.slug}`] = () =>

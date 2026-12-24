@@ -44,7 +44,7 @@ By default, Tabularis installs or updates the replacement in the background. An 
 
 ## Managed PostgreSQL with Neon
 
-[Neon](https://neon.com) is a managed Postgres option for Tabularis. Use the [PostgreSQL plugin](/wiki/installing-plugins) (`postgresql`) to connect; no Neon-specific driver is needed.
+[Neon](https://neon.com) is a managed Postgres option for Tabularis. Use the [PostgreSQL plugin](/wiki/installing-plugins) (`postgresql`) to connect; no Neon-specific driver is needed. To work with branches, Auth, Storage and the AI Gateway from Tabularis as well, use the [Neon plugin](/cloud/neon) instead.
 
 1. Open your project in the [Neon Console](https://console.neon.tech) and click **Connect**.
 2. Select the branch, compute, database, and role. Turn **Connection pooling** off to copy a direct connection string. Direct connections are a good default for desktop browsing and administration, including dumps and session settings.
