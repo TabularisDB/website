@@ -17,13 +17,13 @@
 
 .step {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
     align-items: center;
     gap: var(--space-12);
 
     @media (min-width: 901px) {
         &:nth-child(even) {
-            grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+            grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
 
             .text {
                 order: 2;

@@ -5,14 +5,14 @@ import {useEffect, useRef, useState} from 'react';
 import {LightboxOverlay} from '@/components/ui/LightboxOverlay/LightboxOverlay';
 import {useScrollLock} from '@/hooks/useScrollLock';
 import type {CloudImage} from '@/lib/cloud';
-import {isSmallScreen, PHONE_MEDIA} from '@/lib/cloud/smallScreen';
+import {isSmallScreen} from '@/lib/cloud/smallScreen';
 import styles from './ZoomableImage.module.scss';
 
 const noop = () => {};
 
 export function ZoomableImage({image}: {image: CloudImage}) {
     const [open, setOpen] = useState(false);
-    // Fitted to a phone, the whole window is no larger than the page image: show the close-up at full size instead.
+    // Fitted to a phone, the enlarged window is no larger than the page image: show the close-up at full size instead.
     const [pannable, setPannable] = useState(false);
     const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -43,20 +43,12 @@ export function ZoomableImage({image}: {image: CloudImage}) {
                 }}
                 aria-label={`Enlarge screenshot: ${image.alt}`}
             >
-                <picture>
-                    <source
-                        media={PHONE_MEDIA}
-                        srcSet={image.phone.src}
-                        width={image.phone.width}
-                        height={image.phone.height}
-                    />
-                    <Image src={image.src} alt={image.alt} width={image.width} height={image.height} loading="lazy" />
-                </picture>
+                <Image src={image.src} alt={image.alt} width={1660} height={1080} loading="lazy" />
             </button>
 
             {open && (
                 <LightboxOverlay
-                    src={pannable ? image.src : image.full}
+                    src={pannable ? image.close : image.src}
                     alt={image.alt}
                     hasMultiple={false}
                     pannable={pannable}
