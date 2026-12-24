@@ -1,6 +1,6 @@
-import {CheckIcon, CopyIcon, RouteIcon} from 'lucide-react';
+import {CheckIcon, RouteIcon} from 'lucide-react';
+import {SqlSnippet} from '@/components/pages/cloud/SqlSnippet/SqlSnippet';
 import {ZoomableImage} from '@/components/pages/cloud/ZoomableImage/ZoomableImage';
-import {CopyButton} from '@/components/ui/CopyButton/CopyButton';
 import type {CloudPage} from '@/lib/cloud';
 import styles from './CloudJourney.module.scss';
 
@@ -24,14 +24,7 @@ export function CloudJourney({page}: {page: CloudPage}) {
                             <span className={styles.number}>Step {index + 1}</span>
                             <h3 className={styles.title}>{step.title}</h3>
                             <p className={styles.description}>{step.text}</p>
-                            {step.sql && (
-                                <div className={styles.code}>
-                                    <pre>
-                                        <code>{step.sql}</code>
-                                    </pre>
-                                    <CopyButton text={step.sql} icon={<CopyIcon />} className={styles.copy} />
-                                </div>
-                            )}
+                            {step.sql && <SqlSnippet sql={step.sql} />}
                             <p className={styles.gain}>
                                 <CheckIcon size={18} aria-hidden="true" />
                                 {step.gain}
