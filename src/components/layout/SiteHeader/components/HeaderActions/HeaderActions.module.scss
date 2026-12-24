@@ -18,6 +18,11 @@
     font-size: 0.9rem;
     margin-right: var(--space-2);
 
+    // No room next to the menu button. The menu links to GitHub too.
+    @media (max-width: 359px) {
+        display: none;
+    }
+
     svg {
         min-width: 1.125rem;
         width: 1.125rem;

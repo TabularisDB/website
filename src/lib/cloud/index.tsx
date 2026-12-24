@@ -10,6 +10,8 @@ export interface CloudImage {
     alt: string;
     width: number;
     height: number;
+    /** Tighter close-up for phones, where the desktop one would be too small to read. */
+    phone: {src: string; width: number; height: number};
 }
 
 export interface CloudStep {
@@ -54,8 +56,15 @@ export interface CloudPage {
     related: RelatedLink[];
 }
 
-function image(name: string, width: number, height: number, alt: string): CloudImage {
-    return {src: `/img/cloud/${name}.webp`, full: `/img/cloud/${name}-full.webp`, alt, width, height};
+function image(name: string, size: [number, number], phoneSize: [number, number], alt: string): CloudImage {
+    return {
+        src: `/img/cloud/${name}.webp`,
+        full: `/img/cloud/${name}-full.webp`,
+        alt,
+        width: size[0],
+        height: size[1],
+        phone: {src: `/img/cloud/${name}-phone.webp`, width: phoneSize[0], height: phoneSize[1]},
+    };
 }
 
 const NEON: CloudPage = {
@@ -98,8 +107,8 @@ const NEON: CloudPage = {
             gain: 'No connection string to copy, and the whole project in one place.',
             image: image(
                 'neon-import',
-                1310,
-                819,
+                [1310, 819],
+                [602, 397],
                 'Neon import form in Tabularis with the northwind project, the main branch and its enabled services',
             ),
         },
@@ -107,7 +116,7 @@ const NEON: CloudPage = {
             title: 'Find out who is writing',
             text: 'Open Auth, search for "mia" and pick the user. You see the profile, the role and the sessions. From the same tab you can also create users, change a role or delete an account.',
             gain: 'You know who you are answering without opening another dashboard.',
-            image: image('neon-auth', 1129, 706, 'Neon Auth profile of the demo user Mia Berg in Tabularis'),
+            image: image('neon-auth', [1129, 706], [594, 390], 'Neon Auth profile of the demo user Mia Berg in Tabularis'),
         },
         {
             title: 'Ask what went wrong',
@@ -123,8 +132,8 @@ WHERE o.coupon IS NOT NULL
   AND o.discount_pct = 0;`,
             image: image(
                 'neon-ai',
-                1129,
-                706,
+                [1129, 706],
+                [621, 420],
                 'SQL written by a Neon AI Gateway model, with 213 orders and 7,269.23 overpaid in the result grid',
             ),
         },
@@ -141,8 +150,8 @@ WHERE orders.coupon = coupons.code
   AND orders.discount_pct = 0;`,
             image: image(
                 'neon-branch',
-                1129,
-                706,
+                [1129, 706],
+                [623, 420],
                 'The fix and its check on the fix-discounts branch, with zero orders left without a discount',
             ),
         },
@@ -152,8 +161,8 @@ WHERE orders.coupon = coupons.code
             gain: 'You see production change, instead of refreshing until it does.',
             image: image(
                 'neon-live',
-                1376,
-                860,
+                [1376, 860],
+                [562, 453],
                 'Split view on the main branch: the update on the left and a live query with the corrected orders on the right',
             ),
         },
@@ -163,8 +172,8 @@ WHERE orders.coupon = coupons.code
             gain: 'No second tool just to move one file.',
             image: image(
                 'neon-storage',
-                1129,
-                706,
+                [1129, 706],
+                [601, 363],
                 'Neon Storage browser with the corrected invoice listed next to the original in the invoices bucket',
             ),
         },
@@ -174,8 +183,8 @@ WHERE orders.coupon = coupons.code
             gain: 'The ticket ends in the window where it started.',
             image: image(
                 'neon-function',
-                1129,
-                706,
+                [1129, 706],
+                [600, 403],
                 'Invoking the sendinvoice Neon Function, which answers that the email is queued with a total of 116.82',
             ),
         },
@@ -187,22 +196,22 @@ WHERE orders.coupon = coupons.code
             {
                 title: 'Service overview',
                 text: 'See which services a branch has enabled, its database and its Postgres version.',
-                image: image('neon-overview', 1129, 593, 'Neon overview tab listing the status of six services'),
+                image: image('neon-overview', [1129, 593], [540, 588], 'Neon overview tab listing the status of six services'),
             },
             {
                 title: 'Branch management',
                 text: 'Create, rename and delete branches. Each one opens as its own connection, so your tabs on main stay on main.',
-                image: image('neon-branches', 1129, 593, 'Branches tab with the new fix-discounts branch and its parent main'),
+                image: image('neon-branches', [1129, 593], [419, 553], 'Branches tab with the new fix-discounts branch and its parent main'),
             },
             {
                 title: 'AI models',
                 text: 'Try the models of your branch with a short prompt, then pick one for the SQL assistant.',
-                image: image('neon-gateway', 1129, 593, 'AI Gateway tab with the list of models open'),
+                image: image('neon-gateway', [1129, 593], [565, 465], 'AI Gateway tab with the list of models open'),
             },
             {
                 title: 'Function editor',
                 text: 'Write a function in TypeScript, check it and deploy it. Logs and environment variables are in the same tab.',
-                image: image('neon-editor', 1129, 593, 'TypeScript source of the sendinvoice function in the editor'),
+                image: image('neon-editor', [1129, 593], [650, 383], 'TypeScript source of the sendinvoice function in the editor'),
             },
         ],
     },
@@ -317,8 +326,8 @@ const SUPABASE: CloudPage = {
             gain: 'Working connection settings from the first try.',
             image: image(
                 'supabase-import',
-                1310,
-                819,
+                [1310, 819],
+                [602, 460],
                 'Supabase import form in Tabularis with the trailbook project and the Session pooler selected',
             ),
         },
@@ -328,8 +337,8 @@ const SUPABASE: CloudPage = {
             gain: 'You rule out an outage before looking anywhere else.',
             image: image(
                 'supabase-overview',
-                1129,
-                706,
+                [1129, 706],
+                [564, 407],
                 'Supabase overview tab with six healthy services, the region and the Postgres version',
             ),
         },
@@ -339,8 +348,8 @@ const SUPABASE: CloudPage = {
             gain: 'The warning sits next to the table it talks about.',
             image: image(
                 'supabase-advisors',
-                1376,
-                860,
+                [1376, 860],
+                [500, 273],
                 'Security advisor reporting that row level security is disabled on public.emergency_contacts',
             ),
         },
@@ -359,8 +368,8 @@ CREATE POLICY
   );`,
             image: image(
                 'supabase-fix',
-                1129,
-                706,
+                [1129, 706],
+                [594, 374],
                 'Both row level security statements executed successfully in the Tabularis console',
             ),
         },
@@ -372,8 +381,8 @@ CREATE POLICY
   ON hikes (trail_id, hiked_on DESC);`,
             image: image(
                 'supabase-explain',
-                1316,
-                822,
+                [1316, 822],
+                [581, 252],
                 'Visual EXPLAIN of the slow query, with one sequential scan and an execution time of 25.78 ms',
             ),
         },
@@ -386,8 +395,8 @@ SET public = false
 WHERE id = 'id-documents';`,
             image: image(
                 'supabase-storage',
-                1129,
-                706,
+                [1129, 706],
+                [449, 236],
                 'Storage tab after the fix, with trail-photos public and id-documents private',
             ),
         },
@@ -397,8 +406,8 @@ WHERE id = 'id-documents';`,
             gain: 'Open endpoints are a decision, not a surprise.',
             image: image(
                 'supabase-functions',
-                1129,
-                706,
+                [1129, 706],
+                [551, 148],
                 'Edge Functions tab with JWT verification on for trail-weather and off for share-card',
             ),
         },
@@ -410,22 +419,22 @@ WHERE id = 'id-documents';`,
             {
                 title: 'Performance advisor',
                 text: 'Foreign keys without an index, indexes that no query has used, and a link to the advice for each one.',
-                image: image('supabase-performance', 1129, 593, 'Performance advisor listing an unindexed foreign key'),
+                image: image('supabase-performance', [1129, 593], [600, 380], 'Performance advisor listing an unindexed foreign key'),
             },
             {
                 title: 'Visual EXPLAIN, after the fix',
                 text: 'Run it again after a change and compare. Here an index scan has replaced the scan of the whole table.',
-                image: image('supabase-explain-fast', 1410, 740, 'Visual EXPLAIN with an index scan and 2.17 ms execution'),
+                image: image('supabase-explain-fast', [1410, 740], [581, 252], 'Visual EXPLAIN with an index scan and 2.17 ms execution'),
             },
             {
                 title: 'Table data',
                 text: 'Browse, filter and edit rows. Sensitive columns such as phone numbers are masked on screen.',
-                image: image('supabase-table', 1129, 593, 'The emergency_contacts table with a masked phone column'),
+                image: image('supabase-table', [1129, 593], [422, 449], 'The emergency_contacts table with a masked phone column'),
             },
             {
                 title: 'A clean report',
                 text: 'Refresh the advisors after every fix, until there is nothing left to report.',
-                image: image('supabase-clean', 1440, 756, 'Security advisor showing no issues after the fix'),
+                image: image('supabase-clean', [1440, 756], [400, 224], 'Security advisor showing no issues after the fix'),
             },
         ],
     },

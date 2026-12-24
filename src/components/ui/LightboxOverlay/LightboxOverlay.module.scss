@@ -49,3 +49,44 @@
     color: rgba(255, 255, 255, 0.7);
     font-size: 0.85rem;
 }
+
+.pannable {
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow: auto;
+    overscroll-behavior: contain;
+
+    // Auto margins center the image without hiding its start when it is larger than the screen.
+    .img {
+        flex-shrink: 0;
+        max-width: none;
+        max-height: none;
+        margin: auto;
+        border-radius: 0;
+    }
+
+    .close,
+    .footer {
+        position: fixed;
+        background: rgba(0, 0, 0, 0.7);
+    }
+
+    .close {
+        width: 2.75rem;
+        height: 2.75rem;
+        color: white;
+    }
+
+    .footer {
+        left: 50%;
+        transform: translateX(-50%);
+        padding: var(--space-2) var(--space-4);
+        border-radius: var(--radius-md);
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    .counter {
+        color: white;
+    }
+}

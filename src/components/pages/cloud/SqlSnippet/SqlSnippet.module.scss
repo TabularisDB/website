@@ -37,6 +37,10 @@
     font-size: 0.75rem;
     font-weight: 600;
     color: var(--color-text-secondary);
+
+    @media (pointer: coarse) {
+        padding-block: 0;
+    }
 }
 
 .copy {
@@ -45,6 +49,11 @@
     border-radius: var(--radius-sm);
     color: var(--color-text-secondary);
     cursor: pointer;
+
+    // A 44px target for fingers.
+    @media (pointer: coarse) {
+        padding: 0.875rem;
+    }
 
     &:hover {
         color: var(--color-text-primary);
