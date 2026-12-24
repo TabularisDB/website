@@ -1,3 +1,4 @@
+import clsx from 'clsx';
 import Image from 'next/image';
 import styles from './LightboxOverlay.module.scss';
 import {ArrowLeft, ArrowRight} from 'lucide-react';
@@ -8,6 +9,8 @@ interface LightboxOverlayProps {
     alt: string;
     hasMultiple: boolean;
     counter?: string;
+    /** Shows the image at its natural size and lets the reader scroll around it. */
+    pannable?: boolean;
     onClose: () => void;
     onPrev: () => void;
     onNext: () => void;
@@ -20,6 +23,7 @@ export function LightboxOverlay({
     alt,
     hasMultiple,
     counter,
+    pannable = false,
     onClose,
     onPrev,
     onNext,
@@ -27,7 +31,12 @@ export function LightboxOverlay({
     onTouchEnd,
 }: LightboxOverlayProps) {
     return (
-        <div className={styles.overlay} onClick={onClose} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div
+            className={clsx(styles.overlay, pannable && styles.pannable)}
+            onClick={onClose}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+        >
             {hasMultiple && (
                 <button
                     type="button"

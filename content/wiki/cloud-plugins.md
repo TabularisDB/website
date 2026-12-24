@@ -13,7 +13,7 @@ Both plugins are previews. For SQL alone, the [PostgreSQL plugin](/wiki/connecti
 
 ![Neon overview in Tabularis with the status of the branch services](/img/cloud/neon-overview.webp)
 
-Create a branch, test a migration on a full copy of your data, then run the tested SQL on main. The plugin also opens Auth, Storage, Functions and Realtime, and lets [Tabularis AI](/wiki/ai-assistant) use the models of your Neon branch.
+Manage your Auth users, test changes on a branch with a full copy of your data, and watch rows update in a live query. Storage and Functions open next to your tables too, and [Tabularis AI](/wiki/ai-assistant) can use the models of your Neon branch.
 
 <p><a class="post-button" href="/cloud/neon">See Neon in Tabularis</a> <a class="post-button" href="https://console.neon.tech/signup" target="_blank" rel="noopener noreferrer">Sign up for Neon</a></p>
 

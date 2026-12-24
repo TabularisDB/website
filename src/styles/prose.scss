@@ -181,6 +181,12 @@
         }
     }
 
+    p:has(> .post-button + .post-button) {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+    }
+
     .holiday-donation {
         @include holiday-donation($stack-at: 767px);
 

@@ -3,13 +3,11 @@ import type {RelatedLink} from '@/lib/seo/seoRelated';
 import Link from 'next/link';
 
 export interface CloudImage {
-    /** Close-up shown in the page. */
+    /** Whole window, shown in the page and when the image is enlarged. */
     src: string;
-    /** Whole window, shown when the image is enlarged. */
-    full: string;
+    /** Part of the window that carries the step, shown at full size when a phone enlarges the image. */
+    close: string;
     alt: string;
-    width: number;
-    height: number;
 }
 
 export interface CloudStep {
@@ -54,143 +52,125 @@ export interface CloudPage {
     related: RelatedLink[];
 }
 
-function image(name: string, width: number, height: number, alt: string): CloudImage {
-    return {src: `/img/cloud/${name}.webp`, full: `/img/cloud/${name}-full.webp`, alt, width, height};
+function image(name: string, alt: string): CloudImage {
+    return {src: `/img/cloud/${name}.webp`, close: `/img/cloud/${name}-close.webp`, alt};
 }
 
 const NEON: CloudPage = {
     slug: 'neon',
     name: 'Neon',
     logo: '/img/cloud/neon.svg',
-    title: 'Test the migration before production does',
-    metaTitle: 'Neon in Tabularis: test migrations on a branch',
+    title: 'Your Neon services, next to your tables',
+    metaTitle: 'Neon in Tabularis: branches, Auth, AI, Storage, Functions',
     description:
-        'Create a Neon branch from Tabularis, run a risky migration on a full copy of your data, and bring only the tested SQL back to main. Auth, Storage, Realtime and the AI Gateway open next to your tables.',
+        'Import a Neon project into Tabularis and work on it in one window. Create branches, manage Auth users, watch live queries, move files, deploy functions and let the AI models of your branch write the SQL.',
     signupUrl: 'https://console.neon.tech/signup',
     pluginUrl: 'https://registry.tabularis.dev/plugins/neon',
     video: {
-        title: 'Test a migration on a Neon branch with Tabularis',
+        title: 'Neon in Tabularis: Auth, AI, branches, live queries, files and functions',
         src: '/videos/cloud/neon.mp4',
         poster: '/videos/cloud/neon.jpg',
-        length: '1:16',
-        duration: 'PT1M16S',
-        uploadDate: '2026-12-23',
+        length: '1:37',
+        duration: 'PT1M37S',
+        uploadDate: '2026-12-24',
         transcript: [
-            'Every migration looks safe... until it meets real data.',
-            'Connect Neon to Tabularis and pick your project. Your Postgres database opens with branches, Auth, Storage, and the AI Gateway right beside it.',
-            'Our shop needs a discount column on its orders. Instead of trying that on production, create a branch. In a few seconds you have a full copy: same schema, same data.',
-            "Run the migration there... and it fails. Some orders use a coupon that the script never mapped. On production, that's an incident. Here, it's a lesson.",
-            'One query finds it: FRIENDS20, on 187 orders. Add the missing line, run it again, and every coupon gets its discount.',
-            "Your main branch was never touched. Switch back, run the script you've already tested, and this time it just works.",
-            'Need a report? Tabularis AI writes the SQL, using the models of your own Neon branch.',
-            'Neon and Tabularis. Branch it. Test it. Ship it.',
+            'A customer writes: "I used my discount code, but I paid full price." To answer, you open the Neon console, a SQL client, a file browser, a terminal, an AI chat. Or... just one window.',
+            "Connect your Neon account, pick the project, and import it. There's no connection string to copy.",
+            'First, find the customer. Neon Auth sits right next to your tables. Search a name, and open the profile.',
+            'What went wrong? Tabularis AI can run on the models of your own Neon branch. Ask in plain English, and it writes the SQL for you. The answer: 213 orders lost their discount.',
+            'How do you fix that, without risking production? Create a branch: a full copy of your database, in seconds. Run the fix there first, and check it. Not a single order left without its discount.',
+            'Now run it for real. The fix on the left... and on the right, a live query on production. The orders correct themselves in front of you. No refresh.',
+            'The customer also needs a corrected invoice. Upload it to Neon Storage, right next to the old one.',
+            'Then call a Neon Function to queue the invoice email. The response shows the new total.',
+            'Users, branches, files, functions: all in one window. Neon, in Tabularis.',
         ],
     },
     scenario: {
-        title: 'One script, one forgotten coupon',
-        text: 'acme-shop is a demo store with 2,600 orders. It needs a discount percentage on every order that used a coupon. The script looks right, but it misses one code. This is what happened when we ran it.',
+        title: 'What you can do with the plugin',
+        text: 'Every step uses a different part of your Neon project. Follow them in order, or open only the service you need. The screenshots come from a demo shop, so the names and numbers in them are examples.',
     },
     steps: [
         {
-            title: 'Import the project',
-            text: 'Connect your Neon account, choose a project and a branch, and import it. Tabularis builds the connection for you. Branches, Auth users and Storage buckets then sit in the Explorer next to your tables.',
-            gain: 'No connection string to copy, and the whole project in one window.',
-            image: image(
-                'neon-import',
-                900,
-                563,
-                'Neon import form in Tabularis with the acme-shop project, the main branch and its enabled services',
-            ),
+            title: 'Import your project',
+            text: 'Connect your Neon account, choose a project and a branch, and import it. Tabularis builds the connection. Branches, Auth, Storage, Functions, Realtime and the AI Gateway then sit in the Explorer, above your tables.',
+            gain: 'No connection string to copy.',
+            image: image('neon-import', 'Neon import form in Tabularis with the northwind project, the main branch and its enabled services'),
         },
         {
-            title: 'Create a branch',
-            text: 'Name it, keep main as the parent and click Create branch. Ours was ready in about three seconds, with the same schema and the same 2,600 orders. It opens as a separate connection, so your tabs on main stay on main.',
-            gain: 'A full copy of the real data, with production left alone.',
-            image: image(
-                'neon-branch',
-                900,
-                562,
-                'Branches tab with the new checkout-discounts branch ready and main as its parent',
-            ),
+            title: 'Manage your users',
+            text: 'Open Auth and search the people who signed up to your app. Each one has a profile, a role and a list of sessions. From the same tab you can create users, change a role or delete an account.',
+            gain: 'No second dashboard to look up an account.',
+            image: image('neon-auth', 'Neon Auth in Tabularis, with the profile, role and sessions of a demo user'),
         },
         {
-            title: 'Let it fail on the branch',
-            text: 'The migration adds a column that cannot be null and fills it from the coupon code. It stops with a not-null violation: some orders use a coupon the script does not know. A test database without that coupon would have let it through.',
-            gain: 'The mistake costs you a minute, not an incident.',
-            image: image(
-                'neon-error',
-                980,
-                612,
-                'The migration on the checkout-discounts branch failing with a not-null constraint error on discount_pct',
-            ),
-        },
-        {
-            title: 'Find the gap and close it',
-            text: 'Group the orders by coupon and the cause is on screen: FRIENDS20, on 187 orders. Add the missing line and run it again. 1,038 orders are updated, at 10, 15 or 20 percent.',
-            gain: 'You check the result with a query, on the data you are going to ship to.',
-            sql: `ALTER TABLE orders
-  ADD COLUMN discount_pct numeric(5,2) NOT NULL DEFAULT 0;
-
-UPDATE orders
-SET discount_pct = CASE coupon
-  WHEN 'WELCOME10' THEN 10
-  WHEN 'SPRING15'  THEN 15
-  WHEN 'FRIENDS20' THEN 20
-END
-WHERE coupon IS NOT NULL;`,
-            image: image(
-                'neon-verified',
-                960,
-                600,
-                'Corrected migration and a result grid with 10, 15 and 20 percent for the three coupons',
-            ),
-        },
-        {
-            title: 'Run the tested script on main',
-            text: 'The main branch did not change while you worked. Switch back to it and run the corrected script. It goes through the first time and updates 1,038 rows, the same number you saw on the branch.',
-            gain: 'The SQL that reaches production has already run once.',
-            image: image(
-                'neon-main',
-                1180,
-                737,
-                'The corrected script on the main branch, executed successfully with 1,038 rows affected',
-            ),
-        },
-        {
-            title: 'Ask for the report',
-            text: 'Type "Net revenue per coupon after discount" and a model from your own Neon branch writes the query. It took about three seconds here. The model receives your prompt and the database schema, and you see the SQL together with its result.',
+            title: 'Ask for a query in plain English',
+            text: 'Describe what you want to know, and a model from your Neon branch writes the SQL in the editor. Read it, run it, and the result opens below. Here we asked how many orders have a coupon but no discount, and how much those customers overpaid.',
             gain: 'No separate AI key. Neon bills the usage to your project.',
-            image: image(
-                'neon-ai',
-                900,
-                562,
-                'SQL written by a Neon AI Gateway model, with net revenue for the three coupons in the result grid',
-            ),
+            sql: `SELECT
+    COUNT(*) AS order_count,
+    SUM(o.subtotal * c.percent / 100.0)
+      AS total_overpaid
+FROM orders o
+JOIN coupons c ON o.coupon = c.code
+WHERE o.coupon IS NOT NULL
+  AND o.discount_pct = 0;`,
+            image: image('neon-ai', 'SQL written by a Neon AI Gateway model, with 213 orders and 7,269.23 overpaid in the result grid'),
+        },
+        {
+            title: 'Test changes on a branch',
+            text: 'A branch is a copy of your database, with the same schema and the same data. Ours was ready in about five seconds. Run an update or a migration there, check the result and keep the SQL that works. This one adds the discounts that were missing.',
+            gain: 'Production does not change while you test.',
+            sql: `UPDATE orders
+SET discount_pct = coupons.percent,
+    total = round(subtotal
+    * (1 - coupons.percent / 100.0), 2)
+FROM coupons
+WHERE orders.coupon = coupons.code
+  AND orders.discount_pct = 0;`,
+            image: image('neon-branch', 'An update and a query that checks it, both run on a test branch, with zero orders left without a discount'),
+        },
+        {
+            title: 'Watch your data change live',
+            text: 'Start a live query in Realtime and its rows update by themselves when the data changes. Split the window to run SQL on the left and see the effect on the right. Neon Realtime is in beta and needs Postgres 18 or newer.',
+            gain: 'You see what a change does without refreshing.',
+            image: image('neon-live', 'Split view with an SQL update on the left and a live query showing the updated orders on the right'),
+        },
+        {
+            title: 'Browse and upload files',
+            text: 'Open a bucket in Storage to list its files. Upload a new one, download or delete the ones you have, and read or edit short text files in the same tab.',
+            gain: 'No second tool just to move one file.',
+            image: image('neon-storage', 'Neon Storage in Tabularis, listing the text files of a bucket called invoices'),
+        },
+        {
+            title: 'Call your functions',
+            text: 'Choose a Neon Function, write the request and send it. The status and the response appear right below. The function in the screenshot takes an order number and queues the invoice email.',
+            gain: 'No terminal needed to test an endpoint.',
+            image: image('neon-function', 'A request sent to a Neon Function, with status 200 and a JSON response that says the email is queued'),
         },
     ],
     services: {
-        title: 'The rest of your Neon project, same window',
-        text: 'Each service opens as a tab, so you can check a user or a file without leaving your query.',
+        title: 'More that comes with the plugin',
+        text: 'Each service opens as a tab next to your queries, on the branch you imported.',
         items: [
             {
                 title: 'Service overview',
                 text: 'See which services a branch has enabled, its database and its Postgres version.',
-                image: image('neon-overview', 1129, 593, 'Neon overview tab listing the status of six services'),
+                image: image('neon-overview', 'Neon overview tab listing the status of six services'),
             },
             {
-                title: 'Auth',
-                text: 'Search users, read their profiles and sessions, create or delete them and change their role.',
-                image: image('neon-auth', 1129, 593, 'Neon Auth directory with six demo users'),
+                title: 'Branch management',
+                text: 'Create, rename and delete branches. Each one opens as its own connection, so your tabs on main stay on main.',
+                image: image('neon-branches', 'Branches tab with the new fix-discounts branch and its parent main'),
             },
             {
-                title: 'Storage',
-                text: 'Browse a bucket, upload files up to 10 GiB and download the originals.',
-                image: image('neon-storage', 1000, 525, 'Neon Storage browser listing the product-images bucket'),
+                title: 'AI models',
+                text: 'Try the models of your branch with a short prompt, then pick one for the SQL assistant.',
+                image: image('neon-gateway', 'AI Gateway tab with the list of models open'),
             },
             {
-                title: 'Realtime',
-                text: 'Keep a query subscribed and see its rows change as data is committed. Neon Realtime is in beta and needs Postgres 18 or newer.',
-                image: image('neon-realtime', 1129, 593, 'Live query on orders by status, updating in Tabularis'),
+                title: 'Function editor',
+                text: 'Write a function in TypeScript, check it and deploy it. Logs and environment variables are in the same tab.',
+                image: image('neon-editor', 'TypeScript source of the sendinvoice function in the editor'),
             },
         ],
     },
@@ -230,8 +210,7 @@ WHERE coupon IS NOT NULL;`,
             question: 'What is still missing?',
             answer: (
                 <>
-                    The visual controls that change tables and columns are off, so schema changes go through SQL as in
-                    the example above. The{' '}
+                    The visual controls that change tables and columns are off, so schema changes go through SQL. The{' '}
                     <a
                         href="https://github.com/TabularisDB/neon-plugin#features-and-current-limits"
                         target="_blank"
@@ -255,8 +234,8 @@ WHERE coupon IS NOT NULL;`,
         },
     ],
     closing: {
-        title: 'Try your next migration on a branch',
-        text: 'Create a Neon project, import it into Tabularis and break things where it is safe.',
+        title: 'Bring your Neon project into Tabularis',
+        text: 'Create a project, or import the one you have, and keep the database, the users, the files and the functions in one window.',
     },
     related: [
         {href: '/cloud/supabase', label: 'Supabase in Tabularis'},
@@ -270,126 +249,115 @@ const SUPABASE: CloudPage = {
     slug: 'supabase',
     name: 'Supabase',
     logo: '/img/cloud/supabase.svg',
-    title: 'Find the exposed table before launch day',
-    metaTitle: 'Supabase in Tabularis: find and fix exposed tables',
+    title: 'See what needs fixing in your Supabase project',
+    metaTitle: 'Supabase in Tabularis: advisors, health, Storage, functions',
     description:
-        'Import a Supabase project into Tabularis, read its security advisors next to your tables, and close an exposed table with two SQL statements. The warning, the data and the fix stay in one window.',
+        'Import a Supabase project into Tabularis and check service health, exposed tables, slow queries, public files and open functions. The answers sit next to your data, where you can fix what you find with SQL.',
     signupUrl: 'https://supabase.com/dashboard/sign-up',
     pluginUrl: 'https://registry.tabularis.dev/plugins/supabase',
     video: {
-        title: 'Find and fix an exposed Supabase table with Tabularis',
+        title: 'Supabase in Tabularis: five checks for your project',
         src: '/videos/cloud/supabase.mp4',
         poster: '/videos/cloud/supabase.jpg',
-        length: '1:11',
-        duration: 'PT1M11S',
-        uploadDate: '2026-12-23',
+        length: '1:31',
+        duration: 'PT1M31S',
+        uploadDate: '2026-12-24',
         transcript: [
-            'Launch day is close. Is every table in your Supabase project really protected?',
-            'Connect your account in Tabularis, pick the project, and import it. The Session pooler is already selected, so it works on IPv4 networks too.',
-            'The overview shows every service at a glance: database, Auth, Realtime, Storage. All healthy.',
-            "But healthy isn't the same as safe. Advisors reports one error: a public table, with row level security turned off.",
-            "Open it, and you see what's at stake. 180 emergency contacts, names and phone numbers, that anyone with the project's public key could read.",
-            'The fix is two statements, in the same window. Turn on row level security, and let people read only their own contacts.',
-            'Refresh Advisors. No issues found. The warning, the data, and the fix: all in one place.',
-            'Supabase and Tabularis. Find the gap before your users do.',
+            "Your app works. You launch tomorrow. But do you know what a stranger can read? Or what gets slow, once real users show up? Let's check.",
+            'Connect your Supabase account, and import the project. The pooler that works on any network is already picked for you.',
+            "Is everything running? Database, Auth, Realtime, Storage: all healthy. But healthy isn't the same as ready.",
+            'What can strangers read? Advisors found a public table with no row level security. Open it: 180 emergency contacts, names and phone numbers. Two statements lock it down. Refresh... and the error is gone.',
+            'What will be slow? Advisors flags a missing index. And Visual Explain shows what it costs: a scan of the whole table, just to show twenty hikes. Add the index, run it again: twelve times faster.',
+            'Which files are public? Trail photos should be. ID documents, definitely not. One line of SQL makes that bucket private.',
+            "And which functions answer without a login? This one does. It's a public share link, so that's fine. But now, you know.",
+            'Five checks, one window, before launch day. Supabase, in Tabularis.',
         ],
     },
     scenario: {
-        title: 'A healthy project with an open door',
-        text: 'trailbook is a demo hiking app, almost ready to launch. Every service is up. One table was created without row level security, and it holds the emergency contacts. This is how we found it and closed it.',
+        title: 'Five checks for any project',
+        text: 'Import the project, then look at its health, security, speed, files and functions. Repeat the checks whenever something changes. The screenshots come from a demo hiking app, so the names and numbers in them are examples.',
     },
     steps: [
         {
-            title: 'Import the project',
+            title: 'Import your project',
             text: 'Connect your account with a personal access token, choose the project and enter the database password. The Session pooler is already selected because it works on IPv4 networks. The direct connection is there if you need it.',
             gain: 'Working connection settings from the first try.',
-            image: image(
-                'supabase-import',
-                900,
-                563,
-                'Supabase import form in Tabularis with the trailbook project and the Session pooler selected',
-            ),
+            image: image('supabase-import', 'Supabase import form in Tabularis with the trailbook project and the Session pooler selected'),
         },
         {
-            title: 'Check the services',
-            text: 'Database, connection pooler, Auth, Data API, Realtime and Storage report their live status in one tab. All six are healthy, but that says nothing about who can read what.',
-            gain: 'You can rule out an outage before looking anywhere else.',
-            image: image(
-                'supabase-overview',
-                1129,
-                706,
-                'Supabase overview tab with six healthy services, the region and the Postgres version',
-            ),
+            title: 'Is everything running?',
+            text: 'Database, connection pooler, Auth, Data API, Realtime and Storage report their live status in one tab, with the region and the Postgres version. Start here when your app does not respond.',
+            gain: 'You rule out an outage before looking anywhere else.',
+            image: image('supabase-overview', 'Supabase overview tab with six healthy services, the region and the Postgres version'),
         },
         {
-            title: 'Read the advisors',
-            text: 'The Supabase database linter reports one error: public.emergency_contacts is public, and row level security is not enabled on it.',
-            gain: 'The warning appears next to the table it talks about.',
-            image: image(
-                'supabase-advisors',
-                960,
-                600,
-                'Security advisors reporting that row level security is disabled on public.emergency_contacts',
-            ),
+            title: 'What can strangers read?',
+            text: "The security advisor lists risks such as a public table without row level security. Anyone with your project's public key may be able to read a table like that. Each finding names the table and links to the fix.",
+            gain: 'The warning sits next to the table it talks about.',
+            image: image('supabase-advisors', 'Security advisor reporting that row level security is disabled on public.emergency_contacts'),
         },
         {
-            title: 'See what is at stake',
-            text: "Open the table from the Explorer: 180 rows, each with a hiker, a contact name and a phone number. Tabularis masks the phone column on screen. The Data API did not: with the project's public key, it returned all 180 rows.",
-            gain: 'You judge the risk from the data, not from a rule name.',
-            image: image(
-                'supabase-table',
-                1040,
-                650,
-                'The emergency_contacts table with invented names and a masked phone column',
-            ),
-        },
-        {
-            title: 'Fix it with SQL',
-            text: 'Turn on row level security, then add one policy. Signed-in hikers read their own contacts. Everyone else reads nothing.',
+            title: 'Close an open table',
+            text: 'Turn on row level security and add a policy that says who can read what. In this example, signed-in users read their own contacts and everyone else reads nothing. Refresh the advisor and the error is gone.',
             gain: 'The fix is plain SQL, ready to go into your migrations.',
-            sql: `ALTER TABLE emergency_contacts ENABLE ROW LEVEL SECURITY;
+            sql: `ALTER TABLE emergency_contacts
+  ENABLE ROW LEVEL SECURITY;
 
-CREATE POLICY "Hikers read their own contacts"
+CREATE POLICY
+  "Hikers read their own contacts"
   ON emergency_contacts FOR SELECT
-  TO authenticated
-  USING ((SELECT auth.uid()) = profile_id);`,
-            image: image(
-                'supabase-fix',
-                1100,
-                687,
-                'Both row level security statements executed successfully in the Tabularis console',
-            ),
+  TO authenticated USING (
+    (SELECT auth.uid()) = profile_id
+  );`,
+            image: image('supabase-fix', 'Both row level security statements executed successfully in the Tabularis console'),
         },
         {
-            title: 'Check again',
-            text: 'Refresh Advisors: no issues found. We also asked the Data API again with the same public key. It returned 0 contacts, and the public list of trails still worked.',
-            gain: 'You launch knowing the table is closed.',
-            image: image('supabase-clean', 960, 600, 'Security advisors showing no issues after the fix'),
+            title: 'What will be slow?',
+            text: 'The performance advisor flags foreign keys without an index. Visual EXPLAIN shows what a query costs without one: a scan of the whole table. Add the index, run it again and compare. The query in the screenshot went from 25.78 ms to 2.17 ms.',
+            gain: 'You find it before your users do.',
+            sql: `CREATE INDEX hikes_trail_recent_idx
+  ON hikes (trail_id, hiked_on DESC);`,
+            image: image('supabase-explain', 'Visual EXPLAIN of the slow query, with one sequential scan and an execution time of 25.78 ms'),
+        },
+        {
+            title: 'Which files are public?',
+            text: 'The Storage tab lists your buckets and tells you which ones serve files without authentication. That is right for photos on a public page and wrong for private documents. One UPDATE makes a bucket private.',
+            gain: 'You find the wrong bucket before someone else does.',
+            sql: `UPDATE storage.buckets
+SET public = false
+WHERE id = 'id-documents';`,
+            image: image('supabase-storage', 'Storage tab after the fix, with trail-photos public and id-documents private'),
+        },
+        {
+            title: 'Which functions skip the login?',
+            text: 'The Edge Functions tab shows the status, the version and the JWT check of every deployed function. Without that check, a function can be called without a login. That is fine for a public share link, and worth a look anywhere else.',
+            gain: 'Open endpoints are a decision, not a surprise.',
+            image: image('supabase-functions', 'Edge Functions tab with JWT verification on for trail-weather and off for share-card'),
         },
     ],
     services: {
-        title: 'More of your Supabase project, same window',
-        text: 'Service tabs only read, so looking around never changes your project. Each one links to the matching dashboard page.',
+        title: 'More that comes with the plugin',
+        text: 'Service tabs only read, so looking around never changes your project. Preview and persistent branches are listed too, if your Supabase plan includes them.',
         items: [
             {
-                title: 'Performance advisors',
-                text: 'The linter also points out performance problems, such as indexes that no query has used.',
-                image: image('supabase-performance', 1000, 525, 'Performance advisors listing unused indexes'),
+                title: 'Performance advisor',
+                text: 'Foreign keys without an index, indexes that no query has used, and a link to the advice for each one.',
+                image: image('supabase-performance', 'Performance advisor listing an unindexed foreign key'),
             },
             {
-                title: 'Visual EXPLAIN',
-                text: 'Run EXPLAIN ANALYZE on a query and see which step takes the time.',
-                image: image('supabase-explain', 1296, 680, 'Visual EXPLAIN diagram of a query on hikes and trails'),
+                title: 'Visual EXPLAIN, after the fix',
+                text: 'Run it again after a change and compare. Here an index scan has replaced the scan of the whole table.',
+                image: image('supabase-explain-fast', 'Visual EXPLAIN with an index scan and 2.17 ms execution'),
             },
             {
-                title: 'Edge Functions',
-                text: 'Deployed functions with their status, their version and whether they verify the JWT.',
-                image: image('supabase-functions', 1129, 593, 'Edge Functions tab with two active functions'),
+                title: 'Table data',
+                text: 'Browse, filter and edit rows. Sensitive columns such as phone numbers are masked on screen.',
+                image: image('supabase-table', 'The emergency_contacts table with a masked phone column'),
             },
             {
-                title: 'Storage',
-                text: 'Your buckets, and which of them serve files without authentication.',
-                image: image('supabase-storage', 1200, 630, 'Storage tab with one public and one private bucket'),
+                title: 'A clean report',
+                text: 'Refresh the advisors after every fix, until there is nothing left to report.',
+                image: image('supabase-clean', 'Security advisor showing no issues after the fix'),
             },
         ],
     },
@@ -427,7 +395,7 @@ CREATE POLICY "Hikers read their own contacts"
         },
     ],
     closing: {
-        title: 'Check your project before you launch',
+        title: 'Check your Supabase project in Tabularis',
         text: 'Create a Supabase project, or import the one you have, and see what the advisors say.',
     },
     related: [

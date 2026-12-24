@@ -36,4 +36,11 @@
     justify-content: center;
     gap: var(--space-3);
     margin-top: var(--space-5);
+
+    @media (max-width: 480px) {
+        flex-direction: column;
+        width: 100%;
+        max-width: 20rem;
+        margin-inline: auto;
+    }
 }
