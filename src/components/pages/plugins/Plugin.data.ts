@@ -41,6 +41,7 @@ export const PLUGIN_ICONS: Record<string, string | null> = {
     meilisearch: 'meilisearch',
     influxdb: 'influxdb',
     etcd: 'etcd',
+    neo4j: 'neo4j',
 };
 
 export function getPluginIcon(id: string): string | null {
