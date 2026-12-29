@@ -66,7 +66,7 @@ Only Tabularis ships first-class notebooks: SQL cells, markdown, inline results,
 
 ### AI and MCP
 
-Tabularis is MCP-native. Claude, Cursor, and other MCP-compatible clients can operate against your desktop-managed connections directly.
+Tabularis is MCP-native. Claude, Grok Build, and other MCP-compatible clients can operate against your desktop-managed connections directly.
 
 ![Tabularis MCP setup](/img/tabularis-mcp-server.png)
 

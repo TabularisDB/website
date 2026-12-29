@@ -21,7 +21,7 @@ It runs natively on macOS, Linux, and Windows — same shortcuts, same UX on eve
 
 Workbench is a legitimate tool with deep MySQL history. It also shows its age: heavy Qt UI, slow startup, dated editor, and a workflow shaped around classic admin tasks rather than modern developer flow.
 
-If your daily work is closer to "open, connect, query, iterate" — and sometimes "hand this to Claude or Cursor" — the friction adds up.
+If your daily work is closer to "open, connect, query, iterate" — and sometimes "hand this to Claude or Grok Build" — the friction adds up.
 
 ## What you get with Tabularis
 
@@ -76,7 +76,7 @@ Workbench has no notebooks. This is one of the biggest workflow upgrades: keep S
 
 ### AI and MCP
 
-Workbench does not ship MCP. Tabularis does. Claude, Cursor, and other MCP clients can operate against your schema directly.
+Workbench does not ship MCP. Tabularis does. Claude, Grok Build, and other MCP clients can operate against your schema directly.
 
 ![MCP integration](/img/tabularis-mcp-server.png)
 

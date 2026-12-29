@@ -55,7 +55,7 @@ Tabularis treats notebooks as a core surface: SQL cells, markdown, inline result
 
 ### 3. MCP and AI direction
 
-Tabularis exposes schema and queries through MCP so Claude, Cursor, and other MCP-compatible tools can work against your real desktop-managed connections — no glue scripts.
+Tabularis exposes schema and queries through MCP so Claude, Grok Build, and other MCP-compatible tools can work against your real desktop-managed connections — no glue scripts.
 
 ![Tabularis MCP modal for AI client integration](/img/tabularis-mcp-server.png)
 

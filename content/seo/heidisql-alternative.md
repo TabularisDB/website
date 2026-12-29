@@ -61,7 +61,7 @@ Tabularis treats database support and integrations as a plugin surface — usefu
 
 ### 5. MCP and AI
 
-Tabularis exposes schema and queries through MCP so Claude, Cursor, and other MCP-compatible tools operate against your real connections.
+Tabularis exposes schema and queries through MCP so Claude, Grok Build, and other MCP-compatible tools operate against your real connections.
 
 ![Tabularis MCP integration](/img/tabularis-mcp-server.png)
 

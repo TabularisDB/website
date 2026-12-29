@@ -19,7 +19,7 @@ It runs as a real desktop app on Apple Silicon and Intel, not a browser tab or W
 
 ## Why a native Mac app matters
 
-Most PostgreSQL work on macOS happens next to other developer tools: the terminal, an editor, a browser, and sometimes Claude or Cursor. You want your database client to feel like it belongs in that stack — keyboard shortcuts that follow macOS conventions, a fast launch, sensible window management, and native drag-and-drop.
+Most PostgreSQL work on macOS happens next to other developer tools: the terminal, an editor, a browser, and sometimes Claude or Grok Build. You want your database client to feel like it belongs in that stack — keyboard shortcuts that follow macOS conventions, a fast launch, sensible window management, and native drag-and-drop.
 
 Tabularis is built on Tauri, so the desktop bundle stays small and feels native on macOS.
 
@@ -31,7 +31,7 @@ Tabularis is built on Tauri, so the desktop bundle stays small and feels native 
 - **Multi-environment** workflow — local, staging, production over SSH
 - **Multi-schema** PostgreSQL setups that should not be flattened into one view
 - **Reusable analysis** — notebooks instead of scattered snippets
-- **AI-assisted workflows** via MCP with Claude, Cursor, or similar tools
+- **AI-assisted workflows** via MCP with Claude, Grok Build, or similar tools
 
 ## Not the best fit
 
@@ -64,7 +64,7 @@ When ad-hoc SQL becomes recurring analysis, notebooks keep SQL cells, markdown, 
 
 ### MCP for AI tools
 
-Expose PostgreSQL schema and queries to Claude, Cursor, and other MCP-compatible clients through Tabularis — no glue scripts.
+Expose PostgreSQL schema and queries to Claude, Grok Build, and other MCP-compatible clients through Tabularis — no glue scripts.
 
 ![MCP integration](/img/tabularis-mcp-server.png)
 
@@ -78,7 +78,7 @@ Open the connection manager, set up an SSH tunnel, pick PostgreSQL, and connect.
 
 Create a notebook, parameterize the query, rerun it weekly, and keep the markdown explanation inline.
 
-### Pairing with Claude or Cursor
+### Pairing with Claude or Grok Build
 
 Enable MCP in Tabularis so your AI tool sees actual schema and can run queries through the desktop client.
 
