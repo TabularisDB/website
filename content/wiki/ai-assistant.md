@@ -139,7 +139,7 @@ The AI settings currently expose five editable prompts:
 
 ## Model Context Protocol (MCP)
 
-Tabularis ships with a built-in **MCP Server**, allowing external AI agents like Claude Desktop, Claude Code, Codex, Cursor, Windsurf, or Antigravity to interface with your saved connections over stdio.
+Tabularis ships with a built-in **MCP Server**, allowing external AI agents like Claude Desktop, Claude Code, Codex, Grok Build, Devin Desktop, or Antigravity to interface with your saved connections over stdio.
 
 - Open the **MCP Server** page from the sidebar (CPU icon).
 - Install the config for your target client.
