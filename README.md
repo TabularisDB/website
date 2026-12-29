@@ -63,6 +63,7 @@ The site lives apart from the app, but part of its content comes from [`Tabulari
 | Tabularium plugin development docs                         | `content/wiki/plugin-development.md` | Wiki                                          |
 | Latest `nightly-*` GitHub release                          | `src/lib/download/nightly.ts`        | Stable/nightly selector on `/download`        |
 | Repo stars and total downloads                             | `src/lib/github/stats.ts`            | Stats shown on the site                       |
+| Active public GitHub Sponsors                              | `src/lib/sponsors/github.ts`         | Home and sponsors pages                       |
 
 The fetched files are committed, so local development works offline. If the registry or the GitHub stats are unavailable, the build keeps the committed copy instead of failing.
 
@@ -71,7 +72,9 @@ The fetched files are committed, so local development works offline. If the regi
 | `TABULARIS_APP_REPO`      | `TabularisDB/tabularis`                 |
 | `TABULARIS_APP_REF`       | `main`                                  |
 | `TABULARIUM_REGISTRY_URL` | `https://registry.tabularis.dev`        |
-| `GITHUB_TOKEN`            | Optional, raises GitHub API rate limits |
+| `GITHUB_TOKEN`            | Optional, enables GitHub Sponsors refresh and raises GitHub API rate limits |
+
+With `GITHUB_TOKEN` set, `pnpm fetch-app-data` refreshes public sponsors through GitHub GraphQL. Without a token or if the request fails, the site uses the committed list. The separate `public/sponsors.json` feed contains the curated partners only.
 
 The leaderboard uses the committed contribution snapshot by default. To refresh it once, run `FETCH_LEADERBOARD=1 pnpm fetch-app-data`. Set `FETCH_LEADERBOARD=1` in the build environment to refresh it on every build during a giveaway.
 

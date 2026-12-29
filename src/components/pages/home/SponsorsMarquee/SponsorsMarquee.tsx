@@ -1,24 +1,34 @@
 'use client';
 
-import Image from 'next/image';
+import {SponsorModal} from '@/components/pages/sponsors/SponsorModal/SponsorModal';
 import {Sponsor, SPONSORS} from '@/lib/sponsors';
-import styles from './SponsorsMarquee.module.scss';
+import {GITHUB_SPONSORS} from '@/lib/sponsors/github';
+import {ArrowRight} from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import {useState} from 'react';
-import {SponsorModal} from '../../sponsors/SponsorModal/SponsorModal';
-import {ArrowRight} from 'lucide-react';
+import styles from './SponsorsMarquee.module.scss';
 
 export function SponsorsMarquee() {
     const [activeSponsor, setActiveSponsor] = useState<Sponsor | null>(null);
 
     return (
         <div className={styles.marquee}>
-            <div className={styles.marqueeDescription}>
-                These companies keep supporting Tabularis.{' '}
-                <Link href="/sponsors" className={styles.marqueeLink}>
-                    See how <ArrowRight size={16} />
-                </Link>
-            </div>
+            <Link href="/sponsors" className={styles.marqueeLink}>
+                {GITHUB_SPONSORS.length > 0 && (
+                    <span className={styles.avatars}>
+                        {GITHUB_SPONSORS.slice(0, 6).map(({login, avatarUrl}) => (
+                            <Image key={login} src={avatarUrl} alt="" width={36} height={36} />
+                        ))}
+                    </span>
+                )}
+                <span>
+                    {GITHUB_SPONSORS.length
+                        ? 'Meet our GitHub Sponsors and partners'
+                        : 'Meet our sponsors and partners'}
+                    <ArrowRight size={16} aria-hidden="true" />
+                </span>
+            </Link>
             <div className={styles.trackWrapper}>
                 <div className={styles.track}>
                     {[0, 1].map((copy) => (

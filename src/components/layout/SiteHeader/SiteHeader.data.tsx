@@ -221,7 +221,7 @@ export const navGroups: NavGroup[] = [
                     {
                         label: 'Sponsors & supporters',
                         href: '/sponsors',
-                        description: 'The organizations that help keep Tabularis free and independent.',
+                        description: 'The people and organizations who help keep Tabularis free.',
                         icon: <StarIcon />,
                     },
                     {

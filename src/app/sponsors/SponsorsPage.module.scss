@@ -1,0 +1,141 @@
+.page {
+    gap: var(--space-16);
+
+    > header p {
+        text-wrap: balance;
+    }
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    scroll-margin-top: calc(var(--header-height) + var(--space-6));
+}
+
+.heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+
+    @media (max-width: 479px) {
+        h2 {
+            font-size: clamp(1rem, 4.7vw, 1.25rem);
+        }
+
+        a {
+            padding: var(--space-2);
+        }
+
+        .platform {
+            display: none;
+        }
+    }
+}
+
+.heart {
+    color: var(--color-accent-pink);
+}
+
+.profiles {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    border-block: var(--border);
+
+    li {
+        width: 20%;
+    }
+}
+
+.profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-8) var(--space-2);
+    text-align: center;
+    transition: background-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        background-color: var(--color-surface);
+
+        .login {
+            color: var(--color-accent-teal);
+        }
+    }
+}
+
+.portrait {
+    position: relative;
+    flex-shrink: 0;
+
+    img {
+        border: var(--border);
+        border-radius: var(--radius-full);
+    }
+
+    svg {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        padding: var(--space-1);
+        border-radius: var(--radius-full);
+        background: var(--color-bg);
+        color: var(--color-accent-pink);
+    }
+}
+
+.identity {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+}
+
+.login {
+    display: block;
+    margin-top: var(--space-1);
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--color-text-secondary);
+}
+
+@media (max-width: 1151px) {
+    .profiles li {
+        width: calc(100% / 3);
+    }
+}
+
+@media (max-width: 719px) {
+    .page {
+        gap: var(--space-12);
+    }
+
+    .profiles li {
+        width: 100%;
+
+        & + li {
+            border-top: var(--border);
+        }
+    }
+
+    .profile {
+        flex-direction: row;
+        padding: var(--space-4) 0;
+        text-align: left;
+    }
+
+    .portrait img {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .portrait svg {
+        width: 1.25rem;
+        height: 1.25rem;
+    }
+}

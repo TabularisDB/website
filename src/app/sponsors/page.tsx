@@ -3,12 +3,16 @@ import {Button} from '@/components/ui/Button/Button';
 import {CalloutBlock} from '@/components/ui/CalloutBlock/CalloutBlock';
 import {GitHubIcon} from '@/components/ui/Icons/SocialIcons';
 import {ogImages} from '@/lib/og/registry';
-import {HandshakeIcon, StarIcon} from 'lucide-react';
+import {GITHUB_SPONSORS} from '@/lib/sponsors/github';
+import {Building2Icon, HandshakeIcon, HeartIcon, StarIcon} from 'lucide-react';
 import type {Metadata} from 'next';
+import Image from 'next/image';
+import styles from './SponsorsPage.module.scss';
 
 const path = '/sponsors';
 const title = 'Sponsors and supporters | Tabularis';
-const description = 'Organizations supporting Tabularis development. Interested in sponsoring? Get in touch.';
+const description = 'Meet the people and organizations who help keep Tabularis free and open source.';
+const sponsorUrl = 'https://github.com/sponsors/TabularisDB';
 
 export const metadata: Metadata = {
     title,
@@ -24,9 +28,51 @@ export const metadata: Metadata = {
     twitter: {card: 'summary_large_image'},
 };
 
+function GitHubSponsors() {
+    if (!GITHUB_SPONSORS.length) return null;
+
+    return (
+        <section id="github-sponsors" className={styles.group} aria-labelledby="github-title">
+            <header className={styles.heading}>
+                <h2 id="github-title" className="category-title">
+                    <GitHubIcon />
+                    GitHub Sponsors
+                </h2>
+                <Button href={sponsorUrl} variant="secondary" size="sm" aria-label="Sponsor on GitHub">
+                    <HeartIcon className={styles.heart} size={16} aria-hidden="true" />
+                    <span>
+                        Sponsor<span className={styles.platform}> on GitHub</span>
+                    </span>
+                </Button>
+            </header>
+            <ul className={styles.profiles}>
+                {GITHUB_SPONSORS.map(({login, name, avatarUrl}) => (
+                    <li key={login}>
+                        <a
+                            href={`https://github.com/${login}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={styles.profile}
+                        >
+                            <span className={styles.portrait}>
+                                <Image src={avatarUrl} alt="" width={72} height={72} />
+                                <HeartIcon aria-hidden="true" fill="currentColor" />
+                            </span>
+                            <span className={styles.identity}>
+                                {name || `@${login}`}
+                                {name && <span className={styles.login}>@{login}</span>}
+                            </span>
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
 export default function SponsorsPage() {
     return (
-        <div className="container with-gap">
+        <div className={`container ${styles.page}`}>
             <header className="page-header">
                 <span className="eyebrow">
                     <StarIcon />
@@ -34,12 +80,25 @@ export default function SponsorsPage() {
                 </span>
                 <h1 className="title">Our sponsors and supporters</h1>
                 <p className="description">
-                    These organizations support Tabularis development and help keep it free and open source for
-                    everyone. Thank you.
+                    Thank you to our public and private sponsors for keeping Tabularis free and open source.
                 </p>
             </header>
 
-            <SponsorsGrid />
+            <GitHubSponsors />
+
+            <section className={styles.group}>
+                <header className={styles.heading}>
+                    <h2 className="category-title">
+                        <Building2Icon aria-hidden="true" />
+                        Partners
+                    </h2>
+                    <Button href="/sponsors/become" variant="secondary" size="sm">
+                        <HandshakeIcon size={16} aria-hidden="true" />
+                        Become a sponsor
+                    </Button>
+                </header>
+                <SponsorsGrid />
+            </section>
 
             <CalloutBlock
                 title="Support Tabularis"
@@ -49,7 +108,7 @@ export default function SponsorsPage() {
                             <HandshakeIcon />
                             Become a sponsor
                         </Button>
-                        <Button href="https://github.com/sponsors/TabularisDB" variant="secondary" size="sm">
+                        <Button href={sponsorUrl} variant="secondary" size="sm">
                             <GitHubIcon />
                             Sponsor on GitHub
                         </Button>
