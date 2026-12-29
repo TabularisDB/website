@@ -10,7 +10,7 @@ export interface DiagramItem {
 
 export const AI_AGENTS: DiagramItem[] = [
     {label: 'Claude Code', icon: <ClaudeIcon />},
-    {label: 'Cursor', icon: <CursorIcon />},
+    {label: 'Grok Build', icon: <CursorIcon />},
     {label: 'Other MCP clients', icon: <McpIcon />},
 ];
 

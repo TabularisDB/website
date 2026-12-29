@@ -66,7 +66,7 @@ phpMyAdmin is MySQL/MariaDB only. Tabularis handles PostgreSQL and SQLite too, a
 
 ### 5. MCP and AI
 
-Tabularis exposes schema and queries through MCP, so Claude, Cursor, and other MCP-compatible tools can operate directly against your connections.
+Tabularis exposes schema and queries through MCP, so Claude, Grok Build, and other MCP-compatible tools can operate directly against your connections.
 
 ![Tabularis MCP integration](/img/tabularis-mcp-server.png)
 

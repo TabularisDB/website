@@ -73,7 +73,7 @@ pgAdmin covers only PostgreSQL. Tabularis handles MySQL/MariaDB and SQLite too, 
 
 ### 6. MCP and AI
 
-Tabularis exposes schema and query execution through MCP, so Claude, Cursor, and other MCP-compatible tools operate against your actual desktop-managed connections.
+Tabularis exposes schema and query execution through MCP, so Claude, Grok Build, and other MCP-compatible tools operate against your actual desktop-managed connections.
 
 ![Tabularis MCP integration](/img/tabularis-mcp-server.png)
 

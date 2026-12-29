@@ -71,7 +71,7 @@ Only Tabularis ships SQL notebooks: SQL cells, markdown, charts, parameters, reu
 
 ### AI and MCP
 
-Tabularis is MCP-native. Schema and queries become available to Claude, Cursor, and other MCP clients directly — no glue scripts.
+Tabularis is MCP-native. Schema and queries become available to Claude, Grok Build, and other MCP clients directly — no glue scripts.
 
 ![Tabularis MCP integration](/img/tabularis-mcp-server.png)
 

@@ -51,7 +51,7 @@ If you want database support and workflow behavior to grow through plugins and c
 
 ### 4. MCP and AI-native workflows
 
-Tabularis is leaning into local AI workflows, including MCP-based database access for tools like Claude and Cursor.
+Tabularis is leaning into local AI workflows, including MCP-based database access for tools like Claude and Grok Build.
 
 ![Tabularis MCP integration for AI tools](/img/tabularis-mcp-server.png)
 

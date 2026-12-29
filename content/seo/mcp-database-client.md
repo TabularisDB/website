@@ -13,7 +13,7 @@ format: 'Landing'
 
 # The database client your AI agent can actually use.
 
-If you use **Claude Code, Cursor, or Windsurf** for day-to-day development, you've already hit this wall: the agent is great at reasoning about SQL, but it has no reliable way to _see_ your real database. You end up pasting schemas into chat, handing it CSVs, or writing throwaway Python scripts that leak credentials and go stale the moment a table changes.
+If you use **Claude Code**, **Grok Build** (formerly Cursor), or **Devin Desktop** (formerly Windsurf) for day-to-day development, you've already hit this wall: the agent is great at reasoning about SQL, but it has no reliable way to _see_ your real database. You end up pasting schemas into chat, handing it CSVs, or writing throwaway Python scripts that leak credentials and go stale the moment a table changes.
 
 **Tabularis** closes that gap. It's a full-featured open-source desktop SQL client with a **Model Context Protocol** server, so your AI agent can inspect your real schema and run queries through the same connections you already manage — without duplicating config, without pasting secrets, without building your own bridge.
 
@@ -63,7 +63,7 @@ Save a connection once in Tabularis. Use it manually. Use it from the AI. No `.e
 
 ### Supported MCP clients
 
-Claude Desktop, Claude Code, Cursor, Windsurf, Antigravity, Codex — one-click install for all of them from Settings, or drop a config block into the relevant file by hand.
+Claude Desktop, Claude Code, Grok Build, Devin Desktop, Antigravity, Codex — one-click install for all of them from Settings, or drop a config block into the relevant file by hand.
 
 ### Plugin drivers included
 
@@ -90,7 +90,7 @@ If you also want Text-to-SQL and query explanation inside Tabularis itself, pick
 
 ## Best fit
 
-- Developers who already use Claude Code, Cursor, or Windsurf daily.
+- Developers who already use Claude Code, Grok Build, or Devin Desktop daily.
 - Teams standardizing on local-first, auditable AI workflows.
 - Anyone tired of pasting schema JSON into chat windows.
 

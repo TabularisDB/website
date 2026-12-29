@@ -83,7 +83,7 @@ For remote PostgreSQL databases, SSH tunneling is built in. Secrets stay in the 
 
 ### AI and MCP
 
-If your workflow already includes Claude, Cursor, or other AI tools, Tabularis gives you a cleaner path than one-off scripts. The app can expose schema and query execution through MCP so the AI can operate against the actual desktop-managed connections.
+If your workflow already includes Claude, Grok Build, or other AI tools, Tabularis gives you a cleaner path than one-off scripts. The app can expose schema and query execution through MCP so the AI can operate against the actual desktop-managed connections.
 
 ![Tabularis MCP setup modal](/img/tabularis-mcp-server.png)
 

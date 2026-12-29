@@ -30,7 +30,7 @@ Built on Tauri, so the Windows bundle stays small and feels native.
 - **SSH tunneling** with secrets stored in the Windows Credential Manager
 - Support for **MySQL/MariaDB, SQLite and PostgreSQL**, with [30+ additional drivers](/plugins/drivers) available through plugins
 - **Plugins** to extend backends and UI
-- **MCP** integration for Claude, Cursor, and similar AI clients
+- **MCP** integration for Claude, Grok Build, and similar AI clients
 
 ![Tabularis overview](/img/overview.png)
 
@@ -78,7 +78,7 @@ Turn ad-hoc SQL into reusable analysis. SQL cells, markdown, parameters, charts 
 
 ### MCP for AI tools
 
-Expose schema and queries to Claude, Cursor, and other MCP clients directly.
+Expose schema and queries to Claude, Grok Build, and other MCP clients directly.
 
 ![MCP integration](/img/tabularis-mcp-server.png)
 
@@ -94,7 +94,7 @@ Connect over SSH from your Windows machine instead of exposing a web admin UI ne
 
 ### Pairing with an AI coding assistant
 
-Enable MCP in Tabularis so Claude or Cursor operates against actual connections.
+Enable MCP in Tabularis so Claude or Grok Build operates against actual connections.
 
 ## Download
 

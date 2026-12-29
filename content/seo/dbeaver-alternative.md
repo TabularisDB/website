@@ -53,7 +53,7 @@ Tabularis pushes beyond the usual SQL tab model with notebooks that combine SQL 
 
 ### 2. MCP and AI-native direction
 
-Tabularis has a stronger story for AI-native database workflows. If part of your evaluation includes Claude, Cursor, or MCP-compatible tooling, Tabularis is explicitly moving in that direction.
+Tabularis has a stronger story for AI-native database workflows. If part of your evaluation includes Claude, Grok Build, or MCP-compatible tooling, Tabularis is explicitly moving in that direction.
 
 ![Tabularis MCP modal for AI client integration](/img/tabularis-mcp-server.png)
 
