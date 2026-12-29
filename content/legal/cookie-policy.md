@@ -1,6 +1,6 @@
 ---
 title: Cookie Policy
-updated: October 2026
+updated: December 2026
 ---
 
 ## What are cookies?
@@ -22,18 +22,18 @@ These are required for the website to function correctly and cannot be disabled.
 | `tabularis-cookie-consent` | tabularis.dev             | Stores your cookie consent preferences                                                                           | Persistent (localStorage)                                 |
 | `tabularis-promo-cta-v1`   | tabularis.dev             | Remembers when the promotional prompt was last shown, so it is not repeated                                      | Persistent (localStorage), prompt reappears after 21 days |
 | `tabularis-survey-v1`      | tabularis.dev             | Remembers that you completed or dismissed the user survey                                                        | Persistent (localStorage)                                 |
-| _None (cookieless)_        | analytics.debbaweb.it     | Anonymised page-view statistics without persistent identifiers                                                   | Session only                                              |
+| _None (cookieless)_        | analytics.tabularis.dev   | Anonymised page-view statistics without persistent identifiers                                                   | Session only                                              |
 | _None (cookieless)_        | challenges.cloudflare.com | Cloudflare Turnstile — spam and bot protection on the newsletter, survey and [sponsors](/sponsors) contact forms | Session only                                              |
 
 ### Measurement <span class="badge">Optional</span>
 
 Enabling this category upgrades the base cookieless tracking to full cookie-based analytics via [Matomo](https://matomo.org). Persistent cookies allow us to recognise returning visitors and measure engagement over time. IP addresses are still anonymised and no data is shared with third parties.
 
-| Name        | Provider              | Purpose                                        | Expiry     |
-| ----------- | --------------------- | ---------------------------------------------- | ---------- |
-| `_pk_id.*`  | analytics.debbaweb.it | Identifies a returning visitor across sessions | 13 months  |
-| `_pk_ses.*` | analytics.debbaweb.it | Tracks a single visit session                  | 30 minutes |
-| `_pk_ref.*` | analytics.debbaweb.it | Stores referral source for the visit           | 6 months   |
+| Name        | Provider                | Purpose                                        | Expiry     |
+| ----------- | ----------------------- | ---------------------------------------------- | ---------- |
+| `_pk_id.*`  | analytics.tabularis.dev | Identifies a returning visitor across sessions | 13 months  |
+| `_pk_ses.*` | analytics.tabularis.dev | Tracks a single visit session                  | 30 minutes |
+| `_pk_ref.*` | analytics.tabularis.dev | Stores referral source for the visit           | 6 months   |
 
 ### Marketing <span class="badge">Optional</span>
 

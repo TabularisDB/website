@@ -10,7 +10,7 @@ import {useEffect, useState} from 'react';
 import promptStyles from '../EngagementPrompt/EngagementPrompt.module.scss';
 import styles from './CookieConsent.module.scss';
 
-const MATOMO_URL = '//analytics.debbaweb.it/';
+const MATOMO_URL = 'https://analytics.tabularis.dev/';
 const MATOMO_SITE_ID = '4';
 
 const CATEGORIES = [
