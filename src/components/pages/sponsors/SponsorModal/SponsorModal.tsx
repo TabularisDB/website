@@ -11,6 +11,8 @@ import styles from './SponsorModal.module.scss';
 
 function withUtm(url: string, campaign = 'sponsor'): string {
     const u = new URL(url);
+    // Keep campaign links supplied by sponsors intact.
+    if (u.searchParams.has('utm_campaign')) return url;
     u.searchParams.set('utm_source', 'tabularis');
     u.searchParams.set('utm_medium', 'referral');
     u.searchParams.set('utm_campaign', campaign);
