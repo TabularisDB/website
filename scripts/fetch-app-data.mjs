@@ -1,5 +1,11 @@
 import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {dirname, resolve} from 'node:path';
+import {
+    SKILL_ALIAS_PATH,
+    WELL_KNOWN_DIR,
+    buildAgentSkillsBundle,
+    writeAndVerifyAgentSkills,
+} from './agent-skills.mjs';
 
 const REPO = process.env.TABULARIS_APP_REPO ?? 'TabularisDB/tabularis';
 const ORG = REPO.split('/')[0];
@@ -28,6 +34,12 @@ async function fetchText(url) {
     const res = await fetch(url);
     if (!res.ok) throw new Error(`GET ${url} -> ${res.status} ${res.statusText}`);
     return res.text();
+}
+
+async function fetchBytes(url) {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`GET ${url} -> ${res.status} ${res.statusText}`);
+    return Buffer.from(await res.arrayBuffer());
 }
 
 async function fetchJson(url, options = {}) {
@@ -763,6 +775,15 @@ async function main() {
         await writeTarget(out, body);
         console.log(`fetched ${url} -> ${out}`);
     }
+
+    const agentSkillsBundle = await buildAgentSkillsBundle({
+        baseUrl: BASE,
+        fetchBytes,
+    });
+    const agentSkillsIndex = await writeAndVerifyAgentSkills(process.cwd(), agentSkillsBundle);
+    console.log(
+        `fetched ${BASE}/skills/* -> ${WELL_KNOWN_DIR}/index.json + ${SKILL_ALIAS_PATH} (${agentSkillsIndex.skills.length} skills)`,
+    );
 
     // Kind labels for the community board's project groups; empty when the
     // registry is down, the groups then fall back to the kind keys.
