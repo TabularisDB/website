@@ -428,4 +428,23 @@ export const SPONSORS: Sponsor[] = [
             {icon: '❤️', text: 'Supporting Tabularis as a sponsor'},
         ],
     },
+    {
+        id: 'exa',
+        name: 'Exa',
+        tagline: 'Web search for AI applications. Exa supports Tabularis with API credits through Exa for Open Source.',
+        url: 'https://exa.ai/?utm_source=github&utm_medium=readme&utm_campaign=oss_builder_grant&utm_content=oss_80e07d4ec09ec7bdee4f4f347bfe408c',
+        accentColor: '#1840ED',
+        ctaTextColor: '#ffffff',
+        logoImg: '/img/logos/sponsors/exa.svg',
+        logoImgCompact: '/img/logos/sponsors/exa_compact.svg',
+        logoImgBg: '#ffffff',
+        kind: 'sponsor',
+        modalDescription:
+            'Exa builds a search engine for AI applications. Its API can return the text of a page or just the passages that match a query. Through Exa for Open Source, the Tabularis team receives credits to try the API.',
+        features: [
+            {icon: '🔎', text: 'Search the web with a question or a few keywords'},
+            {icon: '📄', text: 'Retrieve page text, highlights or summaries alongside the source URLs'},
+            {icon: '🧰', text: 'Give an AI assistant access to web search through the Exa MCP server'},
+        ],
+    },
 ];

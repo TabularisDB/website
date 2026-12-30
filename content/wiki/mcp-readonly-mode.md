@@ -7,9 +7,7 @@ category: "AI & MCP"
 
 MCP read-only mode is off by default. Under the default [approval policy](/wiki/mcp-approval-gates), reads run without a prompt. Writes, schema changes and unrecognized statements need approval in Tabularis.
 
-Read-only mode is the bluntest of Tabularis' three safety knobs: it stops anything that isn't a clear `SELECT` from reaching the database.
-
-For a less blunt option that prompts you per-query, see [Approval Gates](/wiki/mcp-approval-gates).
+Read-only mode lets clients inspect data while blocking writes. To suspend reads as well, turn off [Enable MCP access](/wiki/mcp-server#connection-access). To review requests individually, use [Approval Gates](/wiki/mcp-approval-gates).
 
 ## How it works
 

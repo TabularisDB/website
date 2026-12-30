@@ -49,7 +49,7 @@ If the same notebook runs for different time windows, environments, or threshold
 
 ### Cross-cell workflow
 
-Notebook work is valuable when one query leads to another. Tabularis supports multi-cell workflows and keeps the analysis chain visible instead of hiding it across separate tabs.
+Use one SQL cell to select shipments and another to count them by carrier. If you edit the filter in the first cell, both results show [Outdated](/wiki/notebooks#outdated-results). You can check the previous counts before rerunning the notebook.
 
 ![Notebook outline with named cells and headings](/img/posts/tabularis-notebook-outline-panel-cell-navigation.png)
 

@@ -95,7 +95,7 @@ Every plugin ships one manifest that tells Tabularis its capabilities and the da
 | `triggers` | bool | `true` if the database supports triggers. Enables trigger listing and management for drivers that implement the trigger RPCs. Defaults to `false`. |
 | `file_based` | bool | `true` for local file databases (e.g. SQLite, DuckDB). Replaces host/port with a file path field. |
 | `in_memory` | bool | Since v0.29.0. Requires `file_based`. `true` if the driver also opens the path `:memory:` as a temporary database (e.g. DuckDB). Adds an **In-memory** button next to the file path input and skips the file existence check for that path. The database lives in the plugin process: connections that use `:memory:` share it until the plugin process stops. `inMemory` is also accepted. Defaults to `false`. |
-| `identifier_quote` | string | Character used to quote SQL identifiers: `"\""` (ANSI) or `` "`" `` (MySQL). |
+| `identifier_quote` | string | Use a double quote (ANSI SQL), a backtick (MySQL) or, since v0.39.0, `[` (SQL Server). Set `"identifier_quote": "["` in the manifest or per-connection metadata to produce names like `[Order Details]`. Tabularis supplies the closing `]`. |
 | `alter_primary_key` | bool | `true` if the database supports altering primary keys after table creation. Defaults to `true`. |
 | `alter_column` | bool | `true` to enable ALTER TABLE MODIFY COLUMN operations in the schema editor. |
 | `create_foreign_keys` | bool | `true` to enable FK constraint creation in the schema editor. |

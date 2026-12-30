@@ -23,6 +23,8 @@ At least one of _Structure_ or _Data_ must be selected, and at least one table m
 
 Since v0.23.0 string literals are escaped per dialect (MySQL doubles backslashes and writes NUL as `\0`; PostgreSQL and SQLite only escape quotes) and `JSON` / `JSONB` columns are written as JSON literals with UTF-8 emitted as-is, so dumps round-trip on re-import. Before that, PostgreSQL and SQLite text columns came back with doubled backslashes and MySQL JSON columns could fail to import or lose non-ASCII text.
 
+MySQL dumps omit generated columns from the values written by `INSERT`. MySQL computes them when the rows are restored.
+
 Click **Export** to open the OS file save dialog. The default filename is `<database>_dump_<date>.sql`. Tabularis streams the dump to disk as it runs — you can see the elapsed time in real time. Click **Cancel** at any time to abort the operation.
 
 To dump a database every day without opening this modal, use [Scheduled Database Backups](connections#scheduled-database-backups) (since v0.30.0) in **Settings → Backup**.
@@ -33,6 +35,8 @@ Right-click a database in the sidebar and choose **Run SQL File...**, then selec
 
 - An indeterminate progress bar with the number of statements executed so far.
 - The elapsed time.
+
+Since v0.39.0, MySQL and MariaDB imports follow `DELIMITER` changes in SQL files. A `mysqldump` file can include `LOCK TABLES` and trigger or routine bodies containing semicolons. The import uses the server’s SQL mode without the extra modes Tabularis normally adds for interactive queries. SQLite restores temporarily disable foreign key checks so child rows can load before their parents.
 
 The import can be cancelled at any time. Tabularis will close the modal automatically after a successful import.
 

@@ -16,10 +16,10 @@
             "target": "Driver plugin",
             "status": "shipped",
             "boardStatus": "open",
-            "tagline": "Connect Tabularis notebooks to federated SQL engines.",
-            "description": "Trino and Presto support should focus on catalogs, schemas, query execution, result paging, and docs for federated analytics workflows.",
-            "stage": "Open brief",
-            "nextStep": "Scope catalog/schema discovery and test against Trino first, then decide Presto compatibility.",
+            "tagline": "Query Trino catalogs from the editor and notebooks.",
+            "description": "Browse catalogs, schemas, tables and views, run SQL and page through results. The driver also exposes server sessions.",
+            "stage": "Shipped",
+            "nextStep": "Install the Trino plugin from the registry.",
             "difficulty": "Medium",
             "accent": "#ec4899",
             "radar": {
@@ -28,31 +28,30 @@
                 "scale": 0.88
             },
             "tags": [
+                "shipped",
                 "federated-sql",
-                "analytics",
-                "features",
-                "docs"
+                "analytics"
             ],
             "capabilities": [
                 {
                     "label": "catalogs",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "schemas",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "query",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "paging",
-                    "state": "stretch"
+                    "state": "ready"
                 }
             ],
-            "signal": "Pairs well with SQL notebooks because the value is federated analysis, not table editing.",
-            "sponsorUrl": "/sponsors",
+            "signal": "Federated queries and session inspection are available through the Trino plugin.",
+            "sponsorUrl": "/plugins",
             "upvotes": 2,
             "claimers": [],
             "pluginId": "trino"
@@ -197,9 +196,9 @@
             "status": "shipped",
             "boardStatus": "scoped",
             "tagline": "Connect to Amazon Redshift over direct SQL or the Data API.",
-            "description": "Browse schemas, page through result sets and cancel running queries on Amazon Redshift.",
+            "description": "Browse schemas, page through results and inspect sessions on provisioned clusters and Redshift Serverless. Cancel a query or terminate its session when your role permits it.",
             "stage": "Shipped",
-            "nextStep": "Install Amazon Redshift from the plugin registry.",
+            "nextStep": "Install the Amazon Redshift plugin from the registry.",
             "difficulty": "Medium",
             "accent": "#ef4444",
             "radar": {
@@ -228,9 +227,13 @@
                 {
                     "label": "cancellation",
                     "state": "ready"
+                },
+                {
+                    "label": "sessions",
+                    "state": "ready"
                 }
             ],
-            "signal": "The Python driver supports both Redshift connection methods.",
+            "signal": "The Sessions view shows blocking chains in Tabularis 0.38.0 and later.",
             "sponsorUrl": "/plugins",
             "upvotes": 1,
             "claimers": [
@@ -355,10 +358,10 @@
             "target": "PostgreSQL-compatible workflow",
             "status": "shipped",
             "boardStatus": "scoped",
-            "tagline": "Make distributed SQL feel native instead of merely connectable.",
-            "description": "CockroachDB uses the PostgreSQL wire protocol, but full support needs validation around schemas, introspection, transactions, explain output, and docs.",
-            "stage": "Compat lab",
-            "nextStep": "Create a CockroachDB fixture and document which PostgreSQL flows work unchanged and which need dialect handling.",
+            "tagline": "Browse CockroachDB schemas and edit rows in the grid.",
+            "description": "Explore tables, views and routines, inspect execution plans and run queries with transaction retries. The driver generates CockroachDB DDL.",
+            "stage": "Shipped",
+            "nextStep": "Install the CockroachDB plugin from the registry.",
             "difficulty": "Medium",
             "accent": "#f97316",
             "radar": {
@@ -367,35 +370,30 @@
                 "scale": 0.98
             },
             "tags": [
+                "shipped",
                 "distributed-sql",
-                "postgres-compatible",
-                "features",
-                "docs"
+                "postgres-compatible"
             ],
             "capabilities": [
                 {
                     "label": "connect",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "schema",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "query",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "transactions",
-                    "state": "stretch"
-                },
-                {
-                    "label": "docs",
-                    "state": "needed"
+                    "state": "ready"
                 }
             ],
-            "signal": "Likely starts as compatibility validation, not a separate driver.",
-            "sponsorUrl": "/sponsors",
+            "signal": "The driver preserves exact integer values and reports affected rows for writes with RETURNING.",
+            "sponsorUrl": "/plugins",
             "upvotes": 1,
             "claimers": [
                 {
@@ -1298,10 +1296,10 @@
             "target": "Document plugin",
             "status": "shipped",
             "boardStatus": "open",
-            "tagline": "Browse MongoDB databases, collections and documents from Tabularis.",
-            "description": "MongoDB ships through two plugins: the community MongoDB plugin (6.0+) with multi-database browsing, schema inference, native find, aggregate and CRUD queries, index management, exports and ObjectId-aware editing, and the official MongoDB Atlas plugin with mongodb+srv connection support.",
+            "tagline": "Browse MongoDB collections and connect to Amazon DocumentDB.",
+            "description": "The community MongoDB driver supports collection browsing, queries, indexes and document editing. The MongoDB Atlas driver adds an Amazon DocumentDB profile, a separate authentication database and controls for running operations.",
             "stage": "Shipped",
-            "nextStep": "Install either MongoDB plugin from the registry and file issues on its repository for anything missing.",
+            "nextStep": "Install a MongoDB plugin from the registry.",
             "difficulty": "High",
             "accent": "#22c55e",
             "radar": {
@@ -1333,7 +1331,7 @@
                     "state": "ready"
                 }
             ],
-            "signal": "Shipped through the plugin registry as a community driver plus an official Atlas-ready (mongodb+srv) driver.",
+            "signal": "Choose the MongoDB Atlas plugin for SRV connections and Amazon DocumentDB.",
             "sponsorUrl": "/plugins",
             "upvotes": 0,
             "claimers": [],
@@ -1347,10 +1345,10 @@
             "target": "Multi-model plugin",
             "status": "shipped",
             "boardStatus": "open",
-            "tagline": "Explore a focused SurrealQL workflow inside Tabularis.",
-            "description": "SurrealDB needs a deliberately scoped plugin: connection, namespaces/databases, SurrealQL execution, result inspection, and docs before broad multi-model UI work.",
-            "stage": "Open brief",
-            "nextStep": "Define the smallest useful SurrealQL workflow and document what should not be part of v1.",
+            "tagline": "Run SurrealQL against a selected namespace and database.",
+            "description": "Browse schemafull and schemaless tables, inspect fields and indexes, and query records from the editor and notebooks.",
+            "stage": "Shipped",
+            "nextStep": "Install the SurrealDB plugin from the registry.",
             "difficulty": "Medium",
             "accent": "#c084fc",
             "radar": {
@@ -1359,30 +1357,30 @@
                 "scale": 0.86
             },
             "tags": [
+                "shipped",
                 "multi-model",
-                "surrealql",
-                "docs"
+                "surrealql"
             ],
             "capabilities": [
                 {
                     "label": "namespace",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "database",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
                     "label": "query",
-                    "state": "needed"
+                    "state": "ready"
                 },
                 {
-                    "label": "docs",
-                    "state": "needed"
+                    "label": "records",
+                    "state": "ready"
                 }
             ],
-            "signal": "Interesting ecosystem signal, but should stay query-first until the product shape is clear.",
-            "sponsorUrl": "/sponsors",
+            "signal": "The plugin supports native SurrealQL queries and record inspection.",
+            "sponsorUrl": "/plugins",
             "upvotes": 0,
             "claimers": [],
             "pluginId": "surrealdb"
@@ -1395,10 +1393,10 @@
             "target": "Driver plugin",
             "status": "shipped",
             "boardStatus": "open",
-            "tagline": "A serious Oracle workflow without forcing users into heavyweight tooling.",
-            "description": "Oracle ships as a dedicated plugin (0.1.0, requires Tabularis 0.25.0 or later) for 12c+, Free/XE, Autonomous Database and RDS: multi-schema browsing, query execution, Visual EXPLAIN with runtime statistics, row editing, DDL, views, routines and table/column comments. Requires the Oracle Instant Client.",
+            "tagline": "Browse Oracle schemas and inspect server sessions.",
+            "description": "Oracle 0.3.0 supports 11g Release 2, 12c and later, including Free/XE, Autonomous Database and RDS. Install a compatible Oracle Instant Client. Query the database, edit rows and inspect execution plans.",
             "stage": "Shipped",
-            "nextStep": "Install the Oracle plugin from the registry, test it against your databases, and report gaps in the tabularis-oracle-plugin repository.",
+            "nextStep": "Install the Oracle plugin from the registry.",
             "difficulty": "Extreme",
             "accent": "#f43f5e",
             "radar": {
@@ -1435,10 +1433,14 @@
                 {
                     "label": "explain",
                     "state": "ready"
+                },
+                {
+                    "label": "sessions",
+                    "state": "ready"
                 }
             ],
-            "signal": "Shipped as a plugin: the highest-impact enterprise driver after SQL Server, now installable from the registry.",
-            "sponsorUrl": "/sponsors",
+            "signal": "Session inspection requires access to V$SESSION. Statement cancellation requires Oracle 18c or later.",
+            "sponsorUrl": "/plugins",
             "upvotes": 0,
             "claimers": [],
             "pluginId": "oracle"

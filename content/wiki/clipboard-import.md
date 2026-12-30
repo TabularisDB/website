@@ -29,7 +29,7 @@ For clipboard content, Tabularis detects the format automatically:
 | Format | Example source |
 | :--- | :--- |
 | **TSV** (tab-separated) | Copied rows from Excel, Google Sheets, LibreOffice Calc |
-| **CSV** (comma or semicolon-separated) | Exported CSV files, pasted or opened |
+| **CSV** (comma or semicolon-separated, ignoring delimiters inside quoted cells) | Exported CSV files, pasted or opened |
 | **JSON Array** | `[{"col": "val"}, ...]` or a JSON object array |
 | **Markdown table** | Table blocks copied from docs, GitHub, Notion |
 
@@ -44,12 +44,14 @@ After parsing, Tabularis infers a column type for each field:
 | `INTEGER` | Whole numbers |
 | `REAL` | Decimal numbers |
 | `BOOLEAN` | `true`/`false`, `yes`/`no` values (`1`/`0` are inferred as `INTEGER`) |
-| `DATE` | `YYYY-MM-DD`, `DD/MM/YYYY` or `DD-MM-YYYY` date strings |
+| `DATE` | `YYYY-MM-DD` date strings |
 | `DATETIME` | ISO datetime strings |
 | `TEXT` | Everything else |
 | `JSON` | Nested JSON objects or arrays within a cell |
 
 Inferred types are then mapped to the actual SQL types of your active driver (e.g., `INTEGER` becomes `INT` for MySQL, `INTEGER` for SQLite). Columns mixing whole and decimal numbers become `REAL`; any other mix of types falls back to `TEXT` and is flagged with a low-confidence indicator. Empty cells are inserted as `NULL`.
+
+Since v0.39.0, decimal commas (`1,5`), day-first dates (`31/12/2026`) and text that starts with a timestamp (`2026-12-30 09:00 Arrived`) stay `TEXT`. The import preserves the original spelling. When creating a table, a column with any blank cell allows `NULL`.
 
 You can edit any column name or type directly in the **Column Schema** panel before importing.
 

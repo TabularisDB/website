@@ -205,6 +205,14 @@ Since v0.28.0 table tabs have a refresh button with an **Auto-refresh** interval
 
 The timer pauses while you edit a cell, have pending changes or have rows selected (selections are row indexes, so new data would shift them onto other records); the status line reads **Paused while editing** or **Paused while rows are selected**. Inactive tabs do not poll: when you come back, the tab waits the remaining time, or refreshes once if the interval has already elapsed. Manual runs, page changes and timer ticks go through one queue per tab, so they never overlap.
 
+## Unix timestamps
+
+Right-click an integer column header and choose **Show as date/time**. The grid displays `YYYY-MM-DD HH:mm:ss` in your computer’s local time zone. Hover over a cell or copy it to get the original integer. Choose the same action again to return to numbers. This preference lasts for the session.
+
+Tabularis treats absolute values below `100000000000` as seconds and larger or equal values as milliseconds. For millisecond dates close to January 1970 or for microseconds, convert the value explicitly in SQL.
+
+![The grid shows local times in shipped_at and the tooltip shows the original Unix timestamp 1797322800.](/img/tabularis-unix-timestamps.png)
+
 ## Jump to Column
 
 <video src="/videos/posts/tabularis-grid-jump-to-column.mp4" poster="/videos/posts/tabularis-grid-jump-to-column.jpg" controls muted playsinline loop autoplay controlsList="nodownload noremoteplayback noplaybackrate" disablePictureInPicture></video>
@@ -217,7 +225,7 @@ Tabularis supports **inline cell editing** for tables. Changes are tracked as pe
 
 ### Editing JOIN results
 
-Since v0.38.0 you can edit columns from different tables in the same query result. Use a driver that reports column origins, such as MySQL, and select the complete primary key of each table you want to edit.
+Since v0.38.0 you can edit columns from different tables in the same query result. Use a driver that reports column origins, such as MySQL or the PostgreSQL plugin from 1.0.0-rc.18, and select the complete primary key of each table you want to edit.
 
 ```sql
 SELECT o.id AS order_id, o.status, c.id AS customer_id, c.name
@@ -325,7 +333,7 @@ Edits and deletes are matched on the table's **full primary key**. For a table w
 
 ### Tables Without a Primary Key
 
-Since v0.19.0, tables with **no primary key** are editable too. Rows are identified by the values of all their comparable columns instead: binary, geometric, `json` and `hstore` columns are excluded (their grid representations wouldn't survive an equality comparison), and so are approximate numerics (`FLOAT`, `DOUBLE`, `REAL`). Excluded columns stay editable — they just don't take part in addressing the row.
+Since v0.19.0, tables with **no primary key** are editable too. Rows are identified by the values of all their comparable columns instead: binary, geometric, `json` and `hstore` columns are excluded (their grid representations wouldn't survive an equality comparison), and most drivers also exclude approximate numerics (`FLOAT`, `DOUBLE`, `REAL`). Since v0.39.0, SQLite includes these numeric values when matching rows. Two products with the same name but different `REAL` prices can be edited separately. Excluded columns stay editable — they just don't take part in addressing the row.
 
 Two conditions apply:
 
@@ -612,7 +620,9 @@ Since v0.33.0, a BLOB that the grid shows as text (complete, at most 10 KiB, gen
 
 The foreign key marker in a column header identifies the referenced column. Use it to check the destination before following a value.
 
-When the active result is a table with foreign keys, FK cells get a click-to-navigate affordance:
+In v0.39.0 you can also follow a foreign key in a joined or grouped result when the driver reports its source table and column. For example, in `SELECT carrier_id, COUNT(*) FROM shipments GROUP BY carrier_id`, the link belongs to `carrier_id`. The count is a calculated value. Navigation uses the database that produced the result, even if you have since changed the database selector. Use a single `SELECT` with unique result names. Subqueries, CTEs and set operations such as `UNION` disable these links.
+
+For a column with a known foreign key, use the cell actions below.
 
 <img src="/img/tabularis-foreignkey.gif" alt="Hovering a foreign key cell in the Tabularis data grid and clicking the arrow to open the referenced row in the parent table" loading="lazy" decoding="async"  />
 
@@ -644,6 +654,7 @@ Right-click any column header to open the header context menu. Available actions
 
 | Action                             | Description                                                                                                                     |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| **Show as date/time** | Display an integer column as [local date and time](#unix-timestamps). |
 | **Select Column** / **Deselect Column** | Adds the column to, or removes it from, the column selection.                                                             |
 | **Copy Selected Columns (N)**      | Copies the selected columns for the rows in scope.                                                                              |
 | **Copy column name**               | Copies the column name as plain text to the clipboard. Useful when building queries or referencing column names in other tools. |

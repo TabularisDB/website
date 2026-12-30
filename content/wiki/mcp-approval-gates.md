@@ -62,6 +62,8 @@ For a supported PostgreSQL `UPDATE` or `DELETE`, **Row preview** shows the match
 
 The preview reads the data at the time shown. Concurrent changes, row policies and triggers can affect the final outcome. Review the SQL before approving it.
 
+For eligible PostgreSQL updates and deletes, **Save rows for undo** keeps a local recovery file. See [Undo a write](/wiki/ai-audit-log#undo-a-write) for limits and retention.
+
 ## Pre-flight EXPLAIN
 
 Since v0.37.0, SQL pre-flight accepts a single eligible SELECT or DML statement. It skips batches, DDL, unclassified SQL and requests that already start with EXPLAIN or ANALYZE. You can still review the SQL and approve or deny it when a plan is unavailable.

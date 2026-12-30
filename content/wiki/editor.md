@@ -53,6 +53,8 @@ When the autocomplete dropdown is open, **Enter accepts the highlighted suggesti
 
 `Tab` always accepts the highlighted suggestion, regardless of the setting.
 
+For SQL Server identifiers, type `]]` for a literal closing bracket. For example, if the table name is `a]bc`, accepting the suggestion after `[a]]b` inserts the complete identifier `[a]]bc]`.
+
 ### Keyword Case
 
 Since v0.28.0, **Settings → Appearance → SQL Editor → Autocomplete → Keyword case** sets the case of the keywords autocomplete inserts: **Match typing** (default), where `sel` becomes `select` and `Sel` becomes `SELECT`, **UPPER**, or **lower**. Table and column names are never recased. The setting is saved as `autocompleteKeywordCase` in `config.json`.
@@ -264,6 +266,19 @@ The style is configurable in **Settings → Appearance → SQL Editor → SQL Fo
 
 Settings persist in `config.json` and take effect on the next format action — no restart needed.
 
+## SQL actions and quick fixes
+
+Open **More SQL actions** beside **Format SQL** to change the query without applying the full formatter.
+
+- **Expand SELECT \*** lists the columns of known tables. In a join, use `s.*` to expand just the table aliased as `s`. A wildcard over a derived table or a table with unavailable metadata stays in place.
+- **Qualify object names** prefixes an unambiguous column with its table alias or name. If both tables contain `id`, specify the one you mean.
+- **Rename alias** updates a table alias, column alias or common table expression name and its references. Place the cursor on the name first. Tabularis refuses a rename that would change which object a reference resolves to.
+- **Insert missing semicolons** adds terminators at statement boundaries.
+
+To see warnings while typing, enable **Mark SQL smells** in **Settings → Appearance**. You can toggle four checks independently. The editor offers fixes for `SELECT *`, a missing semicolon and an unfiltered `UPDATE` or `DELETE`. **Add WHERE clause** selects `condition` for you to replace. A leading `%` in a `LIKE` pattern gets a warning only. Accepting a fix edits the SQL without running it.
+
+![After expanding the wildcard and renaming the alias, all five delivery columns, the filter and the sort use ship.](/img/tabularis-sql-quick-fixes.png)
+
 ## Multi-Statement Execution
 
 When the editor contains multiple semicolon-separated statements, execution is **cursor-driven** (since v0.16.0):
@@ -428,13 +443,21 @@ Each tab keeps one read-only copy of its loaded rows in memory. A pin excludes m
 
 ### Result maps
 
-Run a query with two numeric coordinate columns and choose **Map**. Select **Latitude** and **Longitude** if Tabularis cannot infer them from the column names. The map uses bundled land outlines and works offline.
+Choose **Map** after running a query with two numeric coordinate columns or a geometry column. For a coordinate pair, choose **Latitude and longitude** under **Plot** if both formats are available. Select **Latitude** and **Longitude** if Tabularis cannot infer them from the column names. The map uses bundled land outlines and works offline.
 
 Use the arrow keys to move between locations and Enter to inspect their rows. Choose **Show row** to return to the grid. Check the plotted count for missing or out-of-range values and any limit on the loaded rows. Masked coordinates are excluded.
 
-**Export GeoJSON** writes one Point for each plotted row in result order, including points outside the current zoom. Select the properties to include. Masked columns are unavailable.
+In latitude and longitude mode, **Export GeoJSON** writes one Point for each plotted row in result order, including points outside the current zoom. Select the properties to include. Masked columns are unavailable.
 
 ![The result map plots all 25 rows returned by a shipment query using latitude and longitude.](/img/tabularis-result-map.png)
+
+#### Geometry columns
+
+Select a geometry column under **Plot**. Tabularis draws `Point`, `LineString` and `Polygon` values, including polygons with holes. It reads WKT, GeoJSON geometry objects and native MySQL geometry values. For a GeoJSON Feature, return its `geometry` field. For other spatial formats, try returning `ST_AsText` or `ST_AsGeoJSON` from your database.
+
+Coordinates must be WGS 84, with longitude first. For example, `LINESTRING(-9.14 38.72, -3.70 40.42)` has no reference system in the value. Confirm WGS 84 only if you know the coordinates use that system. The map skips other reference systems and lists the reasons for skipped rows. Reproject those values in the database before plotting them.
+
+![The offline map shows 18 delivery routes and 27 hubs from one geometry column, with Paris to Warsaw highlighted.](/img/tabularis-geometry-map.png)
 
 ### Result Charts
 
