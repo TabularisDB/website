@@ -97,7 +97,7 @@ The login password and the proxy secret are read from `TABULARIS_WEB_PASSWORD` a
 
 ## `--mcp`
 
-Starts Tabularis in **Model Context Protocol** mode instead of launching the GUI. In this mode the process speaks JSON-RPC 2.0 over `stdin`/`stdout` and is meant to be spawned as a child process by an MCP host like Claude Desktop, Claude Code, Codex, Cursor, Windsurf, or Antigravity.
+Starts Tabularis in **Model Context Protocol** mode instead of launching the GUI. In this mode the process speaks JSON-RPC 2.0 over `stdin`/`stdout` and is meant to be spawned as a child process by an MCP host like Claude Desktop, Claude Code, Codex, Grok Build, Devin Desktop, or Antigravity.
 
 ```bash
 tabularis --mcp

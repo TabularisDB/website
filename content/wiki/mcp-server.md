@@ -1,11 +1,11 @@
 ---
 title: "MCP Server"
 order: 9
-excerpt: "Use Tabularis as an MCP server to let Claude Desktop, Claude Code, Codex, Cursor, Windsurf, and Antigravity query your local databases."
+excerpt: "Use Tabularis as an MCP server to let Claude Desktop, Claude Code, Codex, Grok Build, Devin Desktop, and Antigravity query your local databases."
 category: "AI & MCP"
 ---
 
-Tabularis includes a built-in **Model Context Protocol (MCP)** server. Once configured, external AI assistants — including **Claude Desktop**, **Claude Code**, **Cursor**, **Windsurf**, **Antigravity**, and **Codex** — can list your saved connections, inspect schemas, describe tables, and run SQL queries, all without leaving their chat interface.
+Tabularis includes a built-in **Model Context Protocol (MCP)** server. Once configured, external AI assistants — including **Claude Desktop**, **Claude Code**, **Grok Build** (formerly Cursor), **Devin Desktop** (formerly Windsurf), **Antigravity**, and **Codex** — can list your saved connections, inspect schemas, describe tables, and run SQL queries, all without leaving their chat interface.
 
 Starting with v0.13.0, MCP operations are dispatched through the same driver registry the GUI uses — so connections backed by **plugin drivers** (installed from the [plugin registry](/wiki/installing-plugins)) work over MCP exactly like the built-in MySQL/MariaDB and SQLite drivers.
 
@@ -37,12 +37,14 @@ Starting with v0.9.9, Tabularis lists every supported AI client, checks whether 
 |--------|---------------------|
 | **Claude Desktop** | `~/.config/Claude/claude_desktop_config.json` |
 | **Claude Code** | `~/.claude.json` |
-| **Cursor** | `~/.cursor/mcp.json` |
-| **Windsurf** | `~/.codeium/windsurf/mcp_config.json` |
+| **Grok Build** (formerly Cursor) | `~/.cursor/mcp.json` |
+| **Devin Desktop** (formerly Windsurf) | `~/.config/devin/mcp_config.json` |
 | **Antigravity** | `~/.gemini/config/mcp_config.json` |
 | **Codex** | `~/.codex/config.toml` (installed via `codex mcp add`) |
 
 On macOS and Windows the paths are resolved automatically to their platform equivalents.
+
+Cursor is now called Grok Build and still reads the same file. Windsurf is now called Devin Desktop: it uses a new file, but by default it still imports the old `~/.codeium/windsurf/mcp_config.json`. Existing setups keep working in both apps.
 
 ## Manual Configuration
 

@@ -98,7 +98,7 @@ Both labels are localized across all fifteen UI languages.
 
 ## What the agent experiences
 
-The agent's `tools/call` request blocks until you decide (or the timeout fires). Most clients (Claude Desktop, Cursor) handle this fine — the agent sees a normal long-running tool call.
+The agent's `tools/call` request blocks until you decide (or the timeout fires). Most clients (Claude Desktop, Grok Build) handle this fine — the agent sees a normal long-running tool call.
 
 Best practice for agents: their system prompt should mention that writes may be gated, so when the user is mid-conversation the agent doesn't conclude "tool unavailable" after a 30 s pause. Many clients already handle this.
 
