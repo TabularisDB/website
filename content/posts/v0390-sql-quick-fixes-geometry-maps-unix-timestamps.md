@@ -125,4 +125,20 @@ Thanks to [Homero Kzam](https://github.com/homerokzam), [Mateo](https://github.c
 
 If you’ve ever pasted a timestamp into a converter while a query was open, this is the upgrade.
 
+## Help keep Tabularis free and open source
+
+**v0.39.0 is our last release of 2026.** In January, the first commit went into a project called `debba.sql`. Two days later we named it Tabularis. You can [watch our first year in pull requests](https://tabularis.dev/xmas-2026), with one ornament on the tree for every pull request we merged.
+
+<aside class="holiday-donation" aria-labelledby="support-title">
+  <div>
+    <h3 id="support-title">A little gift for Tabularis</h3>
+    <p>If Tabularis saved you time this year, please consider a <strong>one-time donation</strong>. Even a small gift helps pay for code signing and the servers we use to ship updates.</p>
+  </div>
+  <a class="post-button" href="https://github.com/sponsors/TabularisDB?frequency=one-time" target="_blank" rel="noopener noreferrer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+    Donate on GitHub
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+  </a>
+</aside>
+
 _Download Tabularis from the [download page](/download) or get the packages and release notes on [GitHub Releases](https://github.com/TabularisDB/tabularis/releases)._
