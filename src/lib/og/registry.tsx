@@ -42,6 +42,7 @@ export function getOgCards(): Record<string, OgCard> {
         '/plugins/bounties': () => renderSimpleOgImage({kicker: 'Bounties', title: 'Fund the plugin you need'}),
         '/roadmap': () => renderSimpleOgImage({kicker: 'Roadmap', title: "What's shipping next"}),
         '/solutions': () => renderSimpleOgImage({kicker: 'Solutions', title: 'Tabularis by use case'}),
+        '/skill': () => renderSimpleOgImage({kicker: 'Agent skill', title: 'Tabularis for coding agents'}),
         '/sponsors': () =>
             renderSimpleOgImage({kicker: 'Sponsors & supporters', title: 'Support open-source database tooling'}),
         '/sponsors/become': () =>
