@@ -91,6 +91,8 @@ Use **Export** in the toolbar to save the diagram. For a text representation, ch
 | **Mermaid** (`erDiagram`) | Renders natively on GitHub, GitLab, Notion and most documentation tools, so the output can be pasted straight into a README. Relationships are entity-level, so the foreign-key column appears only as an edge label. |
 | **DBML** | Keeps relationships at **column level** (`Ref: orders.client_id > clients.id`) and round-trips through dbdiagram.io and `dbml-to-sql`. Composite primary keys are expressed with an `Indexes` block, since inline `[pk]` cannot represent them. |
 
+DBML export encloses multiword and nested types in double quotes, for example `shipped_at "timestamp with time zone"` and `owner "record<user>"`. Simple types such as `decimal(10,2)` and `text[]` stay unquoted.
+
 Choose **Export as SVG** for a scalable image or **Export as PNG** for a bitmap you can paste into a document.
 
 ## Notes
