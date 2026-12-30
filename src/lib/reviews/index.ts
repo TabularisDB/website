@@ -81,4 +81,12 @@ export const REVIEWS: Review[] = [
         char: 'DH',
         bg: '#f59e0b',
     },
+    {
+        id: 'ossium',
+        name: 'Ossium',
+        href: 'https://ossium.in/home/repos/tabularisdb/tabularis',
+        logoImg: 'ossium.png',
+        char: 'O',
+        bg: '#151515',
+    },
 ];
