@@ -19,9 +19,16 @@ Not every query needs to be handwritten. For exploring data, generating reportin
 
 ## SQL Generation
 
-As you drag tables and toggle options, the builder regenerates the SQL from the canvas state, quoting identifiers for the connection's dialect (e.g., backticks for MySQL and double quotes for Postgres). Press **Run** to execute it; the canvas is kept with the tab.
+Choose **SQL Preview** to inspect the generated query. To join order lines to shipments by both order and line number, draw one connection for each pair of columns. Since v0.39.0 the builder includes both conditions in the same `ON` clause.
 
-Synchronization is one-way, **Visual → SQL**: the builder has no live SQL preview pane and no action that turns the tab into an editable console. To hand-optimize the generated code, add CTEs or use database-specific functions, write the query in a regular console tab.
+```sql
+SELECT t1.order_id, t1.line_no, t2.shipped_at
+FROM order_lines t1
+LEFT JOIN shipments t2
+  ON t1.order_id = t2.order_id AND t1.line_no = t2.line_no
+```
+
+A `CROSS JOIN` has no `ON` clause. Press **Run** to execute the generated SQL. To edit it by hand, copy the preview into a regular [SQL console](/wiki/editor).
 
 ## Limitations
 

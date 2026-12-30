@@ -35,12 +35,16 @@ All three work until they don't. Tabularis gives you a fourth option that feels 
 
 1. You already use Tabularis to manage connections (MySQL/MariaDB, SQLite, PostgreSQL or another database from the [driver catalog](/plugins/drivers)), write queries, and inspect schemas.
 2. You run `tabularis --mcp` — or click **Install Config** in `MCP Server → Setup`.
-3. Your MCP client can call five tools:
+3. Your MCP client can use the [MCP tools](/wiki/mcp-server#tools) to explore the database and work with queries.
     - `list_connections` — enumerate your saved connections.
     - `list_databases` — list databases available for a connection.
+    - `list_schemas` and `list_objects` — discover schemas, views and routines.
     - `list_tables` — tables in a connection, optionally filtered by schema.
     - `describe_table` — columns, indexes, foreign keys, full schema context.
     - `run_query` — execute a query under the connection’s permissions and MCP safety settings.
+    - `fetch_result_page` and `close_result` — page through a result and release it.
+    - `start_query`, `query_status` and `cancel_query` — run and manage background reads.
+    - `open_in_editor` — bring the SQL into a desktop console for review.
 4. Your credentials never leave your machine. Your agent uses the _same_ connection profile you use manually — no duplication, no drift.
 
 ## Why this is different from bolt-on AI
@@ -72,6 +76,8 @@ MCP uses the same saved connections and [driver plugins](/plugins/drivers) as th
 ### Safety gates that fail closed
 
 By default, reads run without a prompt. Writes, schema changes and unrecognized statements require [approval in Tabularis](/wiki/mcp-approval-gates). To block them outright, enable [MCP read-only mode](/wiki/mcp-readonly-mode) globally or for individual connections. The classifier fails closed on anything ambiguous — including stacked multi-statement payloads — and approver-edited queries are re-validated before execution.
+
+You can pause access for all MCP clients from [Safety](/wiki/mcp-server#connection-access). For eligible PostgreSQL updates and deletes, [AI Activity](/wiki/ai-audit-log#undo-a-write) can restore captured rows if they have not changed since the write.
 
 ### Local-first by design
 

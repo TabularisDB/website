@@ -28,8 +28,9 @@ Starting with v0.9.9, Tabularis lists every supported AI client, checks whether 
 
 1. Click the CPU icon (**MCP Server**) in the sidebar and open the **Setup** tab.
 2. The **MCP Server Integration** panel lists every supported AI client alongside the resolved path to its config file, marking the ones where Tabularis is already **Installed**.
-3. Click **Install Config** next to the client you want to connect. For file-based clients, Tabularis writes or patches the required `mcpServers` entry directly into the config file. For command-based clients it runs the client's own CLI instead — `claude mcp add --scope user ...` for Claude Code, `codex mcp add tabularis -- ...` for Codex.
-4. Restart the target AI client. It will immediately see Tabularis as an available MCP server.
+3. If you use Devin Desktop on Windows, launch it once before you click **Install Config** so it can import your Windsurf settings.
+4. Click **Install Config** next to the client you want to connect. For file-based clients, Tabularis writes or patches the required `mcpServers` entry directly into the config file. For command-based clients it runs the client's own CLI instead — `claude mcp add --scope user ...` for Claude Code, `codex mcp add tabularis -- ...` for Codex.
+5. Restart the target AI client. It will immediately see Tabularis as an available MCP server.
 
 ### Supported AI Clients
 
@@ -84,6 +85,8 @@ codex mcp add tabularis -- /path/to/tabularis --mcp
 ```
 
 ## Connection access
+
+To pause all MCP clients, turn off **MCP Server → Safety → Enable MCP access**. This blocks new requests for data and writes still waiting for approval, including requests from connected clients. Statements already sent to a database keep running. Turning access back on restores your existing client setup, connection lists and approval rules.
 
 Open **MCP Server → Safety → Connection access**. By default you can select individual profiles under **Disabled connections**. To expose only selected profiles, turn on **Disable all connections for MCP by default** and choose the profiles in **Allowed connections for MCP**. New connections then stay hidden until you enable them.
 
@@ -140,6 +143,12 @@ Lists the databases available on a multi-database connection.
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `connection_id` | `string` | Connection UUID or exact name |
+
+### `list_schemas` and `list_objects`
+
+Call `list_schemas` with `connection_id` to discover schema names and the kinds of objects the driver exposes. Pass a supported `kind` to `list_objects` (`table`, `view`, `materialized_view` or `routine`). Specify `schema` on connections with named schemas. PostgreSQL defaults to `public`. Unsupported kinds return an error.
+
+Both calls accept `page_size` (default 100, maximum 500). Pass the returned `next_cursor` as `cursor` until it is null. Overloaded routines have separate entries with their signatures.
 
 ### `list_tables`
 
@@ -204,6 +213,18 @@ For a read query, pass `page_size` to `run_query`. For example, `"limit": 500, "
 3. Call `close_result` with the handle when finished.
 
 A snapshot belongs to its MCP session. It can expire after 15 minutes or be evicted earlier to make room. A page is limited to 256 KiB and a snapshot to 10,000 rows or 16 MiB. A driver may return fewer rows.
+
+### Background reads
+
+Use `start_query` for a long read. It returns a `job_id` immediately and applies the same access and approval rules as `run_query`. Pass the ID to `query_status` in the same MCP session. A completed job returns the first page and a handle for additional pages. Polling does not rerun the SQL.
+
+Use `cancel_query` with the job ID to request cancellation. A status of `cancelled` means the query never started or the database confirmed it stopped. A plugin driver can report `cancel_unconfirmed`. The statement may still be running.
+
+Up to four jobs can wait or run at once for up to 30 minutes each. Finished jobs remain available for up to 15 minutes, with a maximum of 64. Disconnecting ends the session and requests cancellation of its outstanding jobs.
+
+### `open_in_editor`
+
+Pass a saved `connection_id` and `query` to open a new console in the desktop app. Tabularis starts the app if necessary. By default the SQL waits for review. Set `run` to `true` only for a single read that needs no approval. Results stay in the app. You can also specify a target `database` and a tab `title`.
 
 ## Security Considerations
 

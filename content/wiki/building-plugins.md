@@ -41,6 +41,8 @@ Pick the template that matches your data source:
 
 Add `--with-ui` to also scaffold a React/Vite subworkspace with a hello-world [UI extension](/wiki/ui-extensions). Other flags: `--quote` (identifier quote character), `--dir` (target directory) and `--no-git` (skip `git init`).
 
+For SQL Server-style names such as `[Order Details]`, pass `--quote '['` to the [driver generator in the repository](https://github.com/TabularisDB/tabularis/tree/main/packages/create-plugin). It writes `identifier_quote` and sets `min_runtime_version` to `0.38.1-6` in the manifest. Tabularis v0.38.0 and earlier cannot use this delimiter. If your installed generator rejects `[`, use a build that includes [#2206](https://github.com/TabularisDB/tabularis/pull/2206).
+
 ## Implementation order that minimises surprises
 
 Handlers you fill in first → features that light up:

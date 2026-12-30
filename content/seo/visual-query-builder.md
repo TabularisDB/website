@@ -24,21 +24,13 @@ The **Tabularis Visual Query Builder** provides an infinite drag-and-drop canvas
 The Query Builder is designed for a fast, visual-first workflow:
 
 1. **Infinite Canvas**: Open a Visual Builder tab and drag tables directly from your database sidebar onto the workspace.
-2. **Auto-JOIN Detection**: If your database has foreign keys defined, Tabularis automatically draws relationships between tables. If not, simply drag a line from one column to another to create an ad-hoc `JOIN`.
-3. **Select Columns**: Toggle checkboxes next to the column names inside each table node to specify what fields you want in your `SELECT` clause.
-4. **Group & Filter**: Use the query panel at the bottom to configure conditions (`WHERE`), sorting (`ORDER BY`), and aggregations like `COUNT`, `SUM`, `AVG`, or `MAX` without writing standard syntax.
+2. **Draw the join** by connecting matching columns. For a two-column key, draw both links. The [generated SQL](/wiki/visual-query-builder#sql-generation) combines the conditions with `AND`.
+3. **Select columns** using the checkboxes in each table.
+4. **Group and filter** in **Query settings**. Add conditions, group rows and set a sort order or limit.
 
-## Real-Time Code Generation
+## Check the generated SQL
 
-As you interact with the canvas, the preview pane updates instantly.
-- **Dialect Parity**: The compiler respects your database dialect (e.g., escaping names with backticks `` ` `` on MySQL, double-quotes `"` on PostgreSQL, or square brackets `[]` on SQLite).
-- **Clean Formatting**: The generated SQL is fully indented and formatted, ready to copy or execute.
-
-## Zero Lock-in: Open in SQL Editor
-
-The Visual Builder is a starting point, not a restriction. 
-
-At any time, you can click **"Open in SQL Editor"** to transfer the generated query into a fully-featured code editor. This allows you to hand-optimize the SQL, append Common Table Expressions (CTEs), utilize window functions, or run advanced database-specific operations that cannot be represented visually.
+Choose **SQL Preview** to inspect the join before running it. To add a common table expression or a window function, copy the query into a [SQL console](/wiki/editor).
 
 ## Best fit
 

@@ -7,13 +7,13 @@ category: "AI & MCP"
 
 ![AI Audit Log](/img/tabularis-ai-audit-log.png)
 
-Every tool call your AI agent makes through the [Tabularis MCP server](/wiki/mcp-server) gets recorded. The audit log gives you three things:
+The [Tabularis MCP server](/wiki/mcp-server) records activity locally. A background query produces one entry when it ends. You can use the log in three ways.
 
 1. **Forensics** — exactly which agent ran which query against which database, when, and what came back.
 2. **Replay** — turn an entire AI session into a `.tabularis-notebook` and re-run it cell by cell.
 3. **A direct line into Visual Explain** — one click on any `run_query` row opens the Visual Explain modal with the query already loaded.
 
-All of this is local. Nothing about your queries leaves your machine.
+Tabularis stores the log locally. An MCP client may send queries and results to its configured AI provider.
 
 ## Where to find it
 
@@ -24,20 +24,20 @@ All of this is local. Nothing about your queries leaves your machine.
 
 ## What gets recorded
 
-For every `tools/call` MCP request, Tabularis writes one line to the audit log with:
+Each entry in the audit log contains the following fields.
 
 | Field            | Notes                                                                                              |
 |------------------|----------------------------------------------------------------------------------------------------|
 | `id`             | UUID v4 for the event itself.                                                                      |
 | `sessionId`      | UUID v4 grouping events from the same agent burst (see *Sessions* below).                          |
 | `timestamp`      | ISO 8601, UTC.                                                                                     |
-| `tool`           | `list_connections` · `list_databases` · `list_tables` · `describe_table` · `run_query`.            |
+| `tool`           | The [MCP tool](/wiki/mcp-server#tools) or an `undo_write` action.            |
 | `connectionId` / `connectionName` | The connection the call hit (null for `list_connections`).                        |
 | `database`       | Since v0.29.0. The target database when the tool call passed a `database` argument (`list_tables`, `describe_table`, `run_query`); omitted otherwise. Recorded for blocked, denied and timed-out calls too. |
-| `query`          | Full SQL text — only for `run_query`.                                                              |
+| `query`          | SQL text for query events.                                                              |
 | `queryKind`      | `select` · `write` · `ddl` · `unknown`. Conservative: anything ambiguous → `unknown`.              |
 | `durationMs`     | Wall time the MCP server spent on the call.                                                        |
-| `status`         | `success` · `blocked_readonly` · `denied` · `timeout` · `host_unavailable` · `error`.              |
+| `status`         | `success` · `blocked_readonly` · `denied` · `timeout` · `cancelled` · `blocked_pending_approval` · `error`.              |
 | `rows`           | Rows returned by `run_query`, or the number of tables/databases returned by the list tools. Affected rows are not recorded. |
 | `error`          | Failure message — the driver error verbatim, or the gate message for blocked, denied, timed-out and host-unavailable calls. |
 | `clientHint`     | What the agent told us in `initialize` — usually `claude-desktop`, `cursor`, etc.                  |
@@ -48,6 +48,14 @@ Clicking any row opens the **Event details** modal with the full record — incl
 When an event has a target database, the events table and the details modal show the connection as `connection / database`, the same format as the approval dialog.
 
 ![Event details modal](/img/tabularis-ai-audit-log-event-details.png)
+
+## Undo a write
+
+**MCP Server → Safety → Save rows for undo** is on by default. With activity logging enabled, Tabularis saves a copy of the rows affected by eligible PostgreSQL writes in a local recovery file. This file contains actual database values. Deleting the activity entry also deletes the file. Turning capture on after a write cannot recover those rows.
+
+Open the event in **AI Activity**, choose **Undo write**, review the connection and confirm **Restore rows**. If any captured row has since changed, Tabularis restores none of them. Check the conflicting rows before deciding how to proceed.
+
+Recovery applies to a single supported `UPDATE` or `DELETE` on one table with a primary key. Changes to the key, triggers, cascading changes and writes too large to capture can prevent recovery. The event explains why undo is unavailable. Schema changes cannot be undone here.
 
 ## Sessions
 
@@ -81,7 +89,7 @@ This is the easiest way to:
 
 ## Open in Visual Explain
 
-Every `run_query` row in the **Events** tab has an *Open in Visual Explain* icon. Clicking it opens the same Visual Explain modal you get from the [query editor](/wiki/visual-explain), with the query and connection already populated. EXPLAIN runs immediately. Useful when you spot a slow query in the log and want to know why.
+Query entries for `run_query` and `start_query` in the **Events** tab have an *Open in Visual Explain* icon. Clicking it opens the same Visual Explain modal you get from the [query editor](/wiki/visual-explain), with the query and connection already populated. EXPLAIN runs immediately. Useful when you spot a slow query in the log and want to know why.
 
 :::newsletter:::
 
@@ -115,6 +123,6 @@ Set `aiAuditEnabled` to `false` to turn the log off entirely; the MCP server the
 
 ## Privacy considerations
 
-The log captures full SQL text. If your queries embed parameter values (which they often do when generated by an agent), those values will be on disk. The log is local-only — Tabularis never uploads it — but treat the file as you would `~/.bash_history`: it can contain credentials or PII if your queries do.
+Recovery files can contain complete row values, even when the query mentions only a key. The log captures full SQL text. If your queries embed parameter values (which they often do when generated by an agent), those values will be on disk. The log is local-only — Tabularis never uploads it — but treat the file as you would `~/.bash_history`: it can contain credentials or PII if your queries do.
 
 A future release will add optional query masking (parameter placeholders only). Until then, **Clear** wipes the entire history with one click.

@@ -79,6 +79,14 @@ In a SQL cell, set **Expected rows** to **No rows**, **At least one row** or **E
 
 An incomplete result is inconclusive unless the loaded rows already settle the check. A statement that returns no result set is also inconclusive. An empty `SELECT` counts as zero. After changing the SQL, a parameter or an input cell, run the cell again to refresh the check.
 
+## Outdated results
+
+After a run, editing a SQL cell leaves the previous result visible and marks it **Outdated**. The same applies to cells that reference that result, by position or by alias. For example, if the second cell counts rows from `{{cell_1}}`, changing the filter in the first cell makes both outputs outdated.
+
+Tabularis checks the source, resolved SQL, connection, database, dialect, row limit and the prerequisite results the cell used. A change to these inputs can also make an earlier error outdated. Editing sends no queries. Use **Run All** to recompute the notebook in dependency order.
+
+![After switching the filter to Milan, both cells show Outdated while the previous Paris total of 120 parcels is still visible.](/img/tabularis-notebook-outdated.png)
+
 ## Markdown Cells
 
 Markdown cells support standard Markdown syntax. Toggle between **Edit** and **Preview** mode with the eye icon. In preview mode, the rendered Markdown is displayed inline. These cells are ideal for:
@@ -218,7 +226,7 @@ Toggle **Parallel Execution (Run All)** in a SQL cell header to mark it as paral
 
 Since v0.34.0 the **Edit** / **Report** switcher in the notebook toolbar turns the notebook into a read-only report of its outputs. Switching runs nothing, keeps the current outputs and does not change which cells are collapsed.
 
-The report shows the included cells in notebook order: Markdown cells rendered, and for each SQL cell its name, [KPI card](#kpi-card), chart and result table, without the SQL. A cell that has not run, is running or failed says so, and an output is marked **Outdated** when the query changed after it ran or when parameters were applied after it. The **Parameters** panel, **Run All** and the export menu stay available; the other editing tools are hidden until you switch back to **Edit**.
+The report shows the included cells in notebook order: Markdown cells rendered, and for each SQL cell its name, [KPI card](#kpi-card), chart and result table, without the SQL. A cell that has not run, is running or failed says so, and an output is marked **Outdated** when its [inputs or prerequisite results](#outdated-results) have changed. The **Parameters** panel, **Run All** and the export menu stay available; the other editing tools are hidden until you switch back to **Edit**.
 
 Every cell header has an **Include in Report** / **Exclude from Report** toggle. Cells are included by default, including those of notebooks saved before v0.34.0. The flag is saved with the notebook, kept in exports and undoable. When no cell is included, the report says so and offers a button back to Edit.
 

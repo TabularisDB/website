@@ -180,6 +180,8 @@ Configure the trusted proxy to remove client-supplied identity headers and set `
 
 Use the machine provisioning API at `/api/v1/provisioning/grants` to create or replace a grant with `PUT`, list grants with `GET` and revoke a grant with `DELETE`. A grant identifies a tenant, user and connection. The optional `allowed_databases` list limits database selection. Enforce SQL permissions with database roles. See the [operator guide](https://github.com/TabularisDB/tabularis/blob/v0.37.0/docs/web/WEB_MODE_OPERATIONS.md) for startup options.
 
+In v0.39.0, tenant mode stores saved queries, history, schema notes, notebooks and UI state separately for each tenant and user. Switching from instance mode leaves the original workspace on disk. Tenant sessions start with their own workspace and do not inherit those files. Revoking a grant removes access but leaves existing workspace files on disk. See the [tenant access guide](https://github.com/TabularisDB/tabularis/blob/main/docs/web/WEB_TENANT_ACCESS.md) for storage and retention details.
+
 ### Provisioning API
 
 Since v0.34.0 an opt-in machine API manages the connections of a managed instance while it runs. It is enabled by `TABULARIS_PROVISIONING_TOKEN` or `TABULARIS_PROVISIONING_TOKEN_FILE` (never both), a random token of at least 32 non-whitespace bytes, and needs `--connection-mode managed-only` without the branding and organization switches; otherwise the server does not start. Only `Authorization: Bearer <token>` authorizes it. Cookies, CSRF tokens and proxy user headers do not, a request carrying an `Origin` header is rejected, and the token does not authorize browser requests. Keep it out of browsers and URLs, and restrict the endpoints at the gateway as well.

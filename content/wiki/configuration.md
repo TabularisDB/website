@@ -9,15 +9,18 @@ Tabularis is designed to work perfectly out-of-the-box, but offers extensive con
 
 ## Accessing Settings
 
-Open the Settings panel from:
-- **Sidebar**: Click the gear icon at the bottom of the left sidebar
+Click the gear at the bottom of the left sidebar. In **Search settings**, type part of a translated label or description. Results include visible plugin settings. Select a match to open its section and reveal the control, or press `Esc` to dismiss the results and stay on the current page.
+
+For example, search for `smells` to find the [SQL warning controls](/wiki/editor#sql-actions-and-quick-fixes).
+
+![Searching settings for SQL finds Mark SQL smells under Appearance along with matches in General and Backup.](/img/tabularis-settings-search.png)
 
 ## General Settings
 
 ![General settings with startup options, SQL UPDATE copy format and independent NULL display and copy controls](/img/tabularis-settings-general-v0310.png)
 
 - **Language Support**: Native translations for **English**, **Italian**, **Spanish**, **Chinese (Simplified)**, **French**, **German**, **Japanese**, **Russian**, **Tagalog** (added in v0.15.0), **Korean** (added in v0.16.0), **Brazilian Portuguese** (added in v0.17.0), **Vietnamese**, **Chinese (Traditional)** (both added in v0.31.0), **Arabic** and **Indonesian** (both added in v0.36.0). The app defaults to your OS locale. Filipino (`fil`) systems map to Tagalog automatically, and region-coded locales like `pt-BR` resolve correctly. Changing the language applies immediately. In **Settings → Localization**, search the 15 languages by name. Arabic uses the existing left-to-right layout.
-- **Display Timezone**: A searchable picker of IANA timezones (with current UTC-offset labels) under **Settings → Localization**, defaulting to **Auto** (your OS zone). The selected zone drives every UI timestamp — AI activity log, query history, favorites — plus CSV / JSON / notebook exports and their default filenames. Query-history date grouping (today / yesterday / older) is classified in the same zone, so headers and per-row times always agree.
+- **Display Timezone**: A searchable picker of IANA timezones (with current UTC-offset labels) under **Settings → Localization**, defaulting to **Auto** (your OS zone). The selected zone controls application timestamps — AI activity log, query history, favorites — plus CSV / JSON / notebook exports and their default filenames. Query-history date grouping (today / yesterday / older) is classified in the same zone, so headers and per-row times always agree. [Unix timestamps in integer columns](/wiki/data-grid#unix-timestamps) use the local system time zone.
 - **Window Decorations** (since v0.22.0): **Automatic** (default), **Always show** or **Always hide** for the native titlebar. In Automatic mode Tabularis hides native decorations on Linux when it detects a tiling window manager (Hyprland, Sway, i3, Niri, River, bspwm, awesome, dwm, leftwm, qtile, xmonad) through the session's environment variables, and keeps them on everywhere else. The choice applies to open windows immediately and to secondary windows when they are created. Stored as `windowDecorations` in `config.json`.
 - **Delay safety confirmations** (since v0.21.0): off by default. When enabled, the confirm button of the destructive-query and production-write dialogs stays disabled for five seconds so the warning is actually read. Stored as `safetyConfirmationDelayEnabled` in `config.json`.
 - **Startup**: **Show Welcome Screen**, **Reopen Last Connections** (on by default, reconnects to the connections that were open when the app was last closed) and **Start Maximized** (off by default). Stored as `showWelcome`, `autoConnectLastConnection` and `startMaximized`. Since v0.28.0 the main window also remembers its size and position across restarts (saved in `main-window-placement.json` next to `config.json`), is moved back onto a connected monitor if its last one is gone, and still opens maximized when **Start Maximized** is on.

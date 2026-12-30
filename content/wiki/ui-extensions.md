@@ -48,6 +48,10 @@ The `SlotContextMap` types in `@tabularis/plugin-api` describe some slots with m
 
 For an inline label or badge beside a table, use `explorer.table.decoration`. The provider returns data such as secondary text, a badge or a tooltip. The host renders it in the Explorer.
 
+### Column decorations
+
+Since v0.39.0, use `defineDecoration` with `explorer.column.decoration` for Explorer columns or `data-grid.column-header.decoration` for grid headers. Both receive `connectionId`, `driver`, `schema`, `database`, `tableName` and a `column` with its name, type, primary key flag, nullability and optional comment. Return display data such as a badge or tooltip. Tabularis renders it in the host, including in the transposed grid. See the [typed context](https://github.com/TabularisDB/tabularis/blob/main/packages/plugin-api/src/decorations.ts).
+
 ### Custom connection fields
 
 Since v0.19.0, `connection-modal.extra_fields` is backed by an opaque `extra` string map on the connection parameters: values set with `setExtraField` are persisted verbatim and forwarded to the driver, so a plugin can carry its own connection settings (an AWS region, say) without a core schema change.
