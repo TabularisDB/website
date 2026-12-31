@@ -250,6 +250,10 @@ Pass a saved `connection_id` and `query` to open a new console in the desktop ap
 - Check **MCP Server → Safety → Connection access**. If connections are disabled by default, select the profile in the allowed list.
 - Tool calls match by UUID or exact connection name (case-insensitive). Use `tabularis://connections` or `list_connections` to see the available identifiers.
 
+**SSH works in Tabularis but MCP reports `Operation not permitted` on macOS**
+
+- Check whether the MCP process can read the private key. See [SSH key access fails over MCP on macOS](/wiki/troubleshooting#ssh-key-access-fails-over-mcp-on-macos).
+
 **A schema resource works but shows only the `public` schema on PostgreSQL**
 - That is expected for the `tabularis://{connection_id}/schema` resource. Use `list_tables` or `describe_table` with an explicit `schema` argument when you need a different PostgreSQL schema.
 

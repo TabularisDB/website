@@ -49,6 +49,14 @@ Then reconnect — Tabularis will trust the new key on first use.
 - If using a passphrase-protected key, ensure the passphrase is entered (or saved in keychain).
 - For key-only auth (no password), Tabularis uses the system `ssh` binary. Test manually: `ssh -i <key_file> <user>@<host>` to see the exact error.
 
+### SSH key access fails over MCP on macOS
+
+If a saved connection works in the Tabularis desktop app but fails in Codex Desktop or another MCP client with `SSH key authentication failed: Operation not permitted (os error 1)`, check where the private key is stored. The client starts a separate Tabularis MCP process that opens its own SSH tunnel. That process needs to read the key even when the desktop app already has a working tunnel.
+
+1. Check the private key path in the saved connection or SSH profile.
+2. If the key is on a volume the MCP process can't access, move it to a private local directory such as `~/.ssh/`. Keep the key's passphrase and restrict file access to your account.
+3. Update the key path in Tabularis, save the changes, and retry `SELECT 1` from the MCP client.
+
 ### Tunnel connects but queries time out
 
 The SSH tunnel is up but the database is unreachable from the bastion. Verify the **remote host** and **remote port** in the connection settings point to a host the bastion can reach. SSH into the bastion manually and test: `nc -zv <db_host> <db_port>`.
