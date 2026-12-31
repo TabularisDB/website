@@ -1,0 +1,33 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "tabularis-database",
+      "type": "skill-md",
+      "description": "Inspect schemas, answer data questions, preview changes and run SQL on saved connections through Tabularis MCP. Use when the user asks to work with a live database in Tabularis or needs help connecting an agent to Tabularis.",
+      "url": "/.well-known/agent-skills/tabularis-database/SKILL.md",
+      "digest": "sha256:e2d0d58099bb5559a3079e392071192415ed4edd14841ee882ef4ef31df8deb6"
+    },
+    {
+      "name": "tabularis-notebooks",
+      "type": "skill-md",
+      "description": "Use when creating, editing, reviewing, or validating portable .tabularis-notebook JSON files (SQL and Markdown cells, typed or raw parameters, aliases, charts, KPI cards, and row-count checks) without requiring live database or MCP access.",
+      "url": "/.well-known/agent-skills/tabularis-notebooks/SKILL.md",
+      "digest": "sha256:d5b8d024d92b088a921116c2a251109d175b16139b6f88c076c4d8a0a21ca78a"
+    },
+    {
+      "name": "tabularis-plugin-development",
+      "type": "skill-md",
+      "description": "Use when creating, updating, debugging, or validating a standalone Tabularis database driver plugin in an external repository (including .tabularium manifests, JSON-RPC stdio handlers, capability flags, SQL dialects or non-SQL DSLs, logging, credentials, and local testing).",
+      "url": "/.well-known/agent-skills/tabularis-plugin-development/SKILL.md",
+      "digest": "sha256:cc5fc4b06d630d0a99d10bb172f5a83ef2035aba55f833a70ce41a59b97a4667"
+    },
+    {
+      "name": "tabularis-query-optimization",
+      "type": "skill-md",
+      "description": "Use when diagnosing a slow SQL query, interpreting an EXPLAIN execution plan, comparing SQL rewrites, or evaluating index trade-offs. Do not use for routine data queries, schema browsing, or general SQL execution (use tabularis-database for those).",
+      "url": "/.well-known/agent-skills/tabularis-query-optimization/SKILL.md",
+      "digest": "sha256:bdb306ad69e6d504cd8bfc5e2d3c5d65c8f5b62f69525be8a94e1ac76137d682"
+    }
+  ]
+}

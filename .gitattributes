@@ -1,2 +1,4 @@
 public/docs/tabularisdb-wrapped-2026/*.pdf binary
 public/docs/tabularisdb-wrapped-2026/*.csv -text whitespace=cr-at-eol
+public/.well-known/agent-skills/** -text
+public/skill.md -text

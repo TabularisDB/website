@@ -49,5 +49,31 @@
         },
         {"source": "/img/logo.png", "destination": "/img/brand/tabularis-logo-color.png", "permanent": true},
         {"source": "/img/sponsors/:file", "destination": "/img/logos/sponsors/:file", "permanent": true}
+    ],
+    "headers": [
+        {
+            "source": "/.well-known/agent-skills/index.json",
+            "headers": [
+                {"key": "Content-Type", "value": "application/json; charset=utf-8"},
+                {"key": "Access-Control-Allow-Origin", "value": "*"},
+                {"key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600"}
+            ]
+        },
+        {
+            "source": "/.well-known/agent-skills/:skill/SKILL.md",
+            "headers": [
+                {"key": "Content-Type", "value": "text/markdown; charset=utf-8"},
+                {"key": "Access-Control-Allow-Origin", "value": "*"},
+                {"key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600"}
+            ]
+        },
+        {
+            "source": "/skill.md",
+            "headers": [
+                {"key": "Content-Type", "value": "text/markdown; charset=utf-8"},
+                {"key": "Access-Control-Allow-Origin", "value": "*"},
+                {"key": "Cache-Control", "value": "public, max-age=300, s-maxage=3600"}
+            ]
+        }
     ]
 }
