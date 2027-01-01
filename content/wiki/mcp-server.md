@@ -32,6 +32,8 @@ Starting with v0.9.9, Tabularis lists every supported AI client, checks whether 
 4. Click **Install Config** next to the client you want to connect. For file-based clients, Tabularis writes or patches the required `mcpServers` entry directly into the config file. For command-based clients it runs the client's own CLI instead — `claude mcp add --scope user ...` for Claude Code, `codex mcp add tabularis -- ...` for Codex.
 5. Restart the target AI client. It will immediately see Tabularis as an available MCP server.
 
+To teach Claude Code, Codex or Cursor how to use these tools safely, install the [Tabularis database skill](/skill).
+
 ### Supported AI Clients
 
 | Client | Config file (Linux) |
